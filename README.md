@@ -2,6 +2,64 @@
 
 Echoly 提供四年级英语上册跟读、练习和班级进度统计。
 
+## Docker Compose 部署
+
+需要 Docker Engine 和 Compose v2，使用 Linux 容器。先在项目目录创建 `teachers.local.json`，内容是账号到密码的 JSON 对象。替换示例密码后再启动。
+
+```json
+{
+  "teacher": "替换为你自己的长密码"
+}
+```
+
+```sh
+docker compose up -d --build
+docker compose ps
+```
+
+默认监听宿主机的 `127.0.0.1:8080`。打开 `http://localhost:8080`，进入「教师端」建班，再复制学生加入链接。班级、个人档案和学习记录写入 Compose 持久卷 `echoly-data`。在 Linux 宿主机上，请确保容器的 `node` 用户（UID 1000）能读取教师账号文件。
+
+### 选择对外入口
+
+可在项目的 `.env` 中设置以下变量，改完后重新运行 `docker compose up -d`。
+
+| 变量 | 默认值 | 用途 |
+| --- | --- | --- |
+| `ECHOLY_BIND_ADDRESS` | `127.0.0.1` | 宿主机绑定地址。需要其他设备直连时设为 `0.0.0.0`。 |
+| `ECHOLY_PUBLIC_PORT` | `8080` | 宿主机映射端口。容器内仍监听 `8080`。 |
+| `ECHOLY_TEACHERS_PATH` | `./teachers.local.json` | 教师账号文件路径。 |
+| `ECHOLY_SECURE_COOKIES` | `false` | 使用已有 HTTPS 反向代理时设为 `true`。直连 TLS 自动设置安全 Cookie。 |
+| `ECHOLY_TLS_DIRECTORY` | `./tls` | 直连 TLS 时证书目录。 |
+| `TZ` | `Asia/Shanghai` | 教师端统计使用的服务时区。 |
+
+- **局域网 HTTP**可通过 IP 加端口访问，无需域名。例如 `http://192.168.1.20:8080`。学生可以选取音频文件回放，浏览器内一键录音需要安全上下文。
+- **已有 HTTPS 反向代理**可将代理指向宿主机映射地址和端口。代理与 Docker 在同一宿主机时，可以保留默认的回环绑定。
+- **公网直连 HTTPS**可让 Echoly 自己提供 TLS。将浏览器信任的证书链和私钥分别放为 `tls/fullchain.pem` 和 `tls/privkey.pem`，让容器的 `node` 用户（UID 1000）可读取。将域名解析到公网 IP，设置 `ECHOLY_BIND_ADDRESS=0.0.0.0` 和 `ECHOLY_PUBLIC_PORT=443`，放行外部 TCP 443 后运行：
+
+```sh
+docker compose -f compose.yaml -f compose.tls.yaml up -d --build
+```
+
+浏览器用 `https://你的域名` 访问。若映射为 `8443`，访问时加 `:8443`。更新证书后，用同一组 Compose 文件运行 `restart echoly` 重新加载证书。无论采用哪种方式，都请从学生能够访问的地址打开教师端再生成邀请链接。
+
+### 备份与恢复
+
+备份可在服务运行时进行。服务每次将完整数据写入临时文件并替换正式文件。下例从容器复制当前快照。
+
+```sh
+docker compose cp echoly:/var/lib/echoly/state.json ./echoly-backup.json
+```
+
+先停服务再恢复，以免运行中的进程用内存数据覆盖备份。以下是 Bash 命令，直连 TLS 部署请给每条 Compose 命令保留相同的 `-f` 参数。
+
+```sh
+docker compose stop echoly
+docker compose run --rm --no-deps -T echoly node scripts/data.mjs restore - < echoly-backup.json
+docker compose up -d
+```
+
+使用 PowerShell 7 时，将中间一条换成 `Get-Content -Raw -Encoding utf8 ./echoly-backup.json | docker compose run --rm --no-deps -T echoly node scripts/data.mjs restore -`。恢复前会校验备份格式，并将原数据另存为 `state.json.before-*`。请另行保留教师账号文件及证书。恢复后，使用原教师账号登录，核对班级名称、学生数和学习记录。若使用本机 Node.js，也可用 `node scripts/data.mjs backup <文件>` 或在停服后用 `node scripts/data.mjs restore <文件>`。
+
 ## 本机启动
 
 使用 Node.js 20 或更新版本。在 PowerShell 中配置教师账号并启动服务。
@@ -20,8 +78,10 @@ node server.mjs
 | 环境变量 | 用途 |
 | --- | --- |
 | `ECHOLY_TEACHERS` | JSON 对象，键为教师账号，值为密码。不同账号仅能查看自己创建的班级。 |
+| `ECHOLY_TEACHERS_FILE` | 教师账号 JSON 文件路径，可替代 `ECHOLY_TEACHERS`。 |
 | `HOST`、`PORT` | 监听地址和端口，默认 `127.0.0.1:8080`。 |
 | `ECHOLY_DATA` | 班级数据文件路径，默认 `.echoly/state.json`。每份数据文件由一个服务进程使用。 |
+| `ECHOLY_TLS_CERT`、`ECHOLY_TLS_KEY` | 可选的 PEM 证书链和私钥文件。启用直连 HTTPS 时同时设置。 |
 
 学生可按教材顺序跟读，或在词组目录勾选后开始自选背诵。学习计划支持调整每日新词目标并查看未来 7 天复习，学习报告与积分按实际学习记录生成。录音的星级依据时长、音量和节奏，可在本机回放。
 
@@ -29,4 +89,4 @@ node server.mjs
 
 通过 HTTPS 或本机 localhost 打开后，支持安装的浏览器可把 Echoly 添加到主屏幕。首次在线打开后，离线也可重新进入学习页。教师的新数据和外部配图仍需要网络。
 
-运行 `node scripts/self-test.mjs` 检查教材包、学习规则和班级权限。
+运行 `node scripts/self-test.mjs` 检查教材包、学习规则、班级权限和数据恢复。部署后可访问 `/healthz` 核对服务状态和版本。

@@ -1,9 +1,13 @@
 import { createHash, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
-import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
-import { createServer } from 'node:http';
-import { dirname, resolve } from 'node:path';
+import { readFile } from 'node:fs/promises';
+import { createServer as createHttpServer } from 'node:http';
+import { createServer as createHttpsServer } from 'node:https';
+import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { runInNewContext } from 'node:vm';
+import { emptyState, readState, replaceState } from './state-file.mjs';
+
+const version = (await readFile(new URL('VERSION', import.meta.url), 'utf8')).trim();
 
 const context = {};
 for (const file of ['data/grade4-upper.js', 'progress.js']) {
@@ -77,14 +81,13 @@ function validEvent(event) {
 }
 
 async function createStore(dataPath) {
-  let current = { classes: [], personal: [] };
+  let current = emptyState();
   if (dataPath) {
     try {
-      current = JSON.parse(await readFile(dataPath, 'utf8'));
-      if (!Array.isArray(current.classes)) throw new Error('Invalid classroom data file.');
-      current.personal ??= [];
+      current = await readState(dataPath);
     } catch (error) {
       if (error.code !== 'ENOENT') throw error;
+      await replaceState(dataPath, current);
     }
   }
   let queue = Promise.resolve();
@@ -93,17 +96,7 @@ async function createStore(dataPath) {
     const result = queue.then(async () => {
       const next = structuredClone(current);
       const value = update(next);
-      if (dataPath) {
-        await mkdir(dirname(dataPath), { recursive: true });
-        const temp = dataPath + '.' + token(8) + '.tmp';
-        try {
-          await writeFile(temp, JSON.stringify(next), { flag: 'wx', mode: 0o600 });
-          await rename(temp, dataPath);
-        } catch (error) {
-          await rm(temp, { force: true });
-          throw error;
-        }
-      }
+      if (dataPath) await replaceState(dataPath, next);
       current = next;
       return value;
     });
@@ -131,7 +124,7 @@ function studentReport(student, today) {
   };
 }
 
-export async function createApp({ teachers = {}, dataPath, now = () => new Date() } = {}) {
+export async function createApp({ teachers = {}, dataPath, tls, secureCookies = false, now = () => new Date() } = {}) {
   if (!teachers || Array.isArray(teachers) || typeof teachers !== 'object') throw new Error('Teacher configuration must be an object.');
   const data = await createStore(dataPath);
   const salt = randomBytes(16);
@@ -154,7 +147,7 @@ export async function createApp({ teachers = {}, dataPath, now = () => new Date(
   }
 
   function cookie(request, value, age) {
-    return `echoly_teacher=${value}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${age}${request.socket.encrypted ? '; Secure' : ''}`;
+    return `echoly_teacher=${value}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${age}${secureCookies || request.socket.encrypted ? '; Secure' : ''}`;
   }
 
   async function login(request, response) {
@@ -281,10 +274,11 @@ export async function createApp({ teachers = {}, dataPath, now = () => new Date(
     throw new RequestError(404, '找不到请求的页面。');
   }
 
-  return createServer(async (request, response) => {
+  async function handle(request, response) {
     try {
       response.setHeader('X-Content-Type-Options', 'nosniff');
       const path = new URL(request.url, 'http://localhost').pathname;
+      if (path === '/healthz' && request.method === 'GET') return json(response, 200, { status: 'ok', version });
       if (path.startsWith('/api/')) return await api(request, response, path);
       const file = path === '/' ? 'index.html' : path.slice(1);
       if (!files.has(file) || !['HEAD', 'GET'].includes(request.method)) throw new RequestError(404, '找不到请求的页面。');
@@ -297,14 +291,23 @@ export async function createApp({ teachers = {}, dataPath, now = () => new Date(
         { error: error instanceof RequestError ? error.message : '服务暂时不可用，请稍后重试。' });
       else response.end();
     }
-  });
+  }
+  return tls ? createHttpsServer({ minVersion: 'TLSv1.2', ...tls }, handle) : createHttpServer(handle);
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
   const host = process.env.HOST || '127.0.0.1';
   const port = Number(process.env.PORT || 8080);
-  const teachers = JSON.parse(process.env.ECHOLY_TEACHERS || '{}');
+  const { ECHOLY_TEACHERS_FILE: accountFile, ECHOLY_TLS_CERT: certFile, ECHOLY_TLS_KEY: keyFile } = process.env;
+  if (Boolean(certFile) !== Boolean(keyFile)) throw new Error('Set both ECHOLY_TLS_CERT and ECHOLY_TLS_KEY.');
+  if (accountFile && process.env.ECHOLY_TEACHERS) throw new Error('Set only one teacher account source.');
+  const accountJson = accountFile ? await readFile(accountFile, 'utf8') : process.env.ECHOLY_TEACHERS || '{}';
+  const teachers = JSON.parse(accountJson.replace(/^\uFEFF/, ''));
+  const tls = certFile ? { cert: await readFile(certFile), key: await readFile(keyFile) } : undefined;
   const dataPath = resolve(process.env.ECHOLY_DATA || '.echoly/state.json');
-  const server = await createApp({ teachers, dataPath });
-  server.listen(port, host, () => console.log(`Echoly listening at http://${host}:${server.address().port}`));
+  const server = await createApp({ teachers, dataPath, tls, secureCookies: process.env.ECHOLY_SECURE_COOKIES === 'true' });
+  server.listen(port, host, () => console.log(`Echoly ${version} listening at ${tls ? 'https' : 'http'}://${host}:${server.address().port}`));
+  const shutdown = () => server.close();
+  process.once('SIGTERM', shutdown);
+  process.once('SIGINT', shutdown);
 }

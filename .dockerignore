@@ -1,0 +1,10 @@
+.git
+.env
+.echoly
+.agents
+.codex
+teachers.local.json
+tls
+backups
+*.pem
+*.key

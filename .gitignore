@@ -1,1 +1,5 @@
 /.echoly/
+/.env
+/teachers.local.json
+/tls/
+/backups/

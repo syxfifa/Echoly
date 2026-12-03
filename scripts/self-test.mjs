@@ -143,6 +143,12 @@ new Script(worker, { filename: 'sw.js' });
 assert.ok(worker.includes(`echoly-shell-${versionLine}`));
 const manifest = JSON.parse(readFileSync(new URL('../manifest.webmanifest', import.meta.url), 'utf8'));
 for (const icon of manifest.icons) assert.equal(readFileSync(new URL('../' + icon.src, import.meta.url))[0], 0x89);
+const compose = readFileSync(new URL('../compose.yaml', import.meta.url), 'utf8');
+const dockerfile = readFileSync(new URL('../Dockerfile', import.meta.url), 'utf8');
+assert.ok(compose.includes(`image: echoly:${versionLine}`));
+assert.ok(dockerfile.includes(`org.opencontainers.image.version="${versionLine}"`));
+assert.match(compose, /echoly-data:\/var\/lib\/echoly/);
+assert.match(dockerfile, /HEALTHCHECK.*scripts\/healthcheck\.mjs/);
 await checkClassroom();
 
 console.log(`Self-test passed (VERSION ${versionLine}).`);

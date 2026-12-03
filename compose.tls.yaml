@@ -1,0 +1,10 @@
+services:
+  echoly:
+    environment:
+      ECHOLY_TLS_CERT: /run/echoly-tls/fullchain.pem
+      ECHOLY_TLS_KEY: /run/echoly-tls/privkey.pem
+    volumes:
+      - type: bind
+        source: "${ECHOLY_TLS_DIRECTORY:-./tls}"
+        target: /run/echoly-tls
+        read_only: true

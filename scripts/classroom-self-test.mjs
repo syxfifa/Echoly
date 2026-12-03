@@ -1,12 +1,17 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, rm, rmdir } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, rmdir, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { Readable } from 'node:stream';
 import { createApp } from '../server.mjs';
+import { backup, restore } from './data.mjs';
 
 export async function checkClassroom() {
   const folder = await mkdtemp(join(tmpdir(), 'echoly-classroom-'));
   const dataPath = join(folder, 'state.json');
+  const backupPath = join(folder, 'backup.json');
+  const invalidPath = join(folder, 'invalid.json');
+  let priorStatePath;
   const teachers = { alpha: 'test-alpha-123', beta: 'test-beta-123' };
   const now = () => new Date(2026, 11, 4, 12);
   let server;
@@ -36,6 +41,9 @@ export async function checkClassroom() {
   }
   try {
     await start();
+    const health = (await request('/healthz')).content;
+    assert.equal(health.status, 'ok');
+    assert.equal(health.version, (await readFile(new URL('../VERSION', import.meta.url), 'utf8')).trim());
     const page = await fetch(origin + '/teacher.html');
     assert.equal(page.status, 200);
     await page.text();
@@ -90,16 +98,27 @@ export async function checkClassroom() {
     assert.equal(privateEvents.length, events.length);
     assert.equal((await request(listing, { cookie: alpha })).content.students.length, 2);
     await request('/api/student/sync', { payload: { ...personal, classCode: classroom.code, events: [], resume: true }, status: 404 });
+    await backup(dataPath, backupPath);
+    await assert.rejects(() => backup(dataPath, backupPath), { code: 'EEXIST' });
+    await request('/api/classes', { payload: { name: '备份以后建立的班级' }, cookie: alpha, status: 201 });
     await request('/api/teacher/logout', { payload: {}, cookie: alpha });
     await request(listing, { cookie: alpha, status: 401 });
     await stop();
+    await writeFile(invalidPath, JSON.stringify({ classes: null }));
+    await assert.rejects(() => restore(dataPath, invalidPath), /Echoly/);
+    assert.match(await readFile(dataPath, 'utf8'), /备份以后建立的班级/);
+    priorStatePath = await restore(dataPath, '-', Readable.from([await readFile(backupPath)]));
+    assert.match(await readFile(priorStatePath, 'utf8'), /备份以后建立的班级/);
     await start();
     alpha = await login('alpha');
+    assert.equal((await request('/api/classes', { cookie: alpha })).content.classes.length, 1);
     result = (await request(listing, { cookie: alpha })).content.students;
     assert.deepEqual(result.find((entry) => entry.id === first.id), first, 'Persist class records across restarts.');
   } finally {
     await stop();
-    await rm(dataPath, { force: true });
+    for (const file of [dataPath, backupPath, invalidPath, priorStatePath]) {
+      if (file) await rm(file, { force: true });
+    }
     await rmdir(folder);
   }
 }
