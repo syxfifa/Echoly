@@ -8,6 +8,8 @@ const dayFilter = byId('day-filter');
 const search = byId('catalog-search');
 const detail = byId('detail-content');
 const modeButtons = [...document.querySelectorAll('[data-mode]')];
+const classCode = new URLSearchParams(location.search).get('class');
+if (classCode) byId('catalog-start').href = 'learn.html?' + new URLSearchParams({ class: classCode });
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -27,25 +29,8 @@ let unit = book.units[0];
 let mode = 'words';
 let selected = null;
 
-function speak(text, status) {
-  if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
-    status.textContent = '暂时无法播放发音。';
-    return;
-  }
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = 'en-US';
-  utterance.rate = 0.85;
-  utterance.onerror = (event) => {
-    if (event.error !== 'canceled' && event.error !== 'interrupted') status.textContent = '当前设备无法播放发音。';
-  };
-  status.textContent = '正在用设备朗读。';
-  utterance.onend = () => { status.textContent = ''; };
-  window.speechSynthesis.cancel();
-  window.speechSynthesis.speak(utterance);
-}
-
 function renderDetail(entry) {
-  window.speechSynthesis?.cancel();
+  EcholySpeech.stop();
   detail.replaceChildren();
   byId('detail-label').textContent = mode === 'words' ? '词条详情' : '句子详情';
   if (!entry) {
@@ -82,7 +67,7 @@ function renderDetail(entry) {
   const controls = element('div', '', 'catalog-controls');
   const status = element('p', '', 'muted catalog-audio-status');
   status.setAttribute('role', 'status');
-  controls.append(button('听发音', 'primary', () => speak(entry.english, status)));
+  controls.append(button('听发音', 'primary', () => EcholySpeech.play(entry.english, status)));
   if (entry.illustration) {
     controls.append(button('查看配图', 'quiet', (event) => {
       const trigger = event.currentTarget;

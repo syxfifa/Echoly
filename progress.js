@@ -1,0 +1,115 @@
+'use strict';
+
+globalThis.EcholyProgress = (() => {
+  const goal = 3;
+  const intervals = [1, 3, 7, 14];
+
+  function dateKey(date = new Date()) {
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${date.getFullYear()}-${month}-${day}`;
+  }
+
+  function addDays(key, days) {
+    const date = new Date(key + 'T00:00:00Z');
+    date.setUTCDate(date.getUTCDate() + days);
+    return date.toISOString().slice(0, 10);
+  }
+
+  function storageFor(browser) {
+    const memory = new Map();
+    let available = true;
+
+    function get(key) {
+      try {
+        if (available) {
+          const value = browser.localStorage.getItem(key);
+          if (value === null) memory.delete(key);
+          else memory.set(key, value);
+          return value;
+        }
+      } catch {
+        available = false;
+      }
+      return memory.get(key) ?? null;
+    }
+
+    function set(key, value) {
+      memory.set(key, value);
+      try {
+        if (available) browser.localStorage.setItem(key, value);
+      } catch {
+        available = false;
+      }
+    }
+
+    function records(prefix) {
+      const result = new Map(memory);
+      try {
+        if (available) {
+          const local = browser.localStorage;
+          for (let index = 0; index < local.length; index += 1) {
+            const key = local.key(index);
+            if (key?.startsWith(prefix)) {
+              const value = local.getItem(key);
+              result.set(key, value);
+              memory.set(key, value);
+            }
+          }
+        }
+      } catch {
+        available = false;
+      }
+      return [...result].filter(([key]) => key.startsWith(prefix));
+    }
+
+    return { get, set, records, get available() { return available; } };
+  }
+
+  function open(store, bookId, profile) {
+    const prefix = 'echoly:v1:' + [bookId, profile.classCode, profile.name].map(encodeURIComponent).join(':') + ':';
+
+    const keyFor = (kind, id, day) => prefix + kind + ':' + id + (kind === 'learn' ? '' : ':' + day);
+
+    function complete(kind, id, day) {
+      const key = keyFor(kind, id, day);
+      if (store.get(key)) return false;
+      store.set(key, day);
+      return true;
+    }
+
+    function snapshot(entries, today) {
+      const learned = new Map();
+      const reviewed = new Map();
+      let spelling = 0;
+      let sentences = 0;
+      for (const [key, day] of store.records(prefix)) {
+        const [kind, rawId] = key.slice(prefix.length).split(':');
+        const id = Number(rawId);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) continue;
+        if (kind === 'learn') learned.set(id, day);
+        if (kind === 'review') {
+          const current = reviewed.get(id) ?? { last: '', count: 0 };
+          reviewed.set(id, { last: current.last > day ? current.last : day, count: current.count + 1 });
+        }
+        if (kind === 'spelling') spelling += 1;
+        if (kind === 'sentence') sentences += 1;
+      }
+
+      const known = entries.filter((entry) => learned.has(entry.id));
+      const todayCount = known.filter((entry) => learned.get(entry.id) === today).length;
+      const next = todayCount >= goal ? null : entries.find((entry) => !learned.has(entry.id)) ?? null;
+      const due = known.filter((entry) => {
+        const history = reviewed.get(entry.id);
+        const interval = intervals[Math.min(history?.count ?? 0, intervals.length - 1)];
+        return addDays(history?.last || learned.get(entry.id), interval) <= today;
+      });
+      return { known, todayCount, next, due, spelling, sentences };
+    }
+
+    return { complete, snapshot, has: (kind, id, day) => Boolean(store.get(keyFor(kind, id, day))) };
+  }
+
+  const normalize = (value) => value.trim().toLowerCase().replace(/[’]/g, "'").replace(/\s+/g, ' ');
+  return { dateKey, goal, normalize, open, storageFor };
+})();

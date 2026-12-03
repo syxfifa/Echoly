@@ -60,4 +60,51 @@ for (const entry of [...entries, ...sentences]) {
   assert.match(entry.audio, /^[\w.-]+\.mp3$/i);
 }
 
+const learnHtml = readFileSync(new URL('../learn.html', import.meta.url), 'utf8');
+assert.match(learnHtml, /href="learn\.css"/);
+assert.ok(readFileSync(new URL('../learn.css', import.meta.url), 'utf8').length > 0);
+for (const name of ['progress.js', 'speech.js', 'recorder.js', 'learn.js']) {
+  assert.ok(learnHtml.includes(`src="${name}" defer`));
+  new Script(readFileSync(new URL('../' + name, import.meta.url), 'utf8'), { filename: name });
+}
+assert.match(catalogHtml, /src="speech\.js" defer/);
+runInNewContext(readFileSync(new URL('../progress.js', import.meta.url), 'utf8'), context);
+const { goal, open, storageFor, dateKey, normalize } = context.EcholyProgress;
+assert.equal(dateKey(new Date(2026, 11, 3)), '2026-12-03');
+assert.equal(normalize('  Let’s  go! '), "let's go!");
+
+const values = new Map();
+const fakeBrowser = {
+  localStorage: {
+    get length() { return values.size; },
+    key(index) { return [...values.keys()][index] ?? null; },
+    getItem(key) { return values.get(key) ?? null; },
+    setItem(key, value) { values.set(key, value); },
+  },
+};
+const profile = { name: '测试学生', classCode: '四一' };
+const createProgress = (learner = profile) => open(storageFor(fakeBrowser), 'grade4-upper', learner);
+const progress = createProgress();
+assert.equal(progress.snapshot(entries, '2026-12-03').next.id, 1);
+for (let id = 1; id <= goal; id += 1) assert.equal(progress.complete('learn', id, '2026-12-03'), true);
+assert.equal(progress.complete('learn', 1, '2026-12-03'), false);
+assert.equal(progress.complete('learn', 1, '2026-12-04'), false);
+assert.equal(createProgress().snapshot(entries, '2026-12-03').next, null, 'Daily limit survives reload.');
+assert.equal(createProgress().snapshot(entries, '2026-12-04').next.id, goal + 1);
+assert.deepEqual(Array.from(progress.snapshot(entries, '2026-12-04').due, (entry) => entry.id), [1, 2, 3]);
+assert.equal(progress.complete('review', 1, '2026-12-04'), true);
+assert.equal(progress.complete('review', 1, '2026-12-04'), false);
+assert.equal(progress.snapshot(entries, '2026-12-06').due.some((entry) => entry.id === 1), false);
+assert.equal(progress.snapshot(entries, '2026-12-07').due.some((entry) => entry.id === 1), true);
+for (const kind of ['spelling', 'sentence']) {
+  assert.equal(progress.complete(kind, 1, '2026-12-04'), true);
+  assert.equal(progress.complete(kind, 1, '2026-12-04'), false);
+  assert.equal(createProgress().has(kind, 1, '2026-12-04'), true);
+}
+assert.equal(createProgress({ ...profile, classCode: '四二' }).snapshot(entries, '2026-12-04').known.length, 0);
+const blocked = storageFor({ get localStorage() { throw new Error('Storage blocked'); } });
+assert.equal(open(blocked, 'grade4-upper', profile).complete('learn', 1, '2026-12-03'), true);
+assert.equal(blocked.available, false);
+assert.equal(open(blocked, 'grade4-upper', profile).snapshot(entries, '2026-12-03').known.length, 1);
+
 console.log(`Self-test passed (VERSION ${versionLine}).`);

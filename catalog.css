@@ -1,5 +1,5 @@
 .catalog-masthead { grid-template-columns: 1fr auto; }
-.catalog-role { color: var(--muted); font-size: .88rem; }
+.catalog-start { text-decoration: none; }
 .catalog-heading { margin-bottom: 16px; }
 .catalog-units button { align-items: center; }
 .catalog-units [aria-current="true"] {

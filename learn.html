@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="study">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Echoly · 今日学习</title>
+  <link rel="stylesheet" href="design/preview.css">
+  <link rel="stylesheet" href="learn.css">
+  <script src="data/grade4-upper.js" defer></script>
+  <script src="progress.js" defer></script>
+  <script src="speech.js" defer></script>
+  <script src="recorder.js" defer></script>
+  <script src="learn.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <header class="masthead study-masthead">
+      <div class="wordmark">
+        <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+          <path d="M5 13v4m5-8v12m5-16v20m5-16v12m5-8v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>Echoly</span>
+      </div>
+      <span class="today" id="today"></span>
+      <button type="button" class="quiet" id="profile-button" hidden>学习档案</button>
+    </header>
+    <div class="app-grid">
+      <nav class="rail study-nav" aria-label="学习导航" id="study-nav" hidden>
+        <button type="button" class="nav-button" data-view="today" aria-current="page">今日学习</button>
+        <button type="button" class="nav-button" data-view="new">跟读新词</button>
+        <button type="button" class="nav-button" data-view="review">复习旧词</button>
+        <button type="button" class="nav-button" data-view="spelling">拼写练习</button>
+        <button type="button" class="nav-button" data-view="sentence">连词成句</button>
+        <a class="nav-button" id="study-catalog" href="index.html">教材目录</a>
+      </nav>
+      <main id="study">
+        <noscript><p>请启用 JavaScript 以使用学习功能。</p></noscript>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
