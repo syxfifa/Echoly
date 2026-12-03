@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="study">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Echoly · 教材目录</title>
+  <link rel="stylesheet" href="design/preview.css">
+  <link rel="stylesheet" href="catalog.css">
+  <script src="data/grade4-upper.js" defer></script>
+  <script src="catalog.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <header class="masthead catalog-masthead">
+      <div class="wordmark">
+        <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+          <path d="M5 13v4m5-8v12m5-16v20m5-16v12m5-8v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>Echoly</span>
+      </div>
+      <span class="catalog-role">学生端</span>
+    </header>
+    <div class="app-grid">
+      <nav class="rail catalog-units" aria-label="教材单元" id="units"></nav>
+      <main>
+        <div class="page-title catalog-heading">
+          <div>
+            <h1>四年级英语上册</h1>
+            <p class="muted" id="book-summary"></p>
+          </div>
+        </div>
+        <div class="catalog-layout">
+          <section class="glass catalog-list" aria-labelledby="unit-title" id="word-list">
+            <div class="catalog-list-head">
+              <h2 id="unit-title" tabindex="-1"></h2>
+              <div class="switch catalog-modes" role="group" aria-label="教材内容">
+                <button type="button" data-mode="words" aria-pressed="true">词汇</button>
+                <button type="button" data-mode="sentences" aria-pressed="false">句子</button>
+              </div>
+              <div class="catalog-filters">
+                <label>任务天次<select id="day-filter"></select></label>
+                <label><span id="search-label">搜索词汇</span><input type="search" id="catalog-search" placeholder="输入英文或中文"></label>
+              </div>
+              <p class="muted catalog-count" id="results-count" role="status"></p>
+            </div>
+            <ul class="catalog-items" id="results"></ul>
+          </section>
+          <section class="glass catalog-detail" id="detail" aria-labelledby="detail-label">
+            <div class="catalog-detail-head">
+              <h2 id="detail-label" tabindex="-1">词条详情</h2>
+              <a class="quiet catalog-back" href="#word-list">返回列表</a>
+            </div>
+            <div id="detail-content"></div>
+          </section>
+        </div>
+        <noscript><p>请启用 JavaScript，浏览教材词汇和句子。</p></noscript>
+        <footer id="source"></footer>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

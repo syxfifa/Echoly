@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { Script } from 'node:vm';
+import { Script, runInNewContext } from 'node:vm';
 
 function parseVersion(version) {
   assert.match(version, /^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$/,
@@ -28,5 +28,36 @@ assert.match(previewHtml, /href="preview\.css"/, 'The UI preview must load its s
 assert.match(previewHtml, /src="preview\.js"/, 'The UI preview must load its script.');
 assert.ok(readFileSync(new URL('../design/preview.css', import.meta.url), 'utf8').length > 0);
 new Script(readFileSync(new URL('../design/preview.js', import.meta.url), 'utf8'), { filename: 'design/preview.js' });
+
+const catalogHtml = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+assert.match(catalogHtml, /src="data\/grade4-upper\.js" defer[\s\S]*src="catalog\.js" defer/);
+assert.match(catalogHtml, /href="catalog\.css"/);
+assert.ok(readFileSync(new URL('../catalog.css', import.meta.url), 'utf8').length > 0);
+new Script(readFileSync(new URL('../catalog.js', import.meta.url), 'utf8'), { filename: 'catalog.js' });
+
+const context = {};
+runInNewContext(readFileSync(new URL('../data/grade4-upper.js', import.meta.url), 'utf8'), context);
+const { units, entries, sentences } = context.ECHOLY_GRADE4_UPPER;
+const expectedCounts = [23, 33, 33, 24, 45, 35];
+assert.equal(units.length, expectedCounts.length);
+assert.equal(entries.length, 193);
+assert.equal(sentences.length, 208);
+const unitById = new Map(units.map((unit, index) => {
+  assert.equal(unit.id, `U${index + 1}`);
+  assert.equal(entries.filter((entry) => entry.unit === unit.id).length, expectedCounts[index]);
+  return [unit.id, unit];
+}));
+
+entries.forEach((entry, index) => {
+  assert.equal(entry.id, index + 1, 'Preserve source order and unique word IDs.');
+  assert.ok(entry.syllables && entry.phonics.length > 0);
+  assert.match(entry.illustration, /^https:\/\/workbuddy-space-static\.codebuddy\.work\/image\//);
+});
+for (const entry of [...entries, ...sentences]) {
+  const unit = unitById.get(entry.unit);
+  assert.ok(unit && Number.isInteger(entry.day) && entry.day >= unit.firstDay && entry.day <= unit.lastDay);
+  assert.ok(entry.english && entry.chinese);
+  assert.match(entry.audio, /^[\w.-]+\.mp3$/i);
+}
 
 console.log(`Self-test passed (VERSION ${versionLine}).`);
