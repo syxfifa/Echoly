@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { Script } from 'node:vm';
 
 function parseVersion(version) {
   assert.match(version, /^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$/,
@@ -21,5 +22,11 @@ if (args.length > 0) {
   assert.ok(changed !== -1 && currentVersion[changed] > previousVersion[changed],
     'Increment VERSION and stage the change before committing.');
 }
+
+const previewHtml = readFileSync(new URL('../design/index.html', import.meta.url), 'utf8');
+assert.match(previewHtml, /href="preview\.css"/, 'The UI preview must load its stylesheet.');
+assert.match(previewHtml, /src="preview\.js"/, 'The UI preview must load its script.');
+assert.ok(readFileSync(new URL('../design/preview.css', import.meta.url), 'utf8').length > 0);
+new Script(readFileSync(new URL('../design/preview.js', import.meta.url), 'utf8'), { filename: 'design/preview.js' });
 
 console.log(`Self-test passed (VERSION ${versionLine}).`);

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="study">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Echoly · UI 方案</title>
+  <link rel="stylesheet" href="preview.css">
+  <script src="preview.js" defer></script>
+</head>
+<body>
+  <header class="preview-bar">
+    <div class="preview-inner">
+      <span class="preview-label">界面预览</span>
+      <div class="switch" role="group" aria-label="设计方案">
+        <button type="button" data-theme-option="study" aria-pressed="true">窗边自习</button>
+        <button type="button" data-theme-option="air" aria-pressed="false">晴空教室</button>
+        <button type="button" data-theme-option="night" aria-pressed="false">夜读书桌</button>
+      </div>
+      <div class="switch roles" role="group" aria-label="使用角色">
+        <button type="button" data-role="student" aria-pressed="true">学生端</button>
+        <button type="button" data-role="teacher" aria-pressed="false">教师端</button>
+      </div>
+    </div>
+  </header>
+  <div class="app">
+    <header class="masthead">
+      <div class="wordmark">
+        <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+          <path d="M5 13v4m5-8v12m5-16v20m5-16v12m5-8v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>Echoly</span>
+      </div>
+      <span class="today" id="today">12 月 3 日 · 周四</span>
+      <span class="profile" id="profile">林<span>林小满</span></span>
+    </header>
+    <div class="app-grid">
+      <nav class="rail" aria-label="页面导航" id="nav"></nav>
+      <main id="main" tabindex="-1"></main>
+    </div>
+    <footer>界面原型 · 示例词汇与统计</footer>
+  </div>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="dialog-head">
+      <h2 id="detail-title"></h2>
+      <form method="dialog"><button class="quiet" type="submit">关闭</button></form>
+    </div>
+    <div id="detail-body"></div>
+  </dialog>
+</body>
+</html>
