@@ -64,7 +64,7 @@ for (const entry of [...entries, ...sentences]) {
 const learnHtml = readFileSync(new URL('../learn.html', import.meta.url), 'utf8');
 assert.match(learnHtml, /href="learn\.css"/);
 assert.ok(readFileSync(new URL('../learn.css', import.meta.url), 'utf8').length > 0);
-for (const name of ['progress.js', 'speech.js', 'recorder.js', 'student-sync.js', 'learn.js']) {
+for (const name of ['progress.js', 'speech.js', 'recorder.js', 'student-sync.js', 'practice.js', 'student-tools.js', 'learn.js', 'pwa.js']) {
   assert.ok(learnHtml.includes(`src="${name}" defer`));
   new Script(readFileSync(new URL('../' + name, import.meta.url), 'utf8'), { filename: name });
 }
@@ -95,8 +95,21 @@ assert.equal(createProgress().snapshot(entries, '2026-12-04').next.id, goal + 1)
 assert.deepEqual(Array.from(progress.snapshot(entries, '2026-12-04').due, (entry) => entry.id), [1, 2, 3]);
 assert.equal(progress.complete('review', 1, '2026-12-04'), true);
 assert.equal(progress.complete('review', 1, '2026-12-04'), false);
+assert.equal(progress.snapshot(entries, '2026-12-05').due.some((entry) => entry.id === 1), false);
+assert.equal(progress.snapshot(entries, '2026-12-06').due.some((entry) => entry.id === 1), true);
+assert.equal(progress.complete('review', 1, '2026-12-06', 45, false), true);
 assert.equal(progress.snapshot(entries, '2026-12-06').due.some((entry) => entry.id === 1), false);
 assert.equal(progress.snapshot(entries, '2026-12-07').due.some((entry) => entry.id === 1), true);
+assert.equal(progress.snapshot(entries, '2026-12-07').totalSeconds, 45);
+progress.setGoal(5);
+assert.equal(createProgress().snapshot(entries, '2026-12-03').dailyGoal, 5);
+assert.equal(createProgress().snapshot(entries, '2026-12-03').next.id, 4);
+progress.setReminder(false);
+assert.equal(createProgress().reminder(), false);
+const restored = createProgress({ ...profile, classCode: '另一设备' });
+assert.equal(restored.merge(progress.events()), true);
+assert.equal(restored.merge(progress.events()), false);
+assert.equal(restored.snapshot(entries, '2026-12-07').totalSeconds, 45);
 for (const kind of ['spelling', 'sentence']) {
   assert.equal(progress.complete(kind, 1, '2026-12-04'), true);
   assert.equal(progress.complete(kind, 1, '2026-12-04'), false);
@@ -116,6 +129,20 @@ assert.match(teacherHtml, /src="teacher\.js" defer/);
 assert.match(teacherHtml, /href="teacher\.css"/);
 assert.ok(readFileSync(new URL('../teacher.css', import.meta.url), 'utf8').length > 0);
 new Script(readFileSync(new URL('../teacher.js', import.meta.url), 'utf8'), { filename: 'teacher.js' });
+runInNewContext(readFileSync(new URL('../practice.js', import.meta.url), 'utf8'), context);
+const { clue, missing } = context.EcholyQuiz.blanks('run fast');
+assert.equal(clue, '_u_ f_s_');
+assert.equal(missing, 'rnat');
+assert.ok(context.EcholyQuiz.choices(entries[0], entries, 'english').some((item) => item.id === entries[0].id));
+runInNewContext(readFileSync(new URL('../recorder.js', import.meta.url), 'utf8'), context);
+assert.equal(context.scoreEcholyRecording(new Float32Array(8000), 8000, 'run fast').stars, 1);
+const voiced = Float32Array.from({ length: 8000 }, (_, index) => index < 2000 || index >= 4000 && index < 6500 ? 0.3 : 0);
+assert.equal(context.scoreEcholyRecording(voiced, 8000, 'run fast').stars, 3);
+const worker = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+new Script(worker, { filename: 'sw.js' });
+assert.ok(worker.includes(`echoly-shell-${versionLine}`));
+const manifest = JSON.parse(readFileSync(new URL('../manifest.webmanifest', import.meta.url), 'utf8'));
+for (const icon of manifest.icons) assert.equal(readFileSync(new URL('../' + icon.src, import.meta.url))[0], 0x89);
 await checkClassroom();
 
 console.log(`Self-test passed (VERSION ${versionLine}).`);

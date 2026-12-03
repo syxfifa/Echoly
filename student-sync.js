@@ -1,8 +1,29 @@
 'use strict';
 
-globalThis.createEcholyStudentSync = function createEcholyStudentSync({ store, classCode, name, progress, setStatus }) {
+function echolyDeviceKey(classCode, name) {
+  return 'echoly:device:' + encodeURIComponent(classCode) + ':' + encodeURIComponent(name);
+}
+
+globalThis.restoreEcholyStudent = async function restoreEcholyStudent(store, classCode, name, deviceKey, progress) {
+  const response = await fetch('api/student/sync', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ classCode, name, deviceKey, events: [], resume: true }),
+  });
+  if (!response.ok) throw new Error(response.status === 404 ? '续学码与当前档案不匹配，请核对昵称和班级。' : '暂时无法恢复，请检查连接。');
+  const { events } = await response.json();
+  const key = echolyDeviceKey(classCode, name);
+  const storedKey = store.get(key);
+  if (storedKey && storedKey !== deviceKey && progress.events().length) {
+    throw new Error('此浏览器已用同名档案学习，请在新的浏览器档案中恢复。');
+  }
+  store.set(key, deviceKey);
+  progress.merge(events);
+};
+
+globalThis.createEcholyStudentSync = function createEcholyStudentSync({ store, classCode, name, progress, setStatus, onMerge }) {
   const sent = new Set();
-  const key = 'echoly:device:' + encodeURIComponent(classCode) + ':' + encodeURIComponent(name);
+  const key = echolyDeviceKey(classCode, name);
   let deviceKey = store.get(key);
   if (!deviceKey) {
     deviceKey = Array.from(crypto.getRandomValues(new Uint8Array(32)), (byte) => byte.toString(16).padStart(2, '0')).join('');
@@ -14,6 +35,7 @@ globalThis.createEcholyStudentSync = function createEcholyStudentSync({ store, c
   let stopped = false;
   let timer;
   let delay = 2000;
+  let pull = true;
   const controller = new AbortController();
 
   async function flush() {
@@ -24,11 +46,13 @@ globalThis.createEcholyStudentSync = function createEcholyStudentSync({ store, c
     try {
       while (!stopped) {
         const events = progress.events().filter((event) => !sent.has(EcholyProgress.eventKey(event))).slice(0, 150);
-        if (registered && !events.length) break;
+        if (registered && !events.length && !pull) break;
+        const getEvents = pull;
+        pull = false;
         const response = await fetch('api/student/sync', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ classCode, name, deviceKey, events }),
+          body: JSON.stringify({ classCode, name, deviceKey, events, pull: getEvents }),
           signal: controller.signal,
         });
         if (response.status === 404) {
@@ -36,14 +60,20 @@ globalThis.createEcholyStudentSync = function createEcholyStudentSync({ store, c
           return;
         }
         if (!response.ok) throw new Error('Could not sync study progress.');
-        ({ className } = await response.json());
+        const result = await response.json();
+        className = result.className;
         registered = true;
         for (const event of events) sent.add(EcholyProgress.eventKey(event));
+        if (result.events) {
+          for (const event of result.events) sent.add(EcholyProgress.eventKey(event));
+          if (progress.merge(result.events)) onMerge?.();
+        }
       }
       delay = 2000;
       if (!stopped) setStatus(className ? `${className} · 进度已同步` : '班级进度已同步');
     } catch {
       if (stopped) return;
+      pull = true;
       setStatus('暂未同步，连接恢复后会重试。');
       timer = setTimeout(flush, delay);
       delay = Math.min(delay * 2, 60000);
@@ -58,5 +88,5 @@ globalThis.createEcholyStudentSync = function createEcholyStudentSync({ store, c
     controller.abort();
   }
 
-  return { flush, stop };
+  return { flush, stop, deviceKey, registered: () => registered, refresh() { pull = true; return flush(); } };
 };

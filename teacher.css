@@ -8,6 +8,8 @@
 .classroom-toolbar input { text-overflow: ellipsis; }
 .classroom-overview { margin-top: 14px; }
 .classroom-overview .metric strong { overflow-wrap: anywhere; }
+.classroom-overview .metric:nth-child(n+4) { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); }
+.classroom-overview .metric:nth-child(4) { border-left: 0; }
 .classroom-panel { padding: 18px; margin-top: 14px; min-width: 0; }
 .classroom-panel h2 { margin-bottom: 10px; }
 .classroom-empty { padding-block: 7px; }
@@ -21,6 +23,11 @@
 .classroom-units li { padding: 7px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
 .classroom-words { list-style: none; padding: 0; columns: 2; column-gap: 24px; }
 .classroom-words li { padding: 4px 0; break-inside: avoid; overflow-wrap: anywhere; }
+.classroom-ranking { padding-inline-start: 22px; }
+.classroom-ranking li { padding-block: 7px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.classroom-ranking strong { margin-inline-start: 10px; }
+.classroom-compare { display: grid; grid-template-columns: minmax(70px, 1fr) minmax(65px, 2fr) auto; gap: 10px; align-items: center; margin-top: 10px; overflow-wrap: anywhere; }
+.classroom-compare progress { width: 100%; min-width: 0; accent-color: var(--accent); }
 @media (max-width: 760px) {
   .classroom-panel { padding: 12px; }
   .classroom-header { flex-wrap: wrap; }

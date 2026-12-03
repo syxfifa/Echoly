@@ -1,6 +1,11 @@
 .catalog-masthead { grid-template-columns: 1fr auto; }
 .catalog-start { text-decoration: none; }
 .catalog-entry-links { display: flex; gap: 8px; }
+[hidden] { display: none !important; }
+.catalog-selection { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding-top: 10px; }
+.catalog-selection .catalog-count { margin-top: 0; }
+.catalog-selection input, .catalog-selectable input { accent-color: var(--accent); width: 20px; height: 20px; vertical-align: middle; }
+.catalog-selectable { display: grid; grid-template-columns: 28px minmax(0, 1fr); align-items: center; }
 .catalog-heading { margin-bottom: 16px; }
 .catalog-units button { align-items: center; }
 .catalog-units [aria-current="true"] {

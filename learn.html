@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d5dfd7">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <title>Echoly · 今日学习</title>
   <link rel="stylesheet" href="design/preview.css">
   <link rel="stylesheet" href="learn.css">
@@ -11,7 +14,10 @@
   <script src="speech.js" defer></script>
   <script src="recorder.js" defer></script>
   <script src="student-sync.js" defer></script>
+  <script src="practice.js" defer></script>
+  <script src="student-tools.js" defer></script>
   <script src="learn.js" defer></script>
+  <script src="pwa.js" defer></script>
 </head>
 <body>
   <div class="app">
@@ -30,8 +36,12 @@
         <button type="button" class="nav-button" data-view="today" aria-current="page">今日学习</button>
         <button type="button" class="nav-button" data-view="new">跟读新词</button>
         <button type="button" class="nav-button" data-view="review">复习旧词</button>
+        <button type="button" class="nav-button" data-view="quiz">多题型练习</button>
         <button type="button" class="nav-button" data-view="spelling">拼写练习</button>
         <button type="button" class="nav-button" data-view="sentence">连词成句</button>
+        <button type="button" class="nav-button" data-view="plan">学习计划</button>
+        <button type="button" class="nav-button" data-view="report">学习报告</button>
+        <button type="button" class="nav-button" data-view="rewards">积分与勋章</button>
         <a class="nav-button" id="study-catalog" href="index.html">教材目录</a>
       </nav>
       <main id="study">

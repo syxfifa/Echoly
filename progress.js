@@ -2,7 +2,12 @@
 
 globalThis.EcholyProgress = (() => {
   const goal = 3;
-  const intervals = [1, 3, 7, 14];
+  const intervals = [1, 2, 4, 7, 15, 30];
+  const quizModes = {
+    listenWord: '听音选词', wordMeaning: '看词选义', listenImage: '听音选图',
+    wordImage: '看词选图', imageWord: '看图选词', meaningWord: '看义选词',
+    match: '连连看', memory: '对对碰', classify: '分类归类', listenFill: '听音补全', fill: '看义补全',
+  };
 
   function dateKey(date = new Date()) {
     const month = String(date.getMonth() + 1).padStart(2, '0');
@@ -71,68 +76,149 @@ globalThis.EcholyProgress = (() => {
 
     const keyFor = (kind, id, day) => prefix + kind + ':' + id + (kind === 'learn' ? '' : ':' + day);
 
-    function complete(kind, id, day) {
+    function add(event, fromServer = false) {
+      const { kind, id, day, seconds, correct } = event;
       const key = keyFor(kind, id, day);
-      if (store.get(key)) return false;
-      store.set(key, day);
+      const current = store.get(key);
+      const value = kind.startsWith('attempt-') ? day + '|' + (correct ? '1' : '0')
+        : [day, String(seconds || 0), correct === false ? '0' : ''].join('|');
+      if (current === value || (current && !fromServer)) return false;
+      store.set(key, value);
       return true;
     }
 
-    function attempt(kind, id, day, correct) {
-      const key = keyFor('attempt-' + kind, id, day);
-      if (store.get(key)) return false;
-      store.set(key, day + '|' + (correct ? '1' : '0'));
-      return true;
+    function goalForProfile() {
+      return Number(store.get(prefix + 'setting-goal')) || goal;
+    }
+
+    function setGoal(value) {
+      if (Number.isInteger(value) && value >= 1 && value <= 20) store.set(prefix + 'setting-goal', String(value));
     }
 
     function events() {
       return store.records(prefix).flatMap(([key, value]) => {
         if (typeof value !== 'string') return [];
         const [kind, rawId] = key.slice(prefix.length).split(':');
-        const [day, correct] = value.split('|');
+        const [day, number, outcome] = value.split('|');
         if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return [];
         const event = { kind, id: Number(rawId), day };
-        if (correct !== undefined) event.correct = correct === '1';
+        if (kind.startsWith('attempt-')) event.correct = number === '1';
+        else {
+          if (Number(number) > 0) event.seconds = Number(number);
+          if (outcome === '0') event.correct = false;
+        }
         return [event];
       });
     }
 
-    return { complete, attempt, events, snapshot: (entries, today) => summarize(entries, events(), today),
-      has: (kind, id, day) => Boolean(store.get(keyFor(kind, id, day))) };
+    return {
+      complete: (kind, id, day, seconds, correct) => add({ kind, id, day, seconds, correct }),
+      attempt: (kind, id, day, correct) => add({ kind: 'attempt-' + kind, id, day, correct }),
+      merge: (items) => items.map((event) => add(event, true)).some(Boolean),
+      events, goal: goalForProfile, setGoal,
+      reminder: () => store.get(prefix + 'setting-reminder') !== 'off',
+      setReminder: (enabled) => store.set(prefix + 'setting-reminder', enabled ? 'on' : 'off'),
+      snapshot: (entries, today) => summarize(entries, events(), today, goalForProfile()),
+      has: (kind, id, day) => Boolean(store.get(keyFor(kind, id, day))),
+    };
   }
 
-  function summarize(entries, events, today) {
+  function summarize(entries, events, today, dailyGoal = goal) {
     const learned = new Map();
     const reviewed = new Map();
     let spelling = 0;
     let sentences = 0;
     let attempts = 0;
     let correct = 0;
-    for (const { kind, id, day, correct: right } of events) {
+    let sentenceAttempts = 0;
+    let sentenceCorrect = 0;
+    let totalSeconds = 0;
+    let practice = 0;
+    let reviews = 0;
+    let points = 0;
+    const days = new Map();
+    const dayStats = (day) => {
+      if (!days.has(day)) days.set(day, { day, learned: 0, reviews: 0, attempts: 0, correct: 0, seconds: 0 });
+      return days.get(day);
+    };
+    const ordered = [...events].sort((left, right) => left.day.localeCompare(right.day));
+    for (const { kind, id, day, correct: right, seconds = 0 } of ordered) {
+      const stats = dayStats(day);
+      stats.seconds += seconds;
+      totalSeconds += seconds;
       if (kind === 'learn') learned.set(id, day);
+      if (kind === 'learn') {
+        stats.learned += 1;
+        points += 5;
+      }
       if (kind === 'review') {
-        const current = reviewed.get(id) ?? { last: '', count: 0 };
-        reviewed.set(id, { last: current.last > day ? current.last : day, count: current.count + 1 });
+        const stage = reviewed.get(id)?.stage ?? 0;
+        reviewed.set(id, { last: day, stage: Math.max(0, stage + (right === false ? -1 : 1)), retry: right === false });
+        stats.reviews += 1;
+        reviews += 1;
+        if (right !== false) points += 3;
       }
       if (kind === 'spelling') spelling += 1;
       if (kind === 'sentence') sentences += 1;
+      if (kind === 'spelling' || kind === 'sentence' || kind.startsWith('practice-')) {
+        practice += 1;
+        points += 2;
+      }
       if (kind.startsWith('attempt-')) {
         attempts += 1;
+        stats.attempts += 1;
         if (right) correct += 1;
+        if (right) stats.correct += 1;
+        if (kind === 'attempt-sentence') {
+          sentenceAttempts += 1;
+          if (right) sentenceCorrect += 1;
+        }
       }
     }
     const known = entries.filter((entry) => learned.has(entry.id));
     const todayCount = known.filter((entry) => learned.get(entry.id) === today).length;
-    const next = todayCount >= goal ? null : entries.find((entry) => !learned.has(entry.id)) ?? null;
-    const due = known.filter((entry) => {
+    const next = todayCount >= dailyGoal ? null : entries.find((entry) => !learned.has(entry.id)) ?? null;
+    const scheduled = known.flatMap((entry) => {
       const history = reviewed.get(entry.id);
-      const interval = intervals[Math.min(history?.count ?? 0, intervals.length - 1)];
-      return addDays(history?.last || learned.get(entry.id), interval) <= today;
+      const stage = Math.min(history?.stage ?? 0, intervals.length);
+      if (stage === intervals.length && !history?.retry) return [];
+      const gap = history?.retry ? 1 : intervals[stage];
+      return [{ entry, day: addDays(history?.last || learned.get(entry.id), gap), stage }];
     });
-    return { known, todayCount, next, due, spelling, sentences, attempts, correct };
+    const due = scheduled.filter((item) => item.day <= today).map((item) => item.entry);
+    const checkIns = days.size;
+    let bestStreak = 0;
+    let biggestDay = 0;
+    let previousDay = '';
+    let consecutive = 0;
+    for (const item of [...days.values()].sort((left, right) => left.day.localeCompare(right.day))) {
+      consecutive = previousDay && addDays(previousDay, 1) === item.day ? consecutive + 1 : 1;
+      bestStreak = Math.max(bestStreak, consecutive);
+      biggestDay = Math.max(biggestDay, item.learned);
+      previousDay = item.day;
+    }
+    let streak = 0;
+    let day = days.has(today) ? today : addDays(today, -1);
+    while (days.has(day)) {
+      streak += 1;
+      day = addDays(day, -1);
+    }
+    const recent = Array.from({ length: 7 }, (_, index) => dayStats(addDays(today, index - 6)));
+    return { known, todayCount, next, due, scheduled, dailyGoal, spelling, sentences, attempts, correct,
+      sentenceAttempts, sentenceCorrect, totalSeconds, practice, reviews, points,
+      checkIns, streak, bestStreak, biggestDay, recent, totalWords: entries.length };
   }
 
   const normalize = (value) => value.trim().toLowerCase().replace(/[’]/g, "'").replace(/\s+/g, ' ');
   const eventKey = ({ kind, id, day }) => kind + ':' + id + (kind === 'learn' ? '' : ':' + day);
-  return { dateKey, eventKey, goal, normalize, open, storageFor, summarize };
+  const selectionKey = (classCode) => 'echoly:catalog-selection:' + encodeURIComponent(classCode);
+  function readSelection(store, classCode) {
+    try {
+      const value = JSON.parse(store.get(selectionKey(classCode)));
+      if (value && Array.isArray(value.ids) && Array.isArray(value.done)) return value;
+    } catch {}
+    return { ids: [], done: [] };
+  }
+  return { dateKey, addDays, eventKey, goal, intervals, quizModes, normalize, open, storageFor, summarize,
+    readSelection, saveSelection: (store, classCode, selection) => store.set(selectionKey(classCode), JSON.stringify(selection)) };
 })();

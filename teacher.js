@@ -101,7 +101,7 @@
       if (selected?.code === item.code) link.setAttribute('aria-current', 'page');
       return link;
     });
-    links.push(button('新建班级', createClass, 'nav-button'));
+    links.push(button('班级对比', compareClasses, 'nav-button'), button('新建班级', createClass, 'nav-button'));
     rail.replaceChildren(...links);
   }
 
@@ -170,11 +170,17 @@
     const correct = students.reduce((total, student) => total + student.correct, 0);
     const attempts = students.reduce((total, student) => total + student.attempts, 0);
     const due = students.reduce((total, student) => total + student.due, 0);
+    const minutes = students.reduce((total, student) => total + student.minutes, 0);
+    const reviews = students.reduce((total, student) => total + student.reviews, 0);
+    const mastered = students.reduce((total, student) => total + student.learned.length, 0);
     const section = make('section', null, 'glass teacher-overview classroom-overview');
     section.setAttribute('aria-label', '班级学习总览');
     section.append(metric('已加入学生', students.length + ' 人', '按独立学习档案统计'),
       metric('首答正确率', attempts ? Math.round(correct / attempts * 100) + '%' : '—', attempts + ' 次首答'),
-      metric('待复习', due + ' 词', '班级合计'));
+      metric('待复习', due + ' 词', '班级合计'),
+      metric('人均已学', (students.length ? Math.round(mastered / students.length * 10) / 10 : 0) + ' 词', '按班级档案统计'),
+      metric('人均学习', (students.length ? Math.round(minutes / students.length) : 0) + ' 分钟', '累计学习时间'),
+      metric('复习记录', reviews + ' 次', '班级累计'));
     return section;
   }
 
@@ -194,6 +200,7 @@
     for (const word of student.learned) learned.append(make('li', `${word.english} · ${word.chinese}`));
     host.replaceChildren(actions,
       make('p', `档案 ${student.id.slice(-6)} · 拼写 ${student.spelling} 题 · 连词成句 ${student.sentences} 题`, 'muted'),
+      make('p', `学习 ${student.minutes} 分钟 · 复习 ${student.reviews} 次 · 打卡 ${student.checkIns} 天 · 积分 ${student.points}`, 'muted'),
       make('h3', '单元进度'), units, make('h3', '已学词汇'),
       student.learned.length ? learned : make('p', '暂无已学词汇。', 'muted'));
     host.hidden = false;
@@ -231,6 +238,91 @@
     return section;
   }
 
+  function ranking(students) {
+    const section = make('section', null, 'glass classroom-panel');
+    section.append(make('h2', '学习排行'));
+    const top = students.filter((student) => student.learned.length)
+      .sort((a, b) => b.learned.length - a.learned.length).slice(0, 8);
+    if (!top.length) {
+      section.append(make('p', '有已学词汇后会生成排行。', 'muted'));
+      return section;
+    }
+    const list = make('ol', null, 'classroom-ranking');
+    for (const student of top) {
+      const item = make('li');
+      item.append(make('span', student.name + ' · ' + student.id.slice(-6)),
+        make('strong', student.learned.length + ' 词'));
+      list.append(item);
+    }
+    section.append(list);
+    return section;
+  }
+
+  function sentenceReport(students) {
+    const section = make('section', null, 'glass classroom-panel');
+    section.append(make('h2', '连词成句专项'));
+    const entries = students.filter((student) => student.sentences || student.sentenceAttempts);
+    if (!entries.length) {
+      section.append(make('p', '暂无连词成句练习记录。', 'muted'));
+      return section;
+    }
+    const table = make('table', null, 'classroom-table');
+    const head = table.createTHead().insertRow();
+    for (const label of ['学生', '练习题数', '完成题数', '首答正确率']) {
+      const th = make('th', label);
+      th.scope = 'col';
+      head.append(th);
+    }
+    const body = table.createTBody();
+    for (const student of entries.sort((a, b) => b.sentenceAttempts - a.sentenceAttempts)) {
+      const row = body.insertRow();
+      row.insertCell().append(make('span', student.name), make('div', student.id.slice(-6), 'muted study-hint'));
+      row.insertCell().textContent = student.sentenceAttempts + ' 题';
+      row.insertCell().textContent = student.sentences + ' 题';
+      row.insertCell().textContent = student.sentenceAttempts ? Math.round(student.sentenceCorrect / student.sentenceAttempts * 100) + '%' : '—';
+    }
+    section.append(table);
+    return section;
+  }
+
+  async function compareClasses() {
+    const ownRevision = ++revision;
+    selected = null;
+    drawRail();
+    const selectedButton = [...rail.children].find((control) => control.textContent === '班级对比');
+    selectedButton?.setAttribute('aria-current', 'page');
+    const heading = make('h1', '班级对比');
+    heading.tabIndex = -1;
+    const head = make('div', null, 'classroom-header');
+    head.append(heading);
+    const section = make('section', null, 'glass classroom-panel');
+    const message = status();
+    message.textContent = '正在读取班级数据…';
+    section.append(make('h2', '人均已学词数'), message);
+    main.replaceChildren(head, section);
+    heading.focus();
+    try {
+      const { classes: comparisons } = await request('classes/compare');
+      if (ownRevision !== revision) return;
+      const maximum = Math.max(1, ...comparisons.map((item) => item.average || 0));
+      message.textContent = comparisons.length ? '' : '创建班级后可查看对比。';
+      for (const item of comparisons.sort((a, b) => (b.average ?? -1) - (a.average ?? -1))) {
+        const row = make('div', null, 'classroom-compare');
+        const progress = make('progress');
+        progress.max = maximum;
+        progress.value = item.average ?? 0;
+        progress.setAttribute('aria-label', item.name + ' 人均已学词数');
+        row.append(make('span', `${item.name} · ${item.count} 人`), progress,
+          make('strong', item.average === null ? '无数据' : item.average + ' 词'));
+        section.append(row);
+      }
+    } catch (error) {
+      if (ownRevision !== revision) return;
+      if (error.status === 401) return login(error.message);
+      message.textContent = error.message || '暂时无法读取班级数据。';
+    }
+  }
+
   async function render(item) {
     const ownRevision = ++revision;
     selected = item;
@@ -249,7 +341,7 @@
       const { students } = await request(`classes/${item.code}/students`);
       if (ownRevision !== revision) return;
       message.textContent = '';
-      main.append(overview(students), roster(students));
+      main.append(overview(students), roster(students), ranking(students), sentenceReport(students));
     } catch (error) {
       if (ownRevision !== revision) return;
       if (error.status === 401) return login(error.message);

@@ -50,7 +50,7 @@ export async function checkClassroom() {
     await request(listing, { cookie: beta, status: 404 });
     const guest = { classCode: classroom.code, deviceKey: 'a'.repeat(64), name: '同名学生' };
     const events = [
-      { kind: 'learn', id: 1, day: '2026-12-03' },
+      { kind: 'learn', id: 1, day: '2026-12-03', seconds: 120 },
       { kind: 'learn', id: 2, day: '2026-12-03' },
       { kind: 'review', id: 1, day: '2026-12-04' },
       { kind: 'attempt-spelling', id: 1, day: '2026-12-03', correct: false },
@@ -72,7 +72,24 @@ export async function checkClassroom() {
     assert.equal(first.correctRate, 50);
     assert.equal(first.spelling, 1);
     assert.equal(first.sentences, 1);
+    assert.equal(first.minutes, 2);
+    assert.equal(first.sentenceAttempts, 1);
+    assert.equal(first.sentenceCorrect, 1);
+    assert.equal(first.reviews, 1);
     assert.equal('identity' in first, false);
+    await request('/api/student/sync', { payload: { ...guest, deviceKey: 'c'.repeat(64), events: [], resume: true }, status: 404 });
+    const pulled = (await request('/api/student/sync', { payload: { ...guest, events: [], resume: true } })).content.events;
+    assert.equal(pulled.length, events.length);
+    assert.equal(pulled.find((event) => event.kind === 'learn').seconds, 120);
+    assert.deepEqual((await request('/api/classes/compare', { cookie: alpha })).content.classes,
+      [{ name: '四年级一班', count: 2, average: 1 }]);
+    assert.deepEqual((await request('/api/classes/compare', { cookie: beta })).content.classes, []);
+    const personal = { ...guest, classCode: '', deviceKey: 'd'.repeat(64) };
+    await request('/api/student/sync', { payload: { ...personal, events } });
+    const privateEvents = (await request('/api/student/sync', { payload: { ...personal, events: [], resume: true } })).content.events;
+    assert.equal(privateEvents.length, events.length);
+    assert.equal((await request(listing, { cookie: alpha })).content.students.length, 2);
+    await request('/api/student/sync', { payload: { ...personal, classCode: classroom.code, events: [], resume: true }, status: 404 });
     await request('/api/teacher/logout', { payload: {}, cookie: alpha });
     await request(listing, { cookie: alpha, status: 401 });
     await stop();

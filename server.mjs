@@ -10,18 +10,26 @@ for (const file of ['data/grade4-upper.js', 'progress.js']) {
   runInNewContext(await readFile(new URL(file, import.meta.url), 'utf8'), context);
 }
 const book = context.ECHOLY_GRADE4_UPPER;
-const { dateKey, summarize, eventKey } = context.EcholyProgress;
+const { dateKey, summarize, eventKey, quizModes } = context.EcholyProgress;
 const fileTypes = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.webmanifest': 'application/manifest+json',
 };
 const files = new Set([
   'index.html', 'learn.html', 'teacher.html', 'catalog.css', 'learn.css', 'teacher.css',
   'catalog.js', 'learn.js', 'teacher.js', 'progress.js', 'speech.js', 'recorder.js', 'student-sync.js',
+  'practice.js', 'student-tools.js', 'pwa.js', 'sw.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
   'data/grade4-upper.js', 'design/preview.css',
 ]);
 const kinds = new Set(['learn', 'review', 'spelling', 'sentence', 'attempt-spelling', 'attempt-sentence']);
+for (const mode of Object.keys(quizModes)) {
+  kinds.add('practice-' + mode);
+  kinds.add('attempt-practice-' + mode);
+}
 const sessionAge = 8 * 60 * 60 * 1000;
 const classPattern = /^ec_[A-Za-z0-9_-]{22}$/;
 const digest = (value) => createHash('sha256').update(value).digest('hex');
@@ -64,15 +72,17 @@ function validEvent(event) {
   if (event.id > maximum || typeof event.day !== 'string' || !/^20\d{2}-\d{2}-\d{2}$/.test(event.day)) return false;
   const date = new Date(event.day + 'T00:00:00Z');
   if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== event.day) return false;
+  if (event.seconds !== undefined && (!Number.isInteger(event.seconds) || event.seconds < 0 || event.seconds > 300)) return false;
   return !event.kind.startsWith('attempt-') || typeof event.correct === 'boolean';
 }
 
 async function createStore(dataPath) {
-  let current = { classes: [] };
+  let current = { classes: [], personal: [] };
   if (dataPath) {
     try {
       current = JSON.parse(await readFile(dataPath, 'utf8'));
       if (!Array.isArray(current.classes)) throw new Error('Invalid classroom data file.');
+      current.personal ??= [];
     } catch (error) {
       if (error.code !== 'ENOENT') throw error;
     }
@@ -116,6 +126,8 @@ function studentReport(student, today) {
     due: score.due.length, correct: score.correct, attempts: score.attempts,
     correctRate: score.attempts ? Math.round(score.correct / score.attempts * 100) : null,
     spelling: score.spelling, sentences: score.sentences, units: unitTotals,
+    reviews: score.reviews, points: score.points, minutes: Math.round(score.totalSeconds / 60),
+    checkIns: score.checkIns, sentenceAttempts: score.sentenceAttempts, sentenceCorrect: score.sentenceCorrect,
   };
 }
 
@@ -175,14 +187,23 @@ export async function createApp({ teachers = {}, dataPath, now = () => new Date(
     const input = await body(request);
     const name = clean(input.name, 24);
     const { classCode, deviceKey, events } = input;
-    if (!name || typeof classCode !== 'string' || !classPattern.test(classCode)
+    if (!name || typeof classCode !== 'string' || (classCode !== '' && !classPattern.test(classCode))
       || typeof deviceKey !== 'string' || !/^[0-9a-f]{64}$/.test(deviceKey)
       || !Array.isArray(events) || events.length > 150 || !events.every(validEvent)) {
       throw new RequestError(400, '班级或学习记录格式无效。');
     }
     const identity = digest(deviceKey);
-    const result = await data.change(({ classes }) => {
-      const classroom = classes.find((item) => item.code === classCode);
+    const containerFor = (state) => classCode
+      ? state.classes.find((item) => item.code === classCode)
+      : { name: '个人档案', students: state.personal };
+    if (input.resume === true) {
+      const classroom = containerFor(data.read());
+      const student = classroom?.students.find((entry) => entry.identity === identity && entry.name === name);
+      if (!student) throw new RequestError(404, '续学码或昵称不匹配。');
+      return json(response, 200, { className: classroom.name, events: Object.values(student.events) });
+    }
+    const result = await data.change((state) => {
+      const classroom = containerFor(state);
       if (!classroom) throw new RequestError(404, '班级链接无效。');
       let student = classroom.students.find((entry) => entry.identity === identity);
       if (!student) {
@@ -194,12 +215,16 @@ export async function createApp({ teachers = {}, dataPath, now = () => new Date(
       for (const event of events) {
         const key = eventKey(event);
         if (Object.hasOwn(student.events, key)) continue;
-        const { kind, id, day, correct } = event;
-        student.events[key] = { kind, id, day, ...(kind.startsWith('attempt-') ? { correct } : {}) };
+        const { kind, id, day, correct, seconds } = event;
+        student.events[key] = { kind, id, day,
+          ...(kind.startsWith('attempt-') || kind === 'review' ? { correct } : {}),
+          ...(seconds ? { seconds } : {}),
+        };
         changed = true;
       }
       if (changed) student.updatedAt = now().toISOString();
-      return { className: classroom.name };
+      const confirmed = input.pull === true ? Object.values(student.events) : events.map((event) => student.events[eventKey(event)]);
+      return { className: classroom.name, events: confirmed };
     });
     json(response, 200, result);
   }
@@ -224,6 +249,14 @@ export async function createApp({ teachers = {}, dataPath, now = () => new Date(
     const owned = data.read().classes.filter((item) => item.owner === username);
     if (path === '/api/classes' && method === 'GET') {
       return json(response, 200, { classes: owned.map(({ code, name }) => ({ code, name })) });
+    }
+    if (path === '/api/classes/compare' && method === 'GET') {
+      return json(response, 200, { classes: owned.map((item) => {
+        const count = item.students.length;
+        const learned = item.students.reduce((total, student) => total
+          + Object.values(student.events).filter((event) => event.kind === 'learn').length, 0);
+        return { name: item.name, count, average: count ? Math.round(learned / count * 10) / 10 : null };
+      }) });
     }
     if (path === '/api/classes' && method === 'POST') {
       const name = clean((await body(request)).name, 40);

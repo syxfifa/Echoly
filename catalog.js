@@ -8,8 +8,58 @@ const dayFilter = byId('day-filter');
 const search = byId('catalog-search');
 const detail = byId('detail-content');
 const modeButtons = [...document.querySelectorAll('[data-mode]')];
-const classCode = new URLSearchParams(location.search).get('class');
+const classCode = new URLSearchParams(location.search).get('class')?.trim().slice(0, 32) || '';
 if (classCode) byId('catalog-start').href = 'learn.html?' + new URLSearchParams({ class: classCode });
+const selectionStore = EcholyProgress.storageFor(window);
+let selection = EcholyProgress.readSelection(selectionStore, classCode);
+const chosen = new Set(selection.ids);
+let visibleEntries = [];
+const practiceSelected = byId('practice-selected');
+practiceSelected.href = byId('catalog-start').href + '#selection';
+function saveSelection(reset = false) {
+  selection = { ...selection, ids: [...chosen], done: reset ? [] : selection.done };
+  EcholyProgress.saveSelection(selectionStore, classCode, selection);
+}
+function selectionStatus() {
+  const checkbox = byId('select-results');
+  const count = visibleEntries.filter((entry) => chosen.has(entry.id)).length;
+  checkbox.checked = visibleEntries.length > 0 && count === visibleEntries.length;
+  checkbox.indeterminate = count > 0 && count < visibleEntries.length;
+  checkbox.disabled = !visibleEntries.length;
+  practiceSelected.hidden = chosen.size === 0;
+  byId('selection-count').textContent = '已勾选 ' + chosen.size + ' 词';
+}
+byId('select-results').addEventListener('change', (event) => {
+  for (const entry of visibleEntries) {
+    if (event.target.checked) chosen.add(entry.id);
+    else chosen.delete(entry.id);
+  }
+  saveSelection(true);
+  renderResults();
+});
+practiceSelected.addEventListener('click', () => saveSelection(true));
+const suggested = byId('suggest-next');
+const past = selection.last;
+if (past?.date < EcholyProgress.dateKey()) {
+  const nextEntry = book.entries.find((entry) => entry.id > past.id && (entry.unit !== past.unit || entry.day > past.day));
+  if (nextEntry) {
+    suggested.hidden = false;
+    suggested.addEventListener('click', () => {
+      const target = book.units.find((item) => item.id === nextEntry.unit);
+      mode = 'words';
+      modeButtons.forEach((control) => control.setAttribute('aria-pressed', String(control.dataset.mode === mode)));
+      byId('search-label').textContent = '搜索词汇';
+      search.value = '';
+      setUnit(target);
+      dayFilter.value = String(nextEntry.day);
+      chosen.clear();
+      book.entries.filter((entry) => entry.unit === target.id && entry.day === nextEntry.day).forEach((entry) => chosen.add(entry.id));
+      selection.autoDate = EcholyProgress.dateKey();
+      saveSelection(true);
+      renderResults();
+    });
+  }
+}
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -94,10 +144,27 @@ function renderResults() {
   );
   if (!entries.includes(selected)) selected = entries[0] ?? null;
   const label = mode === 'words' ? '词条' : '句子';
+  visibleEntries = mode === 'words' ? entries : [];
+  document.querySelector('.catalog-selection').hidden = mode !== 'words';
+  selectionStatus();
   byId('results-count').textContent = entries.length ? `${entries.length} 条${label}` : '没有匹配项，请调整任务天次或搜索词。';
 
   const rows = entries.map((entry) => {
     const li = element('li');
+    if (mode === 'words') {
+      li.className = 'catalog-selectable';
+      const checkbox = element('input');
+      checkbox.type = 'checkbox';
+      checkbox.checked = chosen.has(entry.id);
+      checkbox.setAttribute('aria-label', '勾选 ' + entry.english);
+      checkbox.addEventListener('change', () => {
+        if (checkbox.checked) chosen.add(entry.id);
+        else chosen.delete(entry.id);
+        saveSelection(true);
+        selectionStatus();
+      });
+      li.append(checkbox);
+    }
     const control = button('', 'catalog-item', () => {
       selected = entry;
       results.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
@@ -154,3 +221,4 @@ document.querySelector('.catalog-back').addEventListener('click', (event) => {
   (results.querySelector('[aria-pressed="true"]') ?? search).focus();
 });
 setUnit(unit);
+if (!suggested.hidden && selection.autoDate !== EcholyProgress.dateKey()) suggested.click();

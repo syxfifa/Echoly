@@ -1,6 +1,39 @@
 'use strict';
 
-globalThis.mountEcholyRecorder = function mountEcholyRecorder(panel) {
+globalThis.scoreEcholyRecording = function scoreEcholyRecording(samples, sampleRate, phrase) {
+  const expected = phrase.toLowerCase().split(/\s+/).reduce((total, word) => {
+    const plain = word.replace(/[^a-z]/g, '');
+    return total + Math.max(1, (plain.replace(/e$/, '').match(/[aeiouy]+/g) || []).length);
+  }, 0);
+  const frames = [];
+  const frameSize = Math.max(1, Math.floor(sampleRate * 0.02));
+  let peak = 0;
+  for (let start = 0; start + frameSize <= samples.length; start += frameSize) {
+    let max = 0;
+    for (let i = start; i < start + frameSize; i += 1) max = Math.max(max, Math.abs(samples[i]));
+    peak = Math.max(peak, max);
+    frames.push(max);
+  }
+  const threshold = Math.max(0.04, peak * 0.2);
+  let voiced = 0;
+  let quiet = 10;
+  let groups = 0;
+  for (const max of frames) {
+    if (max < threshold) quiet += 1;
+    else {
+      voiced += 1;
+      if (quiet >= 9) groups += 1;
+      quiet = 0;
+    }
+  }
+  const seconds = samples.length / sampleRate;
+  const audible = seconds >= 0.35 && voiced >= Math.max(3, frames.length * 0.15);
+  const stars = !audible ? 1 : peak >= 0.06 && Math.abs(groups - expected) <= 1 ? 3 : 2;
+  return { stars, seconds, groups, expected, hint: !audible ? '声音过短或较小，可以再读一次。'
+    : Math.abs(groups - expected) > 1 ? '可以放慢一点，读清每个音节。' : '声音清楚，可以回放对照。' };
+};
+
+globalThis.mountEcholyRecorder = function mountEcholyRecorder(panel, phrase) {
   const start = panel.querySelector('[data-record]');
   const file = panel.querySelector('[type="file"]');
   const audio = panel.querySelector('audio');
@@ -12,6 +45,7 @@ globalThis.mountEcholyRecorder = function mountEcholyRecorder(panel) {
   let timer;
   let disposed = false;
   let generation = 0;
+  let audioRevision = 0;
 
   function release() {
     clearTimeout(timer);
@@ -21,6 +55,7 @@ globalThis.mountEcholyRecorder = function mountEcholyRecorder(panel) {
   }
 
   function clearAudio() {
+    audioRevision += 1;
     audio.pause();
     audio.removeAttribute('src');
     if (url) URL.revokeObjectURL(url);
@@ -34,6 +69,25 @@ globalThis.mountEcholyRecorder = function mountEcholyRecorder(panel) {
     audio.src = url;
     audio.hidden = false;
     status.textContent = '可以播放录音。';
+    score(blob);
+  }
+
+  async function score(blob) {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContext || !phrase) return;
+    const revision = audioRevision;
+    let context;
+    try {
+      context = new AudioContext();
+      const data = await context.decodeAudioData(await blob.arrayBuffer());
+      if (disposed || revision !== audioRevision) return;
+      const score = scoreEcholyRecording(data.getChannelData(0), data.sampleRate, phrase);
+      status.textContent = `录音反馈 ${score.stars} / 3 星 · ${score.seconds.toFixed(1)} 秒 · ${score.hint} 评分依据为时长、音量和节奏。`;
+    } catch {
+      if (!disposed && revision === audioRevision && url) status.textContent = '此录音无法分析，仍可尝试回放。';
+    } finally {
+      if (context) context.close().catch(() => {});
+    }
   }
 
   function resetButton() {

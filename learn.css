@@ -32,6 +32,28 @@
 .study-answer { background: var(--word); border-radius: 8px; min-height: 53px; padding: 12px; overflow-wrap: anywhere; }
 .study-choice { display: flex; flex-wrap: wrap; gap: 9px; align-items: end; }
 .study-choice .study-field { flex: 1 1 160px; }
+.study-panel details > * + *, .quiz-body > * + * { margin-top: 10px; }
+.study-check { display: flex; gap: 8px; align-items: center; }
+.study-check input { width: 20px; height: 20px; accent-color: var(--accent); }
+.review-notice { margin-bottom: 12px; }
+.quiz-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(125px, 100%), 1fr)); gap: 8px; }
+.quiz-board button { min-height: 44px; min-width: 0; overflow-wrap: anywhere; }
+.quiz-board [aria-pressed="true"] { background: var(--word); }
+.quiz-picture { max-width: 245px; width: 100%; margin: 0 auto; }
+.quiz-picture img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 7px; }
+.quiz-image-choice { padding: 6px; }
+.quiz-a11y { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+.quiz-mask { font-variant-numeric: tabular-nums; letter-spacing: .075em; }
+.report-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: 10px; }
+.report-metrics div { background: var(--wash); padding: 8px; border-radius: 8px; }
+.report-metrics dt { font-size: .82rem; color: var(--muted); }
+.report-metrics dd { margin: 4px 0 0; font-weight: 650; }
+.report-table { white-space: normal; }
+.report-table th, .report-table td { padding-inline: 6px; }
+.report-share { white-space: pre-line; overflow-wrap: anywhere; }
+.study-badges { list-style: none; padding: 0; }
+.study-badges li { display: flex; justify-content: space-between; align-items: center; gap: 7px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.study-badges .badge-earned { font-weight: 650; color: var(--accent); }
 .study-layout .focus { grid-template-columns: minmax(0, 1fr) minmax(0, .83fr); }
 .study-layout .focus .word { white-space: normal; overflow-wrap: anywhere; }
 @media (min-width: 761px) and (max-width: 1000px) {
