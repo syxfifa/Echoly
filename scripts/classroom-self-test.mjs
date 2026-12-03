@@ -1,0 +1,88 @@
+import assert from 'node:assert/strict';
+import { mkdtemp, rm, rmdir } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { createApp } from '../server.mjs';
+
+export async function checkClassroom() {
+  const folder = await mkdtemp(join(tmpdir(), 'echoly-classroom-'));
+  const dataPath = join(folder, 'state.json');
+  const teachers = { alpha: 'test-alpha-123', beta: 'test-beta-123' };
+  const now = () => new Date(2026, 11, 4, 12);
+  let server;
+  let origin;
+  async function start() {
+    server = await createApp({ teachers, dataPath, now });
+    await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+    origin = 'http://127.0.0.1:' + server.address().port;
+  }
+  async function stop() {
+    if (!server?.listening) return;
+    await new Promise((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
+  }
+  async function request(path, { payload, cookie, status = 200 } = {}) {
+    const headers = {};
+    if (payload) headers['Content-Type'] = 'application/json';
+    if (cookie) headers.Cookie = cookie;
+    const response = await fetch(origin + path, { method: payload ? 'POST' : 'GET', headers, body: JSON.stringify(payload) });
+    const content = await response.json();
+    assert.equal(response.status, status, `${path}: ${JSON.stringify(content)}`);
+    return { content, cookie: response.headers.get('set-cookie')?.split(';')[0] };
+  }
+  async function login(username) {
+    const { cookie } = await request('/api/teacher/login', { payload: { username, password: teachers[username] } });
+    assert.match(cookie, /^echoly_teacher=/);
+    return cookie;
+  }
+  try {
+    await start();
+    const page = await fetch(origin + '/teacher.html');
+    assert.equal(page.status, 200);
+    await page.text();
+    await request('/server.mjs', { status: 404 });
+    await request('/api/classes', { status: 401 });
+    await request('/api/teacher/login', { payload: { username: 'alpha', password: 'wrong-pass' }, status: 401 });
+    let alpha = await login('alpha');
+    const beta = await login('beta');
+    const { content: classroom } = await request('/api/classes', { payload: { name: '四年级一班' }, cookie: alpha, status: 201 });
+    const listing = `/api/classes/${classroom.code}/students`;
+    assert.equal((await request('/api/classes', { cookie: beta })).content.classes.length, 0);
+    await request(listing, { cookie: beta, status: 404 });
+    const guest = { classCode: classroom.code, deviceKey: 'a'.repeat(64), name: '同名学生' };
+    const events = [
+      { kind: 'learn', id: 1, day: '2026-12-03' },
+      { kind: 'learn', id: 2, day: '2026-12-03' },
+      { kind: 'review', id: 1, day: '2026-12-04' },
+      { kind: 'attempt-spelling', id: 1, day: '2026-12-03', correct: false },
+      { kind: 'spelling', id: 1, day: '2026-12-03' },
+      { kind: 'attempt-sentence', id: 1, day: '2026-12-04', correct: true },
+      { kind: 'sentence', id: 1, day: '2026-12-04' },
+    ];
+    await request('/api/student/sync', { payload: { ...guest, events: [...events, { ...events[0], id: -1 }] }, status: 400 });
+    const send = (deviceKey, updates) => request('/api/student/sync', { payload: { ...guest, deviceKey, events: updates } });
+    await Promise.all([send(guest.deviceKey, events), send(guest.deviceKey, events), send('b'.repeat(64), [])]);
+    let result = (await request(listing, { cookie: alpha })).content.students;
+    assert.equal(result.length, 2);
+    assert.equal(new Set(result.map((student) => student.id)).size, 2);
+    const first = result.find((entry) => entry.learned.length);
+    assert.equal(first.name, '同名学生');
+    assert.equal(first.learned.length, 2);
+    assert.equal(first.units[0].learned, 2);
+    assert.equal(first.due, 1);
+    assert.equal(first.correctRate, 50);
+    assert.equal(first.spelling, 1);
+    assert.equal(first.sentences, 1);
+    assert.equal('identity' in first, false);
+    await request('/api/teacher/logout', { payload: {}, cookie: alpha });
+    await request(listing, { cookie: alpha, status: 401 });
+    await stop();
+    await start();
+    alpha = await login('alpha');
+    result = (await request(listing, { cookie: alpha })).content.students;
+    assert.deepEqual(result.find((entry) => entry.id === first.id), first, 'Persist class records across restarts.');
+  } finally {
+    await stop();
+    await rm(dataPath, { force: true });
+    await rmdir(folder);
+  }
+}

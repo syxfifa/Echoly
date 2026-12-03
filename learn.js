@@ -5,10 +5,12 @@
   const { dateKey, goal, normalize, open, storageFor } = EcholyProgress;
   const store = storageFor(window);
   const classCode = new URLSearchParams(location.search).get('class')?.trim().slice(0, 32) || '';
+  const invited = /^ec_[A-Za-z0-9_-]{22}$/.test(classCode);
   const profileKey = 'echoly:profile:' + encodeURIComponent(classCode);
   const byId = (id) => document.getElementById(id);
   const main = byId('study');
   const profileButton = byId('profile-button');
+  const syncStatus = byId('sync-status');
   const navigation = byId('study-nav');
   const navButtons = [...navigation.querySelectorAll('[data-view]')];
   if (classCode) byId('study-catalog').href = 'index.html?' + new URLSearchParams({ class: classCode });
@@ -18,6 +20,23 @@
   let practiceUnit;
   let activeView = 'today';
   let disposeRecorder;
+  let classroomSync;
+
+  function startSync() {
+    classroomSync?.stop();
+    classroomSync = null;
+    syncStatus.textContent = '';
+    if (!profile || !invited) return;
+    if (!/^https?:$/.test(location.protocol)) {
+      syncStatus.textContent = '通过 Echoly 服务打开班级链接即可同步。';
+      return;
+    }
+    classroomSync = createEcholyStudentSync({
+      store, classCode, name: profile, progress: record,
+      setStatus(text) { syncStatus.textContent = text; },
+    });
+    classroomSync.flush();
+  }
 
   function node(tag, text, className) {
     const element = document.createElement(tag);
@@ -113,9 +132,11 @@
       store.set(profileKey, name);
       record = open(store, book.id, { classCode, name });
       show('today');
+      startSync();
     });
-    main.append(page('开始学习', classCode ? '班级 ' + classCode : '四年级英语上册'),
-      panel(node('p', '填写姓名或昵称后即可开始。进度保存在当前浏览器。', 'muted'), form));
+    main.append(page('开始学习', invited ? '班级邀请 · 四年级英语上册' : classCode ? '班级 ' + classCode : '四年级英语上册'),
+      panel(node('p', invited ? '填写姓名或昵称后即可加入。学习进度会同步给老师。'
+        : '填写姓名或昵称后即可开始。进度保存在当前浏览器。', 'muted'), form));
   }
 
   function dashboard() {
@@ -143,7 +164,8 @@
       actions(button('拼写练习', () => show('spelling')), button('连词成句', () => show('sentence'))),
       node('p', `已完成拼写 ${current.spelling} 题 · 连词成句 ${current.sentences} 题`, 'muted study-hint'));
     content.append(focus, tasks, exercises);
-    main.append(page('今日学习', [classCode && '班级 ' + classCode, book.title].filter(Boolean).join(' · ')), content);
+    const classLabel = invited ? '班级学习' : classCode && '班级 ' + classCode;
+    main.append(page('今日学习', [classLabel, book.title].filter(Boolean).join(' · ')), content);
   }
 
   function followAlong(kind) {
@@ -184,7 +206,10 @@
       const today = dateKey();
       const latest = getProgress();
       const eligible = isReview ? latest.due.some((item) => item.id === entry.id) : latest.next?.id === entry.id;
-      if (eligible) record.complete(kind === 'new' ? 'learn' : kind, entry.id, today);
+      if (eligible) {
+        record.complete(kind === 'new' ? 'learn' : kind, entry.id, today);
+        classroomSync?.flush();
+      }
       message.textContent = '进度已更新，可以继续。';
       if (!store.available) message.textContent = '浏览器无法保存进度，本次记录仅在当前页面有效。';
       next.hidden = false;
@@ -225,11 +250,16 @@
     const next = button('下一题', () => show(kind), true);
     next.hidden = true;
     function check(answer) {
-      if (normalize(answer) !== normalize(entry.english)) {
+      const day = dateKey();
+      const correct = normalize(answer) === normalize(entry.english);
+      const firstAttempt = record.attempt(kind, entry.id, day, correct);
+      if (!correct) {
+        if (firstAttempt) classroomSync?.flush();
         response.textContent = '答案还不完全正确，再试一次。';
         return false;
       }
-      record.complete(kind, entry.id, dateKey());
+      record.complete(kind, entry.id, day);
+      classroomSync?.flush();
       response.textContent = store.available ? '答对了！' : '答对了！本次记录仅在当前页面有效。';
       next.hidden = false;
       next.focus();
@@ -326,7 +356,10 @@
   for (const control of navButtons) control.addEventListener('click', () => show(control.dataset.view));
   profileButton.addEventListener('click', () => show('profile'));
   addEventListener('storage', () => { if (profile && activeView === 'today') show('today', false); });
+  addEventListener('online', () => classroomSync?.flush());
+  addEventListener('storage', () => classroomSync?.flush());
   addEventListener('pagehide', () => disposeRecorder?.());
   addEventListener('pageshow', (event) => { if (event.persisted) show(activeView, false); });
   show('today', false);
+  startSync();
 })();

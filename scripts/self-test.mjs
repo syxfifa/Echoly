@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { Script, runInNewContext } from 'node:vm';
+import { checkClassroom } from './classroom-self-test.mjs';
 
 function parseVersion(version) {
   assert.match(version, /^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$/,
@@ -63,7 +64,7 @@ for (const entry of [...entries, ...sentences]) {
 const learnHtml = readFileSync(new URL('../learn.html', import.meta.url), 'utf8');
 assert.match(learnHtml, /href="learn\.css"/);
 assert.ok(readFileSync(new URL('../learn.css', import.meta.url), 'utf8').length > 0);
-for (const name of ['progress.js', 'speech.js', 'recorder.js', 'learn.js']) {
+for (const name of ['progress.js', 'speech.js', 'recorder.js', 'student-sync.js', 'learn.js']) {
   assert.ok(learnHtml.includes(`src="${name}" defer`));
   new Script(readFileSync(new URL('../' + name, import.meta.url), 'utf8'), { filename: name });
 }
@@ -106,5 +107,15 @@ const blocked = storageFor({ get localStorage() { throw new Error('Storage block
 assert.equal(open(blocked, 'grade4-upper', profile).complete('learn', 1, '2026-12-03'), true);
 assert.equal(blocked.available, false);
 assert.equal(open(blocked, 'grade4-upper', profile).snapshot(entries, '2026-12-03').known.length, 1);
+assert.equal(progress.attempt('spelling', 1, '2026-12-04', false), true);
+assert.equal(progress.attempt('spelling', 1, '2026-12-04', true), false);
+assert.equal(progress.snapshot(entries, '2026-12-04').attempts, 1);
+assert.equal(progress.snapshot(entries, '2026-12-04').correct, 0);
+const teacherHtml = readFileSync(new URL('../teacher.html', import.meta.url), 'utf8');
+assert.match(teacherHtml, /src="teacher\.js" defer/);
+assert.match(teacherHtml, /href="teacher\.css"/);
+assert.ok(readFileSync(new URL('../teacher.css', import.meta.url), 'utf8').length > 0);
+new Script(readFileSync(new URL('../teacher.js', import.meta.url), 'utf8'), { filename: 'teacher.js' });
+await checkClassroom();
 
 console.log(`Self-test passed (VERSION ${versionLine}).`);

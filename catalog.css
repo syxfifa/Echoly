@@ -1,5 +1,6 @@
 .catalog-masthead { grid-template-columns: 1fr auto; }
 .catalog-start { text-decoration: none; }
+.catalog-entry-links { display: flex; gap: 8px; }
 .catalog-heading { margin-bottom: 16px; }
 .catalog-units button { align-items: center; }
 .catalog-units [aria-current="true"] {

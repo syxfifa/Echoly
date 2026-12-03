@@ -78,38 +78,61 @@ globalThis.EcholyProgress = (() => {
       return true;
     }
 
-    function snapshot(entries, today) {
-      const learned = new Map();
-      const reviewed = new Map();
-      let spelling = 0;
-      let sentences = 0;
-      for (const [key, day] of store.records(prefix)) {
-        const [kind, rawId] = key.slice(prefix.length).split(':');
-        const id = Number(rawId);
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) continue;
-        if (kind === 'learn') learned.set(id, day);
-        if (kind === 'review') {
-          const current = reviewed.get(id) ?? { last: '', count: 0 };
-          reviewed.set(id, { last: current.last > day ? current.last : day, count: current.count + 1 });
-        }
-        if (kind === 'spelling') spelling += 1;
-        if (kind === 'sentence') sentences += 1;
-      }
-
-      const known = entries.filter((entry) => learned.has(entry.id));
-      const todayCount = known.filter((entry) => learned.get(entry.id) === today).length;
-      const next = todayCount >= goal ? null : entries.find((entry) => !learned.has(entry.id)) ?? null;
-      const due = known.filter((entry) => {
-        const history = reviewed.get(entry.id);
-        const interval = intervals[Math.min(history?.count ?? 0, intervals.length - 1)];
-        return addDays(history?.last || learned.get(entry.id), interval) <= today;
-      });
-      return { known, todayCount, next, due, spelling, sentences };
+    function attempt(kind, id, day, correct) {
+      const key = keyFor('attempt-' + kind, id, day);
+      if (store.get(key)) return false;
+      store.set(key, day + '|' + (correct ? '1' : '0'));
+      return true;
     }
 
-    return { complete, snapshot, has: (kind, id, day) => Boolean(store.get(keyFor(kind, id, day))) };
+    function events() {
+      return store.records(prefix).flatMap(([key, value]) => {
+        if (typeof value !== 'string') return [];
+        const [kind, rawId] = key.slice(prefix.length).split(':');
+        const [day, correct] = value.split('|');
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return [];
+        const event = { kind, id: Number(rawId), day };
+        if (correct !== undefined) event.correct = correct === '1';
+        return [event];
+      });
+    }
+
+    return { complete, attempt, events, snapshot: (entries, today) => summarize(entries, events(), today),
+      has: (kind, id, day) => Boolean(store.get(keyFor(kind, id, day))) };
+  }
+
+  function summarize(entries, events, today) {
+    const learned = new Map();
+    const reviewed = new Map();
+    let spelling = 0;
+    let sentences = 0;
+    let attempts = 0;
+    let correct = 0;
+    for (const { kind, id, day, correct: right } of events) {
+      if (kind === 'learn') learned.set(id, day);
+      if (kind === 'review') {
+        const current = reviewed.get(id) ?? { last: '', count: 0 };
+        reviewed.set(id, { last: current.last > day ? current.last : day, count: current.count + 1 });
+      }
+      if (kind === 'spelling') spelling += 1;
+      if (kind === 'sentence') sentences += 1;
+      if (kind.startsWith('attempt-')) {
+        attempts += 1;
+        if (right) correct += 1;
+      }
+    }
+    const known = entries.filter((entry) => learned.has(entry.id));
+    const todayCount = known.filter((entry) => learned.get(entry.id) === today).length;
+    const next = todayCount >= goal ? null : entries.find((entry) => !learned.has(entry.id)) ?? null;
+    const due = known.filter((entry) => {
+      const history = reviewed.get(entry.id);
+      const interval = intervals[Math.min(history?.count ?? 0, intervals.length - 1)];
+      return addDays(history?.last || learned.get(entry.id), interval) <= today;
+    });
+    return { known, todayCount, next, due, spelling, sentences, attempts, correct };
   }
 
   const normalize = (value) => value.trim().toLowerCase().replace(/[’]/g, "'").replace(/\s+/g, ' ');
-  return { dateKey, goal, normalize, open, storageFor };
+  const eventKey = ({ kind, id, day }) => kind + ':' + id + (kind === 'learn' ? '' : ':' + day);
+  return { dateKey, eventKey, goal, normalize, open, storageFor, summarize };
 })();

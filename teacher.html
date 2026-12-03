@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="study">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Echoly · 教师端</title>
+  <link rel="stylesheet" href="design/preview.css">
+  <link rel="stylesheet" href="learn.css">
+  <link rel="stylesheet" href="teacher.css">
+  <script src="teacher.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <header class="masthead classroom-masthead">
+      <div class="wordmark">
+        <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+          <path d="M5 13v4m5-8v12m5-16v20m5-16v12m5-8v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>Echoly</span>
+      </div>
+      <a class="quiet" href="learn.html">学生端</a>
+      <button type="button" class="quiet" id="sign-out" hidden>退出登录</button>
+    </header>
+    <div class="app-grid">
+      <nav class="rail" id="class-list" aria-label="我的班级" hidden></nav>
+      <main id="classroom">
+        <noscript><p>请启用 JavaScript 以使用教师端。</p></noscript>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

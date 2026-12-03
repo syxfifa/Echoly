@@ -1,0 +1,283 @@
+'use strict';
+
+(() => {
+  const main = document.getElementById('classroom');
+  const rail = document.getElementById('class-list');
+  const signOut = document.getElementById('sign-out');
+  let classes = [];
+  let selected;
+  let revision = 0;
+
+  function make(tag, text, className) {
+    const element = document.createElement(tag);
+    if (text) element.textContent = text;
+    if (className) element.className = className;
+    return element;
+  }
+
+  function button(label, run, className = 'quiet') {
+    const item = make('button', label, className);
+    item.type = 'button';
+    item.addEventListener('click', run);
+    return item;
+  }
+
+  function status() {
+    const element = make('p', null, 'muted study-status');
+    element.setAttribute('role', 'status');
+    return element;
+  }
+
+  function field(label, name, type = 'text', limit = 64) {
+    const wrapper = make('label', label, 'study-field');
+    const input = make('input');
+    input.name = name;
+    input.type = type;
+    input.maxLength = limit;
+    input.required = true;
+    wrapper.append(input);
+    return { wrapper, input };
+  }
+
+  async function request(path, payload) {
+    if (!/^https?:$/.test(location.protocol)) throw new Error('请启动 Echoly 服务，再通过浏览器的 HTTP 或 HTTPS 地址打开教师端。');
+    const response = await fetch('api/' + path, payload ? {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    } : undefined);
+    if (!response.headers.get('content-type')?.includes('application/json')) {
+      throw new Error('此地址未提供教师服务，请从 Echoly 服务打开。');
+    }
+    const data = await response.json();
+    if (!response.ok) {
+      const error = new Error(data.error);
+      error.status = response.status;
+      throw error;
+    }
+    return data;
+  }
+
+  function login(message) {
+    revision += 1;
+    classes = [];
+    selected = null;
+    rail.hidden = true;
+    signOut.hidden = true;
+    const username = field('教师账号', 'username');
+    username.input.autocomplete = 'username';
+    const password = field('密码', 'password', 'password', 256);
+    password.input.autocomplete = 'current-password';
+    const form = make('form', null, 'study-form');
+    const submit = make('button', '登录', 'primary');
+    submit.type = 'submit';
+    const messageBox = status();
+    messageBox.textContent = message || '';
+    form.append(username.wrapper, password.wrapper, submit, messageBox);
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      submit.disabled = true;
+      messageBox.textContent = '正在登录…';
+      try {
+        await request('teacher/login', { username: username.input.value, password: password.input.value });
+        await loadClasses();
+      } catch (error) {
+        messageBox.textContent = error.message || '无法登录，请检查连接。';
+        submit.disabled = false;
+      }
+    });
+    const panel = make('section', null, 'glass study-panel');
+    panel.append(form);
+    const title = make('div', null, 'classroom-header');
+    title.append(make('h1', '教师登录'));
+    main.replaceChildren(title, panel);
+  }
+
+  function drawRail() {
+    rail.hidden = false;
+    signOut.hidden = false;
+    const links = classes.map((item) => {
+      const link = button(item.name, () => render(item), 'nav-button');
+      if (selected?.code === item.code) link.setAttribute('aria-current', 'page');
+      return link;
+    });
+    links.push(button('新建班级', createClass, 'nav-button'));
+    rail.replaceChildren(...links);
+  }
+
+  function createClass() {
+    revision += 1;
+    selected = null;
+    drawRail();
+    const name = field('班级名称', 'name', 'text', 40);
+    const form = make('form', null, 'study-form');
+    const submit = make('button', '创建班级', 'primary');
+    submit.type = 'submit';
+    const message = status();
+    form.append(name.wrapper, submit, message);
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      submit.disabled = true;
+      try {
+        const item = await request('classes', { name: name.input.value });
+        classes.push(item);
+        render(item);
+      } catch (error) {
+        if (error.status === 401) return login(error.message);
+        message.textContent = error.message || '暂时无法创建班级。';
+        submit.disabled = false;
+      }
+    });
+    const panel = make('section', null, 'glass study-panel');
+    const title = make('div', null, 'classroom-header');
+    title.append(make('h1', '新建班级'));
+    panel.append(make('p', '班级创建后会生成学生加入链接。', 'muted'), form);
+    main.replaceChildren(title, panel);
+    name.input.focus();
+  }
+
+  function inviteLink(item) {
+    const link = new URL('learn.html', location.href);
+    link.searchParams.set('class', item.code);
+    const { wrapper, input } = field('学生加入链接', 'invite', 'url');
+    input.readOnly = true;
+    input.value = link.href;
+    const message = status();
+    const copy = button('复制链接', async () => {
+      try {
+        await navigator.clipboard.writeText(link.href);
+        message.textContent = '链接已复制。';
+      } catch {
+        input.focus();
+        input.select();
+        message.textContent = '已选中链接，可以手动复制。';
+      }
+    });
+    const section = make('section', null, 'glass classroom-panel');
+    const toolbar = make('div', null, 'classroom-toolbar');
+    toolbar.append(wrapper, copy);
+    section.append(toolbar, message);
+    return section;
+  }
+
+  function metric(label, value, detail) {
+    const card = make('div', null, 'metric');
+    card.append(make('span', label), make('strong', value), make('small', detail));
+    return card;
+  }
+
+  function overview(students) {
+    const correct = students.reduce((total, student) => total + student.correct, 0);
+    const attempts = students.reduce((total, student) => total + student.attempts, 0);
+    const due = students.reduce((total, student) => total + student.due, 0);
+    const section = make('section', null, 'glass teacher-overview classroom-overview');
+    section.setAttribute('aria-label', '班级学习总览');
+    section.append(metric('已加入学生', students.length + ' 人', '按独立学习档案统计'),
+      metric('首答正确率', attempts ? Math.round(correct / attempts * 100) + '%' : '—', attempts + ' 次首答'),
+      metric('待复习', due + ' 词', '班级合计'));
+    return section;
+  }
+
+  function studentDetail(student, host, trigger) {
+    const title = make('h2', student.name);
+    title.tabIndex = -1;
+    const actions = make('div', null, 'study-actions');
+    actions.append(title, button('关闭详情', () => {
+      host.hidden = true;
+      trigger.focus();
+    }));
+    const units = make('ul', null, 'classroom-units');
+    for (const unit of student.units) {
+      units.append(make('li', `${unit.id} · ${unit.name}，已学 ${unit.learned} / ${unit.total} 词`));
+    }
+    const learned = make('ul', null, 'classroom-words');
+    for (const word of student.learned) learned.append(make('li', `${word.english} · ${word.chinese}`));
+    host.replaceChildren(actions,
+      make('p', `档案 ${student.id.slice(-6)} · 拼写 ${student.spelling} 题 · 连词成句 ${student.sentences} 题`, 'muted'),
+      make('h3', '单元进度'), units, make('h3', '已学词汇'),
+      student.learned.length ? learned : make('p', '暂无已学词汇。', 'muted'));
+    host.hidden = false;
+    title.focus();
+  }
+
+  function roster(students) {
+    const section = make('section', null, 'glass classroom-panel');
+    const heading = make('h2', '学生记录');
+    section.append(heading);
+    if (!students.length) {
+      section.append(make('p', '还没有学生加入。把班级链接发给学生后，再刷新数据。', 'muted classroom-empty'));
+      return section;
+    }
+    const detail = make('section', null, 'classroom-student study-panel');
+    detail.hidden = true;
+    const table = make('table', null, 'classroom-table');
+    table.setAttribute('aria-label', '学生学习情况');
+    const head = table.createTHead().insertRow();
+    for (const label of ['学生', '已学', '首答正确率', '待复习']) {
+      const th = make('th', label);
+      th.scope = 'col';
+      head.append(th);
+    }
+    const body = table.createTBody();
+    for (const student of [...students].sort((left, right) => right.learned.length - left.learned.length)) {
+      const row = body.insertRow();
+      const detailButton = button(student.name, () => studentDetail(student, detail, detailButton), 'link');
+      row.insertCell().append(detailButton, make('div', student.id.slice(-6), 'muted study-hint'));
+      row.insertCell().textContent = student.learned.length + ' 词';
+      row.insertCell().textContent = student.correctRate === null ? '—' : student.correctRate + '%';
+      row.insertCell().textContent = student.due + ' 词';
+    }
+    section.append(table, detail);
+    return section;
+  }
+
+  async function render(item) {
+    const ownRevision = ++revision;
+    selected = item;
+    drawRail();
+    const title = make('div', null, 'classroom-header');
+    const label = make('h1', item.name);
+    label.tabIndex = -1;
+    const refresh = button('刷新数据', () => render(item));
+    refresh.disabled = true;
+    title.append(label, refresh);
+    const message = status();
+    message.textContent = '正在读取学习记录…';
+    main.replaceChildren(title, inviteLink(item), message);
+    label.focus({ preventScroll: true });
+    try {
+      const { students } = await request(`classes/${item.code}/students`);
+      if (ownRevision !== revision) return;
+      message.textContent = '';
+      main.append(overview(students), roster(students));
+    } catch (error) {
+      if (ownRevision !== revision) return;
+      if (error.status === 401) return login(error.message);
+      message.textContent = error.message || '暂时无法读取学习记录。';
+    } finally {
+      refresh.disabled = false;
+    }
+  }
+
+  async function loadClasses() {
+    ({ classes } = await request('classes'));
+    if (classes.length) render(classes[0]);
+    else createClass();
+  }
+
+  signOut.addEventListener('click', async () => {
+    signOut.disabled = true;
+    try {
+      await request('teacher/logout', {});
+      login();
+    } catch (error) {
+      if (error.status === 401) return login();
+      const message = status();
+      message.textContent = error.message;
+      main.append(message);
+    } finally {
+      signOut.disabled = false;
+    }
+  });
+  loadClasses().catch((error) => login(error.status === 401 ? '' : error.message));
+})();

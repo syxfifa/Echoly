@@ -1,0 +1,277 @@
+import { createHash, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
+import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { dirname, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { runInNewContext } from 'node:vm';
+
+const context = {};
+for (const file of ['data/grade4-upper.js', 'progress.js']) {
+  runInNewContext(await readFile(new URL(file, import.meta.url), 'utf8'), context);
+}
+const book = context.ECHOLY_GRADE4_UPPER;
+const { dateKey, summarize, eventKey } = context.EcholyProgress;
+const fileTypes = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+};
+const files = new Set([
+  'index.html', 'learn.html', 'teacher.html', 'catalog.css', 'learn.css', 'teacher.css',
+  'catalog.js', 'learn.js', 'teacher.js', 'progress.js', 'speech.js', 'recorder.js', 'student-sync.js',
+  'data/grade4-upper.js', 'design/preview.css',
+]);
+const kinds = new Set(['learn', 'review', 'spelling', 'sentence', 'attempt-spelling', 'attempt-sentence']);
+const sessionAge = 8 * 60 * 60 * 1000;
+const classPattern = /^ec_[A-Za-z0-9_-]{22}$/;
+const digest = (value) => createHash('sha256').update(value).digest('hex');
+const token = (bytes) => randomBytes(bytes).toString('base64url');
+const clean = (value, max) => typeof value === 'string' && value.trim().length <= max ? value.trim() : '';
+
+class RequestError extends Error {
+  constructor(code, message) {
+    super(message);
+    this.code = code;
+  }
+}
+
+function json(response, code, value, headers = {}) {
+  response.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...headers });
+  response.end(JSON.stringify(value));
+}
+
+async function body(request) {
+  if (!/^application\/json(?:;|$)/i.test(request.headers['content-type'] || '')) {
+    throw new RequestError(415, '请发送 JSON 数据。');
+  }
+  let total = 0;
+  const chunks = [];
+  for await (const chunk of request) {
+    total += chunk.length;
+    if (total > 128 * 1024) throw new RequestError(413, '请求数据过大。');
+    chunks.push(chunk);
+  }
+  try {
+    const data = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+    if (data && typeof data === 'object' && !Array.isArray(data)) return data;
+  } catch {}
+  throw new RequestError(400, '请求数据格式错误。');
+}
+
+function validEvent(event) {
+  if (!event || !kinds.has(event.kind) || !Number.isSafeInteger(event.id) || event.id < 1) return false;
+  const maximum = event.kind.endsWith('sentence') ? book.sentences.length : book.entries.length;
+  if (event.id > maximum || typeof event.day !== 'string' || !/^20\d{2}-\d{2}-\d{2}$/.test(event.day)) return false;
+  const date = new Date(event.day + 'T00:00:00Z');
+  if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== event.day) return false;
+  return !event.kind.startsWith('attempt-') || typeof event.correct === 'boolean';
+}
+
+async function createStore(dataPath) {
+  let current = { classes: [] };
+  if (dataPath) {
+    try {
+      current = JSON.parse(await readFile(dataPath, 'utf8'));
+      if (!Array.isArray(current.classes)) throw new Error('Invalid classroom data file.');
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+    }
+  }
+  let queue = Promise.resolve();
+
+  function change(update) {
+    const result = queue.then(async () => {
+      const next = structuredClone(current);
+      const value = update(next);
+      if (dataPath) {
+        await mkdir(dirname(dataPath), { recursive: true });
+        const temp = dataPath + '.' + token(8) + '.tmp';
+        try {
+          await writeFile(temp, JSON.stringify(next), { flag: 'wx', mode: 0o600 });
+          await rename(temp, dataPath);
+        } catch (error) {
+          await rm(temp, { force: true });
+          throw error;
+        }
+      }
+      current = next;
+      return value;
+    });
+    queue = result.catch(() => {});
+    return result;
+  }
+  return { read: () => current, change };
+}
+
+function studentReport(student, today) {
+  const score = summarize(book.entries, Object.values(student.events), today);
+  const unitTotals = book.units.map(({ id, titleZh }) => ({
+    id, name: titleZh,
+    total: book.entries.filter((entry) => entry.unit === id).length,
+    learned: score.known.filter((entry) => entry.unit === id).length,
+  }));
+  return {
+    id: student.id, name: student.name, updatedAt: student.updatedAt,
+    learned: score.known.map(({ id, unit, english, chinese }) => ({ id, unit, english, chinese })),
+    due: score.due.length, correct: score.correct, attempts: score.attempts,
+    correctRate: score.attempts ? Math.round(score.correct / score.attempts * 100) : null,
+    spelling: score.spelling, sentences: score.sentences, units: unitTotals,
+  };
+}
+
+export async function createApp({ teachers = {}, dataPath, now = () => new Date() } = {}) {
+  if (!teachers || Array.isArray(teachers) || typeof teachers !== 'object') throw new Error('Teacher configuration must be an object.');
+  const data = await createStore(dataPath);
+  const salt = randomBytes(16);
+  const accounts = new Map();
+  for (const [username, password] of Object.entries(teachers)) {
+    if (!username || username !== clean(username, 64) || typeof password !== 'string' || password.length < 8 || password.length > 256) {
+      throw new Error('Teacher accounts require a name and a password of 8–256 characters.');
+    }
+    accounts.set(username, scryptSync(password, salt, 32));
+  }
+  const emptyHash = randomBytes(32);
+  const sessions = new Map();
+  const failures = new Map();
+
+  function session(request) {
+    const id = request.headers.cookie?.split(';').map((part) => part.trim()).find((part) => part.startsWith('echoly_teacher='))?.slice(15);
+    const active = id && sessions.get(id);
+    if (!active || active.expires <= now().getTime()) return null;
+    return { id, ...active };
+  }
+
+  function cookie(request, value, age) {
+    return `echoly_teacher=${value}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${age}${request.socket.encrypted ? '; Secure' : ''}`;
+  }
+
+  async function login(request, response) {
+    if (!accounts.size) throw new RequestError(503, '部署者尚未配置教师账号。');
+    const remote = request.socket.remoteAddress;
+    const when = now().getTime();
+    for (const [address, entry] of failures) if (entry.until <= when) failures.delete(address);
+    for (const [id, value] of sessions) if (value.expires <= when) sessions.delete(id);
+    const attempts = failures.get(remote) ?? { count: 0, until: when + 60000 };
+    if (attempts.count >= 8) throw new RequestError(429, '尝试次数过多，请稍后再试。');
+    const input = await body(request);
+    const username = clean(input.username, 64);
+    const password = typeof input.password === 'string' && input.password.length <= 256 ? input.password : '';
+    const expected = accounts.get(username);
+    const match = timingSafeEqual(scryptSync(password, salt, 32), expected ?? emptyHash);
+    if (!match || !expected) {
+      attempts.count += 1;
+      failures.set(remote, attempts);
+      throw new RequestError(401, '教师账号或密码不正确。');
+    }
+    failures.delete(remote);
+    const previous = session(request);
+    if (previous) sessions.delete(previous.id);
+    const id = token(32);
+    sessions.set(id, { username, expires: when + sessionAge });
+    json(response, 200, { username }, { 'Set-Cookie': cookie(request, id, sessionAge / 1000) });
+  }
+
+  async function sync(request, response) {
+    const input = await body(request);
+    const name = clean(input.name, 24);
+    const { classCode, deviceKey, events } = input;
+    if (!name || typeof classCode !== 'string' || !classPattern.test(classCode)
+      || typeof deviceKey !== 'string' || !/^[0-9a-f]{64}$/.test(deviceKey)
+      || !Array.isArray(events) || events.length > 150 || !events.every(validEvent)) {
+      throw new RequestError(400, '班级或学习记录格式无效。');
+    }
+    const identity = digest(deviceKey);
+    const result = await data.change(({ classes }) => {
+      const classroom = classes.find((item) => item.code === classCode);
+      if (!classroom) throw new RequestError(404, '班级链接无效。');
+      let student = classroom.students.find((entry) => entry.identity === identity);
+      if (!student) {
+        student = { id: token(12), identity, name, updatedAt: now().toISOString(), events: {} };
+        classroom.students.push(student);
+      }
+      if (student.name !== name) throw new RequestError(409, '班级学习档案与当前昵称不匹配。');
+      let changed = false;
+      for (const event of events) {
+        const key = eventKey(event);
+        if (Object.hasOwn(student.events, key)) continue;
+        const { kind, id, day, correct } = event;
+        student.events[key] = { kind, id, day, ...(kind.startsWith('attempt-') ? { correct } : {}) };
+        changed = true;
+      }
+      if (changed) student.updatedAt = now().toISOString();
+      return { className: classroom.name };
+    });
+    json(response, 200, result);
+  }
+
+  async function api(request, response, path) {
+    const method = request.method;
+    if (method === 'POST' && request.headers['sec-fetch-site'] === 'cross-site') {
+      throw new RequestError(403, '请从 Echoly 页面提交请求。');
+    }
+    if (path === '/api/teacher/login' && method === 'POST') return login(request, response);
+    if (path === '/api/student/sync' && method === 'POST') return sync(request, response);
+
+    const authenticated = session(request);
+    if (!authenticated) throw new RequestError(401, '请先登录教师账号。');
+    const { id, username } = authenticated;
+    if (path === '/api/teacher/session' && method === 'GET') return json(response, 200, { username });
+    if (path === '/api/teacher/logout' && method === 'POST') {
+      sessions.delete(id);
+      return json(response, 200, {}, { 'Set-Cookie': cookie(request, '', 0) });
+    }
+
+    const owned = data.read().classes.filter((item) => item.owner === username);
+    if (path === '/api/classes' && method === 'GET') {
+      return json(response, 200, { classes: owned.map(({ code, name }) => ({ code, name })) });
+    }
+    if (path === '/api/classes' && method === 'POST') {
+      const name = clean((await body(request)).name, 40);
+      if (!name) throw new RequestError(400, '请输入班级名称，最多 40 个字符。');
+      const code = 'ec_' + token(16);
+      await data.change(({ classes }) => {
+        if (classes.some((item) => item.owner === username && item.name === name)) {
+          throw new RequestError(409, '你已经创建了这个班级。');
+        }
+        classes.push({ code, owner: username, name, students: [] });
+      });
+      return json(response, 201, { code, name });
+    }
+    const match = path.match(/^\/api\/classes\/(ec_[A-Za-z0-9_-]{22})\/students$/);
+    if (match && method === 'GET') {
+      const classroom = owned.find((item) => item.code === match[1]);
+      if (!classroom) throw new RequestError(404, '没有找到可查看的班级。');
+      const today = dateKey(now());
+      const students = classroom.students.map((entry) => studentReport(entry, today));
+      return json(response, 200, { students });
+    }
+    throw new RequestError(404, '找不到请求的页面。');
+  }
+
+  return createServer(async (request, response) => {
+    try {
+      response.setHeader('X-Content-Type-Options', 'nosniff');
+      const path = new URL(request.url, 'http://localhost').pathname;
+      if (path.startsWith('/api/')) return await api(request, response, path);
+      const file = path === '/' ? 'index.html' : path.slice(1);
+      if (!files.has(file) || !['HEAD', 'GET'].includes(request.method)) throw new RequestError(404, '找不到请求的页面。');
+      const contents = await readFile(new URL(file, import.meta.url));
+      response.writeHead(200, { 'Cache-Control': 'no-cache', 'Content-Type': fileTypes[file.slice(file.lastIndexOf('.'))] });
+      response.end(request.method === 'HEAD' ? undefined : contents);
+    } catch (error) {
+      if (!(error instanceof RequestError)) console.error(error);
+      if (!response.headersSent) json(response, error instanceof RequestError ? error.code : 500,
+        { error: error instanceof RequestError ? error.message : '服务暂时不可用，请稍后重试。' });
+      else response.end();
+    }
+  });
+}
+
+if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
+  const host = process.env.HOST || '127.0.0.1';
+  const port = Number(process.env.PORT || 8080);
+  const teachers = JSON.parse(process.env.ECHOLY_TEACHERS || '{}');
+  const dataPath = resolve(process.env.ECHOLY_DATA || '.echoly/state.json');
+  const server = await createApp({ teachers, dataPath });
+  server.listen(port, host, () => console.log(`Echoly listening at http://${host}:${server.address().port}`));
+}
