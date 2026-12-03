@@ -1,0 +1,27 @@
+#!/bin/sh
+set -eu
+
+if ! command -v node >/dev/null 2>&1; then
+    echo 'Echoly: Node.js is required to run the self-test.' >&2
+    exit 1
+fi
+
+temp_root=$(cd "${TMPDIR:-/tmp}" && pwd -P)
+snapshot=$(mktemp -d "$temp_root/echoly-check.XXXXXXXX")
+case "$snapshot" in
+    "$temp_root"/echoly-check.????????) ;;
+    *) echo 'Echoly: unexpected temporary directory.' >&2; exit 1 ;;
+esac
+trap 'rm -rf -- "$snapshot"' EXIT
+trap 'exit 1' HUP INT TERM
+
+git checkout-index --all --prefix="$snapshot/"
+if git rev-parse --verify --quiet HEAD >/dev/null; then
+    previous_version=$(git show HEAD:VERSION)
+    set -- --previous-version "$previous_version"
+else
+    set --
+fi
+
+cd "$snapshot"
+node scripts/self-test.mjs "$@"
