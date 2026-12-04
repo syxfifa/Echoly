@@ -34,7 +34,7 @@ GitHub 仓库收到 `v<版本号>` 标签后，Actions 会核对根目录 `VERSI
 在服务器的部署目录放置 `compose.image.yaml` 和 `teachers.local.json`。教师文件格式见下方。按需添加 `compose.tls.yaml` 和 `tls/` 证书目录。在同一目录创建 `.env`，将下例的所有者、仓库名和版本替换为实际值。
 
 ```dotenv
-ECHOLY_IMAGE=ghcr.io/your-owner/echoly:1.2.0
+ECHOLY_IMAGE=ghcr.io/your-owner/echoly:1.2.1
 ```
 
 ```sh

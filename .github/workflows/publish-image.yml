@@ -78,7 +78,11 @@ jobs:
               chown 1000:1000 "$bundle.tmp"
               chmod 0400 "$bundle.tmp"
               mv "$bundle.tmp" "$bundle"'
-          curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 --noproxy '*' \
+          if ! "${compose[@]}" up -d --no-deps --pull never --wait --wait-timeout 65 echoly; then
+            "${compose[@]}" logs echoly
+            exit 1
+          fi
+          curl --fail --silent --show-error --noproxy '*' \
             --resolve "$ECHOLY_DOMAIN:443:127.0.0.1" --cacert "$RUNNER_TEMP/echoly.crt" \
             "https://$ECHOLY_DOMAIN/healthz"
           for page in 'teacher.html' 'learn.html?class=ec_test'; do
