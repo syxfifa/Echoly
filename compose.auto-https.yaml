@@ -1,0 +1,63 @@
+name: echoly
+services:
+  echoly:
+    image: ghcr.io/syxfifa/echoly:latest
+    init: true
+    restart: unless-stopped
+    read_only: true
+    ports:
+      - "80:8081"
+      - "443:8080"
+    environment:
+      TZ: "${TZ:-Asia/Shanghai}"
+      ECHOLY_TEACHERS: "${ECHOLY_TEACHERS:?Set ECHOLY_TEACHERS to the teacher account JSON}"
+      ECHOLY_ACME_DOMAIN: "${ECHOLY_DOMAIN:?Set ECHOLY_DOMAIN to your public DNS name}"
+      ECHOLY_ACME_WEBROOT: /var/www/acme
+      ECHOLY_ACME_PEM: "/run/echoly-certs/${ECHOLY_DOMAIN:?Set ECHOLY_DOMAIN}.pem"
+    volumes:
+      - echoly-data:/var/lib/echoly
+      - acme-webroot:/var/www/acme:ro
+      - echoly-certs:/run/echoly-certs:ro
+
+  certbot:
+    image: certbot/certbot:v5.10.0
+    init: true
+    restart: unless-stopped
+    depends_on:
+      - echoly
+    environment:
+      ECHOLY_DOMAIN: "${ECHOLY_DOMAIN:?Set ECHOLY_DOMAIN to your public DNS name}"
+      ECHOLY_ACME_EMAIL: "${ECHOLY_ACME_EMAIL:?Set ECHOLY_ACME_EMAIL for ACME registration}"
+    volumes:
+      - letsencrypt-account:/etc/letsencrypt
+      - acme-webroot:/var/www/acme
+      - echoly-certs:/run/echoly-certs
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        umask 022
+        publish() {
+          live="/etc/letsencrypt/live/$$ECHOLY_DOMAIN"
+          bundle="/run/echoly-certs/$$ECHOLY_DOMAIN.pem"
+          # Publish the key and full chain together so Echoly never reads a mixed pair.
+          (umask 077; cat "$$live/fullchain.pem" "$$live/privkey.pem" > "$$bundle.tmp") &&
+            chown 1000:1000 "$$bundle.tmp" && chmod 0400 "$$bundle.tmp" && mv -f "$$bundle.tmp" "$$bundle"
+        }
+        while :; do
+          if certbot certonly --webroot --webroot-path /var/www/acme --non-interactive \
+              --agree-tos --email "$$ECHOLY_ACME_EMAIL" --keep-until-expiring \
+              --cert-name "$$ECHOLY_DOMAIN" -d "$$ECHOLY_DOMAIN" && publish; then
+            sleep 43200 &
+          else
+            echo 'ACME certificate attempt failed. Retrying in one hour.' >&2
+            sleep 3600 &
+          fi
+          trap 'kill "$$!" 2>/dev/null || true; exit 0' TERM INT
+          wait "$$!"
+        done
+
+volumes:
+  echoly-data:
+  letsencrypt-account:
+  acme-webroot:
+  echoly-certs:

@@ -6,6 +6,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { runInNewContext } from 'node:vm';
 import { emptyState, readState, replaceState } from './state-file.mjs';
+import { createAcmeServer, watchCertificate } from './auto-https.mjs';
 
 const version = (await readFile(new URL('VERSION', import.meta.url), 'utf8')).trim();
 
@@ -299,15 +300,26 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
   const host = process.env.HOST || '127.0.0.1';
   const port = Number(process.env.PORT || 8080);
   const { ECHOLY_TEACHERS_FILE: accountFile, ECHOLY_TLS_CERT: certFile, ECHOLY_TLS_KEY: keyFile } = process.env;
+  const { ECHOLY_ACME_DOMAIN: domain, ECHOLY_ACME_PEM: pem, ECHOLY_ACME_WEBROOT: webroot } = process.env;
+  const automaticTls = Boolean(domain || pem || webroot);
+  if (automaticTls && (!domain || !pem || !webroot || certFile || keyFile)) throw new Error('Automatic HTTPS requires a domain, PEM path and ACME webroot.');
   if (Boolean(certFile) !== Boolean(keyFile)) throw new Error('Set both ECHOLY_TLS_CERT and ECHOLY_TLS_KEY.');
   if (accountFile && process.env.ECHOLY_TEACHERS) throw new Error('Set only one teacher account source.');
   const accountJson = accountFile ? await readFile(accountFile, 'utf8') : process.env.ECHOLY_TEACHERS || '{}';
   const teachers = JSON.parse(accountJson.replace(/^\uFEFF/, ''));
-  const tls = certFile ? { cert: await readFile(certFile), key: await readFile(keyFile) } : undefined;
+  const tls = automaticTls ? {} : (certFile ? { cert: await readFile(certFile), key: await readFile(keyFile) } : undefined);
   const dataPath = resolve(process.env.ECHOLY_DATA || '.echoly/state.json');
   const server = await createApp({ teachers, dataPath, tls, secureCookies: process.env.ECHOLY_SECURE_COOKIES === 'true' });
-  server.listen(port, host, () => console.log(`Echoly ${version} listening at ${tls ? 'https' : 'http'}://${host}:${server.address().port}`));
-  const shutdown = () => server.close();
+  const listen = () => server.listen(port, host, () => console.log(`Echoly ${version} listening at ${tls ? 'https' : 'http'}://${host}:${server.address().port}`));
+  const redirect = automaticTls ? createAcmeServer({ domain, webroot, ready: () => server.listening }) : undefined;
+  redirect?.listen(Number(process.env.ECHOLY_ACME_HTTP_PORT || 8081), host);
+  const stopWatching = redirect ? watchCertificate(server, pem, listen) : undefined;
+  if (!redirect) listen();
+  const shutdown = () => {
+    stopWatching?.();
+    redirect?.close();
+    if (server.listening) server.close();
+  };
   process.once('SIGTERM', shutdown);
   process.once('SIGINT', shutdown);
 }

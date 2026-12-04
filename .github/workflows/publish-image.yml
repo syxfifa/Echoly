@@ -17,6 +17,9 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    concurrency:
+      group: echoly-image-publish
+      queue: max
     env:
       RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
     steps:
@@ -53,6 +56,36 @@ jobs:
             const body = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
             assert.deepEqual(body, {status: "ok", version: process.env.ECHOLY_VERSION});'
 
+      - name: Smoke test automatic HTTPS and both redirects
+        if: ${{ hashFiles('compose.auto-https.yaml') != '' }}
+        shell: bash
+        env:
+          ECHOLY_DOMAIN: study.example.com
+          ECHOLY_ACME_EMAIL: test@example.com
+          ECHOLY_TEACHERS: '{"test":"test-only-password"}'
+        run: |
+          compose=(docker compose -p echoly-auto-check -f compose.auto-https.yaml)
+          trap '"${compose[@]}" down -v' EXIT
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj "/CN=$ECHOLY_DOMAIN" \
+            -addext "subjectAltName=DNS:$ECHOLY_DOMAIN" -keyout "$RUNNER_TEMP/echoly.key" -out "$RUNNER_TEMP/echoly.crt"
+          docker tag "$ECHOLY_IMAGE" ghcr.io/syxfifa/echoly:latest
+          "${compose[@]}" up -d --no-deps --pull never echoly
+          cat "$RUNNER_TEMP/echoly.crt" "$RUNNER_TEMP/echoly.key" | \
+            "${compose[@]}" run --rm -T --no-deps --entrypoint /bin/sh certbot -ec '
+              umask 077
+              bundle="/run/echoly-certs/$ECHOLY_DOMAIN.pem"
+              cat > "$bundle.tmp"
+              chown 1000:1000 "$bundle.tmp"
+              chmod 0400 "$bundle.tmp"
+              mv "$bundle.tmp" "$bundle"'
+          curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 --noproxy '*' \
+            --resolve "$ECHOLY_DOMAIN:443:127.0.0.1" --cacert "$RUNNER_TEMP/echoly.crt" \
+            "https://$ECHOLY_DOMAIN/healthz"
+          for page in 'teacher.html' 'learn.html?class=ec_test'; do
+            location=$(curl --silent --show-error --output /dev/null --write-out '%{redirect_url}' "http://127.0.0.1/$page")
+            test "$location" = "https://$ECHOLY_DOMAIN/$page"
+          done
+
       - uses: docker/setup-qemu-action@v4
         with:
           platforms: arm64
@@ -68,3 +101,13 @@ jobs:
             --tag "$ECHOLY_IMAGE" \
             --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
             --label "org.opencontainers.image.revision=$(git rev-parse HEAD)" .
+
+      - name: Promote the newest stable release to latest
+        shell: bash
+        run: |
+          tags=$(git ls-remote --tags --refs origin)
+          newest=$(printf '%s\n' "$tags" | cut -f2 | sed 's@^refs/tags/@@' | \
+            grep -E '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$' | sort -V | tail -n 1)
+          if [[ "$RELEASE_TAG" == "$newest" ]]; then
+            docker buildx imagetools create --tag "${ECHOLY_IMAGE%:*}:latest" "$ECHOLY_IMAGE"
+          fi

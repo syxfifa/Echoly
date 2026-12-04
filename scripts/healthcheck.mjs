@@ -1,7 +1,7 @@
 import { request as httpRequest } from 'node:http';
 import { request as httpsRequest } from 'node:https';
 
-const tls = Boolean(process.env.ECHOLY_TLS_CERT);
+const tls = Boolean(process.env.ECHOLY_TLS_CERT || process.env.ECHOLY_ACME_PEM);
 const connect = tls ? httpsRequest : httpRequest;
 const request = connect({
   host: '127.0.0.1',

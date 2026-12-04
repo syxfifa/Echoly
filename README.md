@@ -4,6 +4,27 @@ Echoly 提供四年级英语上册跟读、练习和班级进度统计。
 
 ## Docker Compose 部署
 
+### 用域名自动启用 HTTPS 和录音
+
+将域名解析到部署服务器，确认公网 TCP `80` 和 `443` 都能直达 Docker 宿主机。若域名有 AAAA 记录，IPv6 也须可达。这份配置由 Echoly 直接提供 HTTPS，用 Certbot 自动签发、续期并加载 Let's Encrypt 证书。
+
+把 `compose.auto-https.yaml` 下载到部署目录并保存为 `compose.yaml`。在同一目录创建 `.env`，填入实际域名、邮箱和教师账号。教师账号和密码仅保存在部署机上。
+
+```dotenv
+ECHOLY_DOMAIN=study.example.com
+ECHOLY_ACME_EMAIL=admin@example.com
+ECHOLY_TEACHERS='{"teacher":"ReplaceWithYourOwnLongPassword"}'
+```
+
+```sh
+docker compose up -d
+docker compose logs -f certbot
+```
+
+首次签发期间，普通页面会显示正在准备证书。签发成功后，域名下的 HTTP 教师页、学生页和旧班级链接会自动跳转到 HTTPS，并保留路径及查询参数。学生首次使用网页录音时，在浏览器中允许使用麦克风即可。若签发失败，检查域名解析和公网 `80` 端口，Certbot 会自动重试。
+
+默认使用 `ghcr.io/syxfifa/echoly:latest`，更新时执行 `docker compose pull && docker compose up -d`。如已用原来的 Compose 部署，先停旧服务，并沿用相同的 `echoly` 项目名和 `echoly-data` 命名卷。证书及续期状态也保存在各自的命名卷中。
+
 ### 使用 GitHub 构建的镜像
 
 GitHub 仓库收到 `v<版本号>` 标签后，Actions 会核对根目录 `VERSION`、运行自测并启动容器检查 `/healthz`，通过后发布 `ghcr.io/<所有者>/<仓库名>:<版本号>`，支持 Linux `amd64` 和 `arm64`。镜像名称使用小写。发布使用 Actions 自带的 `GITHUB_TOKEN`。首次发布后，可在 GitHub 的包设置中将包设为公开。私有包需要有该包读取权限的 GitHub 账号和含 `read:packages` 的经典令牌，部署前在服务器执行 `docker login ghcr.io`。
@@ -13,7 +34,7 @@ GitHub 仓库收到 `v<版本号>` 标签后，Actions 会核对根目录 `VERSI
 在服务器的部署目录放置 `compose.image.yaml` 和 `teachers.local.json`。教师文件格式见下方。按需添加 `compose.tls.yaml` 和 `tls/` 证书目录。在同一目录创建 `.env`，将下例的所有者、仓库名和版本替换为实际值。
 
 ```dotenv
-ECHOLY_IMAGE=ghcr.io/your-owner/echoly:1.1.1
+ECHOLY_IMAGE=ghcr.io/your-owner/echoly:1.2.0
 ```
 
 ```sh

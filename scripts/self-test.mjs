@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { Script, runInNewContext } from 'node:vm';
 import { checkClassroom } from './classroom-self-test.mjs';
+import { checkAutoHttps } from './auto-https-self-test.mjs';
 
 function parseVersion(version) {
   assert.match(version, /^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$/,
@@ -155,5 +156,6 @@ assert.ok(dockerfile.includes(`org.opencontainers.image.version="${versionLine}"
 assert.match(compose, /echoly-data:\/var\/lib\/echoly/);
 assert.match(dockerfile, /HEALTHCHECK.*scripts\/healthcheck\.mjs/);
 await checkClassroom();
+await checkAutoHttps();
 
 console.log(`Self-test passed (VERSION ${versionLine}).`);
