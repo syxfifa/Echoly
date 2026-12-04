@@ -4,3 +4,6 @@
 /tls/
 /backups/
 /echoly-data/
+/echoly-certs/
+/certbot-account/
+/docker-compose.yml

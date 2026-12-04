@@ -210,6 +210,7 @@ for (const icon of manifest.icons) assert.equal(readFileSync(new URL('../' + ico
 const compose = readFileSync(new URL('../compose.yaml', import.meta.url), 'utf8');
 const imageCompose = readFileSync(new URL('../compose.image.yaml', import.meta.url), 'utf8');
 const directCompose = readFileSync(new URL('../compose.direct.yaml', import.meta.url), 'utf8');
+const cloudflareCompose = readFileSync(new URL('../compose.cloudflare.yaml', import.meta.url), 'utf8');
 const dockerfile = readFileSync(new URL('../Dockerfile', import.meta.url), 'utf8');
 assert.ok(compose.includes(`image: echoly:${versionLine}`));
 assert.match(imageCompose, /image: "\$\{ECHOLY_IMAGE:\?[^}]+\}"/);
@@ -223,6 +224,14 @@ assert.match(dockerfile, /ENTRYPOINT.*scripts\/container-entrypoint\.sh/);
 assert.match(directCompose, /image: ghcr\.io\/syxfifa\/echoly:latest/);
 assert.match(directCompose, /\.\/echoly-data:\/var\/lib\/echoly/);
 assert.ok(!directCompose.includes('${'), 'The direct deployment must resolve without an .env file.');
+assert.match(cloudflareCompose, /"6565:6565"/);
+assert.match(cloudflareCompose, /PORT: "6565"/);
+assert.match(cloudflareCompose, /image: ghcr\.io\/syxfifa\/echoly-certbot:latest/);
+assert.match(cloudflareCompose, /\.\/echoly-data:\/var\/lib\/echoly/);
+assert.match(cloudflareCompose, /\.\/certbot-account:\/etc\/letsencrypt/);
+assert.match(cloudflareCompose, /\.\/echoly-certs:\/run\/echoly-certs:ro/);
+assert.match(cloudflareCompose, /\.\/echoly-certs:\/run\/echoly-certs\r?\n$/);
+assert.ok(!cloudflareCompose.includes('${'), 'The Cloudflare deployment must resolve without an .env file.');
 await checkClassroom();
 await checkAutoHttps();
 

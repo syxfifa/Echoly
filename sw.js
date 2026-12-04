@@ -1,6 +1,6 @@
 'use strict';
 
-const cacheName = 'echoly-shell-1.6.0';
+const cacheName = 'echoly-shell-1.7.0';
 const assets = [
   'index.html', 'learn.html', 'teacher.html', 'catalog.css', 'learn.css', 'teacher.css', 'design/preview.css',
   'data/grade4-upper.js', 'data/phonics.js', 'catalog.js', 'learn.js', 'teacher.js', 'speech.js', 'recorder.js', 'progress.js',

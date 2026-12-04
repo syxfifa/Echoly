@@ -42,6 +42,7 @@ jobs:
           test "$RELEASE_TAG" = "v$version"
           echo "ECHOLY_VERSION=$version" >> "$GITHUB_ENV"
           echo "ECHOLY_IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}:$version" >> "$GITHUB_ENV"
+          echo "ECHOLY_CERTBOT_IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}-certbot:$version" >> "$GITHUB_ENV"
 
       - name: Smoke test the image with the deployment Compose file
         env:
@@ -117,6 +118,14 @@ jobs:
             test "$location" = "https://$ECHOLY_DOMAIN/$page"
           done
 
+      - name: Smoke test Cloudflare certificate startup, retries and hot reload on 6565
+        if: ${{ hashFiles('Dockerfile.certbot') != '' }}
+        shell: bash
+        run: |
+          docker tag "$ECHOLY_IMAGE" ghcr.io/syxfifa/echoly:latest
+          docker build -f Dockerfile.certbot --tag ghcr.io/syxfifa/echoly-certbot:latest .
+          bash scripts/smoke-cloudflare.sh
+
       - uses: docker/setup-qemu-action@v4
         with:
           platforms: arm64
@@ -133,6 +142,15 @@ jobs:
             --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
             --label "org.opencontainers.image.revision=$(git rev-parse HEAD)" .
 
+      - name: Build and publish the versioned certificate service
+        if: ${{ hashFiles('Dockerfile.certbot') != '' }}
+        run: |
+          docker buildx build --platform linux/amd64,linux/arm64 --push \
+            --file Dockerfile.certbot --tag "$ECHOLY_CERTBOT_IMAGE" \
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.revision=$(git rev-parse HEAD)" \
+            --label "org.opencontainers.image.version=$ECHOLY_VERSION" .
+
       - name: Promote the newest stable release to latest
         shell: bash
         run: |
@@ -140,5 +158,8 @@ jobs:
           newest=$(printf '%s\n' "$tags" | cut -f2 | sed 's@^refs/tags/@@' | \
             grep -E '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$' | sort -V | tail -n 1)
           if [[ "$RELEASE_TAG" == "$newest" ]]; then
+            if [[ -f Dockerfile.certbot ]]; then
+              docker buildx imagetools create --tag "${ECHOLY_CERTBOT_IMAGE%:*}:latest" "$ECHOLY_CERTBOT_IMAGE"
+            fi
             docker buildx imagetools create --tag "${ECHOLY_IMAGE%:*}:latest" "$ECHOLY_IMAGE"
           fi

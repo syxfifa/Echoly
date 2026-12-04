@@ -1,0 +1,37 @@
+services:
+  echoly:
+    image: ghcr.io/syxfifa/echoly:latest
+    container_name: echoly
+    init: true
+    restart: always
+    read_only: true
+    ports:
+      # 左边是宿主机端口，右边是容器端口，与 PORT 对应。
+      - "6565:6565"
+    environment:
+      TZ: Asia/Shanghai
+      PORT: "6565"
+      # 必填：沿用当前的教师账号和密码。
+      ECHOLY_TEACHERS: '{"填写当前教师账号":"填写当前教师密码"}'
+      # 必填：只填域名，Cloudflare 中将该记录设为「仅 DNS」。
+      ECHOLY_ACME_DOMAIN: &domain study.example.com
+      ECHOLY_ACME_PEM: /run/echoly-certs/site.pem
+    volumes:
+      - ./echoly-data:/var/lib/echoly
+      - ./echoly-certs:/run/echoly-certs:ro
+
+  certbot:
+    image: ghcr.io/syxfifa/echoly-certbot:latest
+    container_name: echoly-certbot
+    init: true
+    restart: always
+    environment:
+      # 自动引用 Echoly 的域名。
+      ECHOLY_ACME_DOMAIN: *domain
+      # 必填：填写 ACME 证书账户邮箱。
+      ECHOLY_ACME_EMAIL: admin@example.com
+      # 必填：填写只授权该区域 DNS 编辑权限的 Cloudflare API Token。
+      CLOUDFLARE_DNS_API_TOKEN: "填写你的 Cloudflare Token"
+    volumes:
+      - ./certbot-account:/etc/letsencrypt
+      - ./echoly-certs:/run/echoly-certs

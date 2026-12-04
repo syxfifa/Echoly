@@ -1,0 +1,6 @@
+FROM certbot/dns-cloudflare:v5.10.0
+
+LABEL org.opencontainers.image.title="Echoly Cloudflare certificate service"
+COPY --chmod=755 scripts/certbot-entrypoint.sh /usr/local/bin/echoly-certbot
+ENTRYPOINT ["/usr/local/bin/echoly-certbot"]
+CMD []

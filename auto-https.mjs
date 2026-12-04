@@ -1,14 +1,18 @@
 import { readFile } from 'node:fs/promises';
+import { X509Certificate } from 'node:crypto';
 import { createServer } from 'node:http';
 import { join } from 'node:path';
 
 const challengePath = /^\/\.well-known\/acme-challenge\/([A-Za-z0-9_-]+)$/;
 
-export function createAcmeServer({ domain, webroot, ready }) {
+export function validateAcmeDomain(domain) {
   if (!/^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(domain)) {
     throw new Error('ECHOLY_ACME_DOMAIN must be a DNS hostname without a scheme or port.');
   }
+}
 
+export function createAcmeServer({ domain, webroot, ready }) {
+  validateAcmeDomain(domain);
   return createServer(async (request, response) => {
     response.setHeader('Cache-Control', 'no-store');
     if (request.method !== 'GET' && request.method !== 'HEAD') {
@@ -46,7 +50,7 @@ export function createAcmeServer({ domain, webroot, ready }) {
   });
 }
 
-export function watchCertificate(server, path, onFirstLoad) {
+export function watchCertificate(server, path, domain, onFirstLoad) {
   let current;
   let stopped = false;
   let timer;
@@ -55,6 +59,11 @@ export function watchCertificate(server, path, onFirstLoad) {
     try {
       const pem = await readFile(path);
       if (!stopped && !current?.equals(pem)) {
+        const certificate = new X509Certificate(pem);
+        const now = Date.now();
+        if (!certificate.checkHost(domain) || now < Date.parse(certificate.validFrom) || now >= Date.parse(certificate.validTo)) {
+          throw new Error('The certificate must be valid for the configured domain.');
+        }
         server.setSecureContext({ cert: pem, key: pem, minVersion: 'TLSv1.2' });
         const first = !current;
         current = pem;
@@ -64,7 +73,7 @@ export function watchCertificate(server, path, onFirstLoad) {
     } catch (error) {
       if (error.code !== 'ENOENT') console.error('Could not load the HTTPS certificate:', error.message);
     } finally {
-      if (!stopped) timer = setTimeout(refresh, 5000).unref();
+      if (!stopped) timer = setTimeout(refresh, 5000);
     }
   }
 

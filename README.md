@@ -21,6 +21,22 @@ docker compose up -d
 
 如果宿主机的 UID 映射、NAS ACL 或文件系统限制容器调整权限，先在宿主机为容器运行身份配置该目录的读写权限。自定义 Compose `user` 会保留指定身份。已由宿主机管理权限的部署可以设 `ECHOLY_INIT_DATA_PERMISSIONS: "false"` 关闭启动修复。
 
+### Cloudflare 域名和 6565 直映
+
+[下载 Compose 模板](https://raw.githubusercontent.com/syxfifa/Echoly/main/compose.cloudflare.yaml)，在原部署目录保存为 `docker-compose.yml` 或替换正在使用的 `compose.yaml`。只保留一个生效的 Compose 文件。按注释填写教师账号密码、域名、证书邮箱和 Cloudflare API Token。Token 只授权对应区域的 DNS 编辑权限，域名记录使用「仅 DNS（灰云）」。填写后的 YAML 包含明文凭据，仅保存在部署机上。
+
+如果从 HTTP 地址切换，先让学生同步进度并保存续学码。将公网 TCP `6565` 转发到宿主机 TCP `6565`。原先转发到宿主机 `8080` 的规则需要更新。
+
+```sh
+docker compose pull
+docker compose up -d
+docker compose logs -f certbot
+```
+
+首次签发完成后，打开 `https://你的域名:6565/healthz` 检查状态，再从同一地址下的 `/teacher.html` 登录并发出新的班级链接。证书服务自动完成 DNS 验证并检查续期，Echoly 自动加载新证书。应用、证书及 ACME 账户分别保存在 `./echoly-data`、`./echoly-certs`、`./certbot-account`。模板无需 `.env`、反向代理或公开端口 `80`、`443`。
+
+如果首次签发失败，从证书服务日志检查域名、邮箱和 Token 权限。修正 YAML 后重新执行 `docker compose up -d`。证书服务会自动重试。
+
 ### 用域名自动启用 HTTPS 和录音
 
 将域名解析到部署服务器，确认公网 TCP `80` 和 `443` 都能直达 Docker 宿主机。若域名有 AAAA 记录，IPv6 也须可达。这份配置由 Echoly 直接提供 HTTPS，用 Certbot 自动签发、续期并加载 Let's Encrypt 证书。
