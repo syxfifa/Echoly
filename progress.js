@@ -137,8 +137,9 @@ globalThis.EcholyProgress = (() => {
     let reviews = 0;
     let points = 0;
     const days = new Map();
+    const attemptedExercises = new Set();
     const dayStats = (day) => {
-      if (!days.has(day)) days.set(day, { day, learned: 0, reviews: 0, attempts: 0, correct: 0, seconds: 0 });
+      if (!days.has(day)) days.set(day, { day, learned: 0, reviews: 0, attempts: 0, correct: 0, seconds: 0, sentences: 0, practice: 0 });
       return days.get(day);
     };
     const ordered = [...events].sort((left, right) => left.day.localeCompare(right.day));
@@ -159,10 +160,21 @@ globalThis.EcholyProgress = (() => {
         if (right !== false) points += 3;
       }
       if (kind === 'spelling') spelling += 1;
-      if (kind === 'sentence') sentences += 1;
+      if (kind === 'sentence') {
+        sentences += 1;
+        stats.sentences += 1;
+      }
       if (kind === 'spelling' || kind === 'sentence' || kind.startsWith('practice-')) {
         practice += 1;
         points += 2;
+      }
+      const exercise = kind.replace(/^attempt-/, '');
+      if (exercise === 'spelling' || exercise === 'sentence' || exercise.startsWith('practice-')) {
+        const key = `${day}:${exercise}:${id}`;
+        if (!attemptedExercises.has(key)) {
+          attemptedExercises.add(key);
+          stats.practice += 1;
+        }
       }
       if (kind.startsWith('attempt-')) {
         attempts += 1;

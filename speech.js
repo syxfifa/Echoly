@@ -22,6 +22,7 @@
     removeAudio(playback);
     if (playback.utterance) window.speechSynthesis.cancel();
     playback.status.textContent = '';
+    playback.onStop?.();
   }
 
   function finish(playback, message = '') {
@@ -55,9 +56,9 @@
     window.speechSynthesis.speak(utterance);
   }
 
-  function play(text, status, clip = clips.get(text)) {
+  function play(text, status, clip = clips.get(text), { deviceFallback = true, onTime, onStop } = {}) {
     stop();
-    const playback = { status };
+    const playback = { status, onStop };
     active = playback;
     if (!clip) {
       deviceSpeech(playback, text);
@@ -67,11 +68,15 @@
     const audio = new Audio();
     audio.hidden = true;
     playback.audio = audio;
-    const fallback = () => deviceSpeech(playback, text);
+    const fallback = () => deviceFallback ? deviceSpeech(playback, text) : finish(playback, failure);
     audio.onplaying = () => {
       if (active !== playback || playback.audio !== audio) return;
       clearTimeout(playback.timer);
       status.textContent = '正在播放示范发音。';
+      onTime?.(audio.currentTime);
+    };
+    if (onTime) audio.ontimeupdate = () => {
+      if (active === playback) onTime(audio.currentTime);
     };
     audio.onended = () => { if (playback.audio === audio) finish(playback); };
     audio.onerror = fallback;

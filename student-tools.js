@@ -67,16 +67,36 @@ globalThis.makeEcholyStudentTools = function makeEcholyStudentTools({ node, butt
 
   function report(score, todayOnly, profile, words, pronounce) {
     const current = score.recent.at(-1);
+    const newGoal = Math.min(score.dailyGoal, score.totalWords - score.known.length + current.learned);
+    const reviewGoal = current.reviews + score.due.length;
+    const learnedEnough = newGoal > 0 && current.learned >= newGoal;
+    const reviewedEnough = reviewGoal > 0 && current.reviews >= reviewGoal;
+    const hasActivity = current.learned || current.reviews || current.practice;
+    const allGoalsMet = (learnedEnough || (newGoal === 0 && reviewedEnough)) && !score.due.length;
+    const stars = allGoalsMet ? 3 : learnedEnough || reviewedEnough ? 2 : hasActivity ? 1 : 0;
+    const titles = ['待启程', '开始练习', '完成一项计划', '今日计划达成'];
+    const feedback = [
+      newGoal ? '今天还没有学习记录，可以先学一个新词。' : '今天还没有学习记录，可以先做一组练习。',
+      newGoal || reviewGoal ? '今天已经留下学习记录。接着完成一项新学或复习计划。' : '今天已经留下学习记录，可以继续巩固本册内容。',
+      score.due.length ? '已完成新词目标。复习完今天剩余的词，就能获得第三颗星。'
+        : newGoal ? '今天的复习已完成。达到新词目标，就能获得第三颗星。' : '今天的复习已完成。',
+      newGoal === 0 ? '本册新词已学完，今天的复习也已完成。'
+        : reviewGoal ? '今天的新学与复习都已完成。' : '今天的新词目标已完成，暂时没有待复习的词。',
+    ];
     const values = todayOnly ? [
-      ['新学词数', current.learned + ' 词'], ['完成复习', current.reviews + ' 次'],
-      ['首答正确率', pct(current)], ['学习时长', minutes(current.seconds)],
+      ['新学进度', newGoal ? `${current.learned} / ${newGoal} 词` : '本册已学完'],
+      ['复习进度', reviewGoal ? `${current.reviews} / ${reviewGoal} 词` : '今日无任务'],
+      ['练习题数', current.practice + ' 题'], ['首答正确率', pct(current)],
+      ['学习时长', minutes(current.seconds)], ['连词成句', current.sentences + ' 句'],
+      ['累计打卡', score.checkIns + ' 天'],
     ] : [
       ['累计已学', score.known.length + ' 词'], ['练习正确率', pct(score)],
       ['累计学习', minutes(score.totalSeconds)], ['累计复习', score.reviews + ' 次'],
       ['累计打卡', score.checkIns + ' 天'], ['获得积分', score.points + ' 分'],
     ];
     const title = todayOnly ? '今日成长报告' : '学习报告';
-    const content = panel(statsList(values), node('h2', '最近 7 天趋势'),
+    const content = panel(...(todayOnly ? [node('h2', '今天的学习数据')] : []),
+      statsList(values), node('h2', '最近 7 天趋势'),
       table(['日期', '新学', '复习', '首答正确率'], score.recent.map((item) => [
         item.day.slice(5), item.learned, item.reviews, pct(item),
       ])));
@@ -87,7 +107,7 @@ globalThis.makeEcholyStudentTools = function makeEcholyStudentTools({ node, butt
       content.append(node('h2', '今天学过的词'), words.length ? bank : node('p', '完成新词跟读后，会在这里显示。', 'muted'), readStatus);
       const share = status();
       const message = [profile + ' · Echoly 今日成长报告 · ' + current.day,
-        ...values.map(([label, value]) => label + ' ' + value)].join('\n');
+        `今日星级 ${stars} / 3 · ${titles[stars]}`, ...values.map(([label, value]) => label + ' ' + value)].join('\n');
       const copy = button('复制报告', async () => {
         try {
           await navigator.clipboard.writeText(message);
@@ -113,7 +133,24 @@ globalThis.makeEcholyStudentTools = function makeEcholyStudentTools({ node, butt
         ['未开始', score.totalWords - score.known.length + ' 词'],
       ]));
     }
-    return [page(title, todayOnly ? current.day : '四年级英语上册'), content];
+    const heading = page(title, todayOnly ? current.day : '四年级英语上册');
+    if (!todayOnly) return [heading, content];
+    const rating = node('p', '', 'report-rating');
+    for (let i = 0; i < 3; i += 1) {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('aria-hidden', 'true');
+      const path = document.createElementNS(svg.namespaceURI, 'path');
+      path.setAttribute('d', 'm12 2.5 2.9 6.2 6.8.9-5 4.7 1.2 6.8-5.9-3.3-5.9 3.3 1.2-6.8-5-4.7 6.8-.9z');
+      path.setAttribute('fill', i < stars ? 'currentColor' : 'none');
+      svg.append(path);
+      rating.append(svg);
+    }
+    rating.append(node('span', `${stars} / 3 星`));
+    const summary = panel(node('p', profile + ' · 今日星级', 'muted'), rating,
+      node('h2', titles[stars]), node('p', feedback[stars], 'report-feedback'));
+    summary.classList.add('report-summary');
+    return [heading, summary, content];
   }
 
   function rewards(score) {

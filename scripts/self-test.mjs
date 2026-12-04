@@ -65,6 +65,23 @@ const pronunciationIndex = JSON.parse(readFileSync(new URL('../data/pronunciatio
 const pronunciationPack = readFileSync(new URL('../data/pronunciation.pack', import.meta.url));
 const requiredClips = new Set([...entries, ...sentences].map((entry) => entry.audio));
 entries.forEach((entry) => requiredClips.add(`slow-${entry.audio}`));
+runInNewContext(readFileSync(new URL('../data/phonics.js', import.meta.url), 'utf8'), context);
+const { parts, clip, sequence } = context.EcholyPhonics;
+for (const entry of entries) {
+  for (const mode of ['phonics', 'syllables']) {
+    const words = parts(entry.english, mode);
+    assert.equal(words.flat().map(({ text }) => text).join(''), entry.english);
+    for (const word of words) {
+      if (/[a-z0-9]/i.test(word.map(({ text }) => text).join(''))) {
+        assert.ok(word.some(({ sound }) => sound), `Missing pronunciation in ${entry.english}`);
+      }
+    }
+    for (const { sound } of words.flat()) if (sound) requiredClips.add(clip(sound));
+    requiredClips.add(sequence(entry.id, mode));
+  }
+}
+const examplePhonics = parts('play football', 'phonics').flat().map(({ sound }) => sound).filter(Boolean);
+assert.equal(examplePhonics.join(' '), 'pl eɪ f ʊ t b ɔl');
 assert.deepEqual(new Set(Object.keys(pronunciationIndex)), requiredClips);
 let audioOffset = 0;
 for (const [offset, length] of Object.values(pronunciationIndex)) {
@@ -79,7 +96,7 @@ assert.equal(audioOffset, pronunciationPack.length);
 const learnHtml = readFileSync(new URL('../learn.html', import.meta.url), 'utf8');
 assert.match(learnHtml, /href="learn\.css"/);
 assert.ok(readFileSync(new URL('../learn.css', import.meta.url), 'utf8').length > 0);
-for (const name of ['progress.js', 'speech.js', 'recorder.js', 'student-sync.js', 'practice.js', 'student-tools.js', 'clipboard.js', 'learn.js', 'pwa.js']) {
+for (const name of ['data/phonics.js', 'progress.js', 'speech.js', 'recorder.js', 'student-sync.js', 'practice.js', 'student-tools.js', 'clipboard.js', 'learn.js', 'pwa.js']) {
   assert.ok(learnHtml.includes(`src="${name}" defer`));
   new Script(readFileSync(new URL('../' + name, import.meta.url), 'utf8'), { filename: name });
 }
@@ -88,6 +105,16 @@ runInNewContext(readFileSync(new URL('../progress.js', import.meta.url), 'utf8')
 const { goal, open, storageFor, dateKey, normalize } = context.EcholyProgress;
 assert.equal(dateKey(new Date(2026, 11, 3)), '2026-12-03');
 assert.equal(normalize('  Let’s  go! '), "let's go!");
+const reportDay = '2026-12-03';
+const dailyStats = context.EcholyProgress.summarize(entries, [
+  { kind: 'attempt-sentence', id: 1, day: reportDay, correct: false },
+  { kind: 'sentence', id: 1, day: reportDay },
+  { kind: 'spelling', id: 1, day: reportDay },
+], reportDay).recent.at(-1);
+assert.equal(dailyStats.practice, 2, 'Count each exercise once, including earlier records with only a completion.');
+assert.equal(dailyStats.sentences, 1);
+assert.equal(dailyStats.attempts, 1);
+assert.equal(dailyStats.correct, 0);
 
 const values = new Map();
 const fakeBrowser = {

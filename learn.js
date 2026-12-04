@@ -44,7 +44,7 @@
     classroomSync = createEcholyStudentSync({
       store, classCode, name: profile, progress: record,
       setStatus(text) { syncStatus.textContent = text; },
-      onMerge() { if (activeView === 'today') show('today', false); },
+      onMerge() { if (activeView === 'today' || activeView === 'today-report') show(activeView, false); },
     });
     classroomSync.flush();
   }
@@ -244,6 +244,90 @@
     main.append(content);
   }
 
+  function phonicsLesson(entry) {
+    const { parts, clip, sequence, beat } = EcholyPhonics;
+    const content = node('section', null, 'phonics-lesson');
+    content.setAttribute('aria-label', '拼读练习');
+    const spelling = node('div', null, 'phonics-spelling');
+    const soundButtons = actions();
+    const playback = status();
+    const modes = actions();
+    const listen = button('拆读跟一遍', () => {
+      EcholySpeech.play('', playback, sequence(entry.id, mode), {
+        deviceFallback: false,
+        onTime: (time) => highlight(sounds[Math.floor(time / beat)]),
+        onStop: () => highlight(),
+      });
+    }, true);
+    const whole = button('整词朗读', () => EcholySpeech.play(entry.english, playback, entry.audio));
+    const stop = button('停止播放', () => EcholySpeech.stop());
+    content.append(node('p', entry.chinese, 'phonics-meaning'), modes, spelling, soundButtons,
+      actions(listen, whole, stop), playback);
+    let mode = 'phonics';
+    let sounds = [];
+    let selected;
+
+    function highlight(part) {
+      if (selected === part) return;
+      selected?.glyph.classList.remove('is-sounding');
+      selected?.control.classList.remove('is-sounding');
+      selected = part;
+      selected?.glyph.classList.add('is-sounding');
+      selected?.control.classList.add('is-sounding');
+    }
+
+    function render(nextMode) {
+      EcholySpeech.stop();
+      playback.textContent = '';
+      mode = nextMode;
+      for (const control of modes.children) control.setAttribute('aria-pressed', String(control.dataset.mode === mode));
+      spelling.replaceChildren();
+      soundButtons.replaceChildren();
+      sounds = [];
+      for (const word of parts(entry.english, mode)) {
+        if (!word.some((part) => part.sound)) {
+          if (word[0].text.trim()) spelling.append(node('span', word[0].text.trim(), 'phonics-punctuation'));
+          continue;
+        }
+        const line = node('span', null, 'phonics-word');
+        line.lang = 'en';
+        for (const { text, sound } of word) {
+          const glyph = node('span', text, 'phonics-glyph');
+          line.append(glyph);
+          if (!sound) {
+            if (/[a-z]/i.test(text)) {
+              glyph.classList.add('phonics-silent');
+              soundButtons.append(node('span', text + ' 不发音', 'phonics-note'));
+            }
+            continue;
+          }
+          const control = button(text, () => {
+            EcholySpeech.play('', playback, clip(sound), {
+              deviceFallback: false,
+              onTime: () => highlight(part),
+              onStop: () => highlight(),
+            });
+          });
+          const part = { glyph, control };
+          if (mode === 'phonics') control.append(node('span', '/' + sound + '/', 'phonics-ipa'));
+          control.setAttribute('aria-label', '听 ' + text + (mode === 'phonics' ? ' /' + sound + '/' : ''));
+          glyph.dataset.tone = control.dataset.tone = String(sounds.length % 3);
+          soundButtons.append(control);
+          sounds.push(part);
+        }
+        spelling.append(line);
+      }
+    }
+
+    for (const [value, label] of [['phonics', '自然拼读'], ['syllables', '音节拆分']]) {
+      const control = button(label, () => render(value));
+      control.dataset.mode = value;
+      modes.append(control);
+    }
+    render(mode);
+    return content;
+  }
+
   function followAlong(kind) {
     const start = Date.now();
     const current = getProgress();
@@ -252,7 +336,7 @@
     const selection = manual ? readSelection(store, classCode) : null;
     const entry = isReview ? current.due[0] : manual
       ? book.entries.find((item) => selection.ids.includes(item.id) && !selection.done.includes(item.id)) : current.next;
-    const title = isReview ? '复习旧词' : manual ? '自选词跟读' : '跟读新词';
+    const title = isReview ? '复习旧词' : manual ? '自选词跟读' : '自然拼读学新词';
     const returnButton = button('回到今日学习', () => show('today'));
     if (!entry) {
       const message = manual ? '选中的词已练完。可返回教材目录重新选择。' : isReview ? '今天没有待复习的词。'
@@ -354,9 +438,9 @@
       writing.append(actions(hide), form);
     }
     main.append(page(title, `${unit.id} · ${unit.titleZh} · 任务单第 ${entry.day} 天`),
-      panel(word, ...speechControls(entry.english),
+      panel(...(kind === 'new' ? [phonicsLesson(entry)] : [word, ...speechControls(entry.english),
         actions(button('逐音节听', () => EcholySpeech.play(syllables, syllableStatus, `slow-${entry.audio}`))),
-        syllableStatus,
+        syllableStatus]),
         recorderPanel, ...(isReview ? [reviewQuestion] : []), ...(manual ? [writing] : []),
         actions(complete, next, returnButton), message));
     disposeRecorder = mountEcholyRecorder(recorderPanel, entry.english);

@@ -48,6 +48,14 @@ export async function checkClassroom() {
     assert.equal(page.status, 200);
     await page.text();
     const audioUrl = origin + '/pronunciation/run-fast-7a58d7.mp3';
+    const phonicsScript = await fetch(origin + '/data/phonics.js');
+    assert.equal(phonicsScript.status, 200);
+    await phonicsScript.text();
+    for (const clip of ['sound-28a.mp3', 'break-phonics-5.mp3', 'break-syllables-5.mp3']) {
+      const response = await fetch(origin + '/pronunciation/' + clip, { method: 'HEAD' });
+      assert.equal(response.status, 200);
+      assert.equal(response.headers.get('content-type'), 'audio/mpeg');
+    }
     const audio = await fetch(audioUrl);
     assert.equal(audio.headers.get('content-type'), 'audio/mpeg');
     const bytes = new Uint8Array(await audio.arrayBuffer());
