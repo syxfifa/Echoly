@@ -161,15 +161,12 @@
         code.readOnly = true;
         code.value = classroomSync.deviceKey;
         codeLabel.append(code);
+        const copyMessage = status();
         extra.append(codeLabel, button('复制我的续学码', async () => {
-          try {
-            await navigator.clipboard.writeText(code.value);
-            message.textContent = '续学码已复制。';
-          } catch {
-            code.focus();
-            code.select();
-          }
-        }));
+          copyMessage.textContent = await copyEcholyField(code)
+            ? '续学码已复制。'
+            : '续学码已选中。电脑上按 Ctrl+C 或 ⌘C，手机和平板上长按续学码并选择复制。';
+        }), copyMessage);
       }
     }
     form.addEventListener('submit', async (event) => {

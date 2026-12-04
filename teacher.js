@@ -144,27 +144,9 @@
     input.value = link.href;
     const message = status();
     const copy = button('复制链接', async () => {
-      if (navigator.clipboard?.writeText) {
-        try {
-          await navigator.clipboard.writeText(input.value);
-          message.textContent = '链接已复制。';
-          return;
-        } catch {
-          // The browser can deny clipboard access even when the API is available.
-        }
-      }
-      input.focus({ preventScroll: true });
-      input.select();
-      input.setSelectionRange(0, input.value.length);
-      try {
-        if (document.execCommand?.('copy')) {
-          message.textContent = '链接已复制。';
-          return;
-        }
-      } catch {
-        // Leave the complete link selected for manual copying.
-      }
-      message.textContent = '链接已选中。电脑上按 Ctrl+C 或 ⌘C，手机上长按链接并选择复制。';
+      message.textContent = await copyEcholyField(input)
+        ? '链接已复制。'
+        : '链接已选中。电脑上按 Ctrl+C 或 ⌘C，手机上长按链接并选择复制。';
     });
     const section = make('section', null, 'glass classroom-panel');
     const toolbar = make('div', null, 'classroom-toolbar');

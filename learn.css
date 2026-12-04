@@ -2,6 +2,7 @@
 .study-masthead { grid-template-columns: 1fr auto auto; }
 .study-masthead .quiet { max-width: 9rem; overflow-wrap: anywhere; }
 .study-nav a { text-decoration: none; }
+.study-nav[hidden] + #study { grid-column: 1 / -1; }
 .study-panel { padding: 22px; max-width: 760px; }
 .study-panel > * + * { margin-top: 15px; }
 .study-panel .word-sample { min-height: 110px; padding: 16px; }

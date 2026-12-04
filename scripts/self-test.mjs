@@ -79,7 +79,7 @@ assert.equal(audioOffset, pronunciationPack.length);
 const learnHtml = readFileSync(new URL('../learn.html', import.meta.url), 'utf8');
 assert.match(learnHtml, /href="learn\.css"/);
 assert.ok(readFileSync(new URL('../learn.css', import.meta.url), 'utf8').length > 0);
-for (const name of ['progress.js', 'speech.js', 'recorder.js', 'student-sync.js', 'practice.js', 'student-tools.js', 'learn.js', 'pwa.js']) {
+for (const name of ['progress.js', 'speech.js', 'recorder.js', 'student-sync.js', 'practice.js', 'student-tools.js', 'clipboard.js', 'learn.js', 'pwa.js']) {
   assert.ok(learnHtml.includes(`src="${name}" defer`));
   new Script(readFileSync(new URL('../' + name, import.meta.url), 'utf8'), { filename: name });
 }
@@ -140,10 +140,32 @@ assert.equal(progress.attempt('spelling', 1, '2026-12-04', true), false);
 assert.equal(progress.snapshot(entries, '2026-12-04').attempts, 1);
 assert.equal(progress.snapshot(entries, '2026-12-04').correct, 0);
 const teacherHtml = readFileSync(new URL('../teacher.html', import.meta.url), 'utf8');
+assert.match(teacherHtml, /src="clipboard\.js" defer/);
 assert.match(teacherHtml, /src="teacher\.js" defer/);
 assert.match(teacherHtml, /href="teacher\.css"/);
 assert.ok(readFileSync(new URL('../teacher.css', import.meta.url), 'utf8').length > 0);
 new Script(readFileSync(new URL('../teacher.js', import.meta.url), 'utf8'), { filename: 'teacher.js' });
+const clipboardActions = [];
+const copyContext = {
+  navigator: {},
+  document: { execCommand(command) { clipboardActions.push(command); return true; } },
+};
+runInNewContext(readFileSync(new URL('../clipboard.js', import.meta.url), 'utf8'), copyContext);
+const copyField = {
+  value: 'a'.repeat(64),
+  focus() {},
+  select() {},
+  setSelectionRange(start, end) { clipboardActions.push([start, end]); },
+};
+assert.equal(await copyContext.copyEcholyField(copyField), true);
+assert.deepEqual(clipboardActions.splice(0), [[0, 64], 'copy']);
+copyContext.navigator.clipboard = { async writeText(value) { clipboardActions.push(value); } };
+assert.equal(await copyContext.copyEcholyField(copyField), true);
+assert.deepEqual(clipboardActions.splice(0), [copyField.value]);
+copyContext.navigator.clipboard = { async writeText() { throw new Error('Clipboard denied'); } };
+copyContext.document.execCommand = () => false;
+assert.equal(await copyContext.copyEcholyField(copyField), false);
+assert.deepEqual(clipboardActions, [[0, 64]]);
 runInNewContext(readFileSync(new URL('../practice.js', import.meta.url), 'utf8'), context);
 const { clue, missing } = context.EcholyQuiz.blanks('run fast');
 assert.equal(clue, '_u_ f_s_');

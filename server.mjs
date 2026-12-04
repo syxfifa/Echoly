@@ -29,7 +29,7 @@ const fileTypes = {
 const files = new Set([
   'index.html', 'learn.html', 'teacher.html', 'catalog.css', 'learn.css', 'teacher.css',
   'catalog.js', 'learn.js', 'teacher.js', 'progress.js', 'speech.js', 'recorder.js', 'student-sync.js',
-  'practice.js', 'student-tools.js', 'pwa.js', 'sw.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
+  'practice.js', 'student-tools.js', 'clipboard.js', 'pwa.js', 'sw.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
   'data/grade4-upper.js', 'design/preview.css',
 ]);
 
