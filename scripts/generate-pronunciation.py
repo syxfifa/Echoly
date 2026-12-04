@@ -38,7 +38,7 @@ def load_lessons(root):
         "node", "-e", """
         require('./data/grade4-upper.js');
         require('./data/phonics.js');
-        const { parts, clip, sequence, beat, isLongPhrase } = EcholyPhonics;
+        const { parts, clip, sequence, interval, splitRate, wholeRate, isLongPhrase } = EcholyPhonics;
         const book = ECHOLY_GRADE4_UPPER;
         const lessons = book.entries.map(({ id, english, audio }) => ({
           audio, long: isLongPhrase(english),
@@ -47,21 +47,30 @@ def load_lessons(root):
               .map(({ sound }) => [clip(sound), sound]),
           ]),
         }));
-        process.stdout.write(JSON.stringify([book, lessons, beat]));
+        process.stdout.write(JSON.stringify([book, lessons, { interval, splitRate, wholeRate }]));
         """,
     ], cwd=root))
 
 
-def aligned_sequences(lessons, beat, clips):
+def aligned_sequences(lessons, timing, clips, ffmpeg):
     import miniaudio
 
     sample_rate = 22050
-    slot = round(beat * sample_rate)
+    minimum_slot = 2 * round(timing["interval"] * sample_rate)
+    gap = bytes(2 * round(.06 * sample_rate))
     margin = round(.015 * sample_rate)
     voiced = {}
+    endings = {}
+    timestamps = {}
 
     def decode(mp3):
         return miniaudio.decode(mp3, nchannels=1, sample_rate=sample_rate).samples
+
+    def slow(pcm, rate):
+        return subprocess.check_output([
+            ffmpeg, "-hide_banner", "-loglevel", "error", "-f", "s16le", "-ar", str(sample_rate),
+            "-ac", "1", "-i", "pipe:0", "-af", f"atempo={rate}", "-f", "s16le", "pipe:1",
+        ], input=pcm)
 
     for lesson in lessons:
         whole = clips[lesson["audio"]]
@@ -70,6 +79,7 @@ def aligned_sequences(lessons, beat, clips):
                 clips[name] = whole
                 continue
             track = bytearray()
+            ends = []
             for part_name, sound in segments:
                 if part_name not in voiced:
                     pcm = decode(clips[part_name])
@@ -79,22 +89,34 @@ def aligned_sequences(lessons, beat, clips):
                     except StopIteration as error:
                         raise ValueError(f"Silent pronunciation segment {sound!r}") from error
                     part = pcm[max(0, start - margin):end + margin].tobytes()
-                    if len(part) > slot * 2:
-                        raise ValueError(f"Segment {sound!r} does not fit in the playback interval")
-                    voiced[part_name] = part.ljust(slot * 2, b"\0")
+                    stretched = slow(part + gap, timing["splitRate"])
+                    if not stretched:
+                        raise ValueError(f"Could not slow pronunciation segment {sound!r}")
+                    voiced[part_name] = (stretched + gap).ljust(minimum_slot, b"\0")
                 track.extend(voiced[part_name])
-            track.extend(decode(whole).tobytes())
+                ends.append(round(len(track) / (2 * sample_rate), 3))
+            if lesson["audio"] not in endings:
+                endings[lesson["audio"]] = slow(decode(whole).tobytes(), timing["wholeRate"])
+            track.extend(endings[lesson["audio"]])
+            timestamps[name] = ends
             clips[name] = encode(bytes(track), sample_rate)
         # Older cached pages still request this path.
         clips["slow-" + lesson["audio"]] = clips[lesson["sequences"][-1][0]]
+    return timestamps
 
 
-def save_clips(clips, pack_path, index_path):
+def save_clips(clips, timestamps, pack_path, index_path):
     index, pack = {}, bytearray()
     for name, audio in clips.items():
         index[name] = [len(pack), len(audio)]
         pack.extend(audio)
     write_pack(pack_path, index_path, index, pack)
+    timing_path = index_path.with_name("pronunciation-timing.js")
+    timing_path.write_text(
+        "'use strict';\n\nglobalThis.ECHOLY_SPLIT_TIMINGS = {\n" +
+        ",\n".join(f"  {json.dumps(name)}: {json.dumps(ends)}" for name, ends in timestamps.items()) +
+        "\n};\n", encoding="utf-8", newline="\n",
+    )
     print(f"Bundled {len(index)} clips ({len(pack)} bytes)")
 
 
@@ -138,6 +160,7 @@ def main():
     parser.add_argument("--original-pack", type=Path, help="Replace the whole-item recordings using a local ZIP with audio/ entries")
     parser.add_argument("--segments-only", action="store_true", help="Keep the existing whole-item clips")
     parser.add_argument("--align-sequences", action="store_true", help="Rebuild split tracks using the current individual and whole-item clips")
+    parser.add_argument("--ffmpeg", default="ffmpeg", help="Path to the FFmpeg executable used for pitch-preserving slowdown")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     pack_path = root / "data/pronunciation.pack"
@@ -147,15 +170,15 @@ def main():
             parser.error("--original-pack cannot be combined with synthesis options")
         import_original(root, args.original_pack, pack_path, index_path)
         return
-    book, lessons, beat = load_lessons(root)
+    book, lessons, timing = load_lessons(root)
     if args.align_sequences:
         if args.model or args.segments_only:
             parser.error("--align-sequences cannot be combined with synthesis options")
         old_pack = pack_path.read_bytes()
         old_index = json.loads(index_path.read_text(encoding="utf-8"))
         clips = {name: old_pack[offset:offset + length] for name, (offset, length) in old_index.items()}
-        aligned_sequences(lessons, beat, clips)
-        save_clips(clips, pack_path, index_path)
+        timestamps = aligned_sequences(lessons, timing, clips, args.ffmpeg)
+        save_clips(clips, timestamps, pack_path, index_path)
         return
     if not args.model:
         parser.error("Supply a Piper model or --original-pack")
@@ -191,8 +214,8 @@ def main():
                     raise ValueError(f"Voice is missing phonemes for {sound!r}: {missing}")
                 pcm = render(voice, f"[[ {model_sound} ]]", config)
                 clips[clip] = encode(pcm + bytes(2 * round(0.3 * sr)), sr)
-    aligned_sequences(lessons, beat, clips)
-    save_clips(clips, pack_path, index_path)
+    timestamps = aligned_sequences(lessons, timing, clips, args.ffmpeg)
+    save_clips(clips, timestamps, pack_path, index_path)
 
 
 if __name__ == "__main__":

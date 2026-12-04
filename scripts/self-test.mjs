@@ -66,7 +66,12 @@ const pronunciationPack = readFileSync(new URL('../data/pronunciation.pack', imp
 const requiredClips = new Set([...entries, ...sentences].map((entry) => entry.audio));
 entries.forEach((entry) => requiredClips.add(`slow-${entry.audio}`));
 runInNewContext(readFileSync(new URL('../data/phonics.js', import.meta.url), 'utf8'), context);
-const { parts, clip, sequence, isLongPhrase } = context.EcholyPhonics;
+runInNewContext(readFileSync(new URL('../data/pronunciation-timing.js', import.meta.url), 'utf8'), context);
+const { parts, clip, sequence, isLongPhrase, interval, splitRate, wholeRate } = context.EcholyPhonics;
+assert.equal(splitRate, .55);
+assert.equal(wholeRate, .9);
+assert.equal(interval, .74);
+const timedClips = new Set();
 for (const entry of entries) {
   for (const mode of ['phonics', 'syllables']) {
     const words = parts(entry.english, mode);
@@ -76,13 +81,22 @@ for (const entry of entries) {
         assert.ok(word.some(({ sound }) => sound), `Missing pronunciation in ${entry.english}`);
       }
     }
-    for (const { sound } of words.flat()) if (sound) requiredClips.add(clip(sound));
-    requiredClips.add(sequence(entry.id, mode));
+    const segments = words.flat().filter(({ sound }) => sound);
+    for (const { sound } of segments) requiredClips.add(clip(sound));
+    const track = sequence(entry.id, mode);
+    requiredClips.add(track);
+    if (!isLongPhrase(entry.english) && segments.length > 1) {
+      const ends = context.ECHOLY_SPLIT_TIMINGS[track];
+      assert.equal(ends?.length, segments.length);
+      assert.ok(ends.every((end, index) => Math.round((end - (ends[index - 1] ?? 0)) * 1000) >= interval * 1000));
+      timedClips.add(track);
+    }
   }
 }
 const examplePhonics = parts('play football', 'phonics').flat().map(({ sound }) => sound).filter(Boolean);
 assert.equal(examplePhonics.join(' '), 'pl eɪ f ʊ t b ɔl');
 assert.deepEqual(new Set(Object.keys(pronunciationIndex)), requiredClips);
+assert.deepEqual(new Set(Object.keys(context.ECHOLY_SPLIT_TIMINGS)), timedClips);
 let audioOffset = 0;
 for (const [offset, length] of Object.values(pronunciationIndex)) {
   assert.equal(offset, audioOffset);
@@ -108,7 +122,7 @@ assert.deepEqual(bundledClip(`slow-${shortPhrase.audio}`), bundledClip(sequence(
 const learnHtml = readFileSync(new URL('../learn.html', import.meta.url), 'utf8');
 assert.match(learnHtml, /href="learn\.css"/);
 assert.ok(readFileSync(new URL('../learn.css', import.meta.url), 'utf8').length > 0);
-for (const name of ['data/phonics.js', 'progress.js', 'speech.js', 'recorder.js', 'student-sync.js', 'practice.js', 'student-tools.js', 'clipboard.js', 'learn.js', 'pwa.js']) {
+for (const name of ['data/phonics.js', 'data/pronunciation-timing.js', 'progress.js', 'speech.js', 'recorder.js', 'student-sync.js', 'practice.js', 'student-tools.js', 'clipboard.js', 'learn.js', 'pwa.js']) {
   assert.ok(learnHtml.includes(`src="${name}" defer`));
   new Script(readFileSync(new URL('../' + name, import.meta.url), 'utf8'), { filename: name });
 }

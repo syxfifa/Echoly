@@ -1,9 +1,10 @@
 'use strict';
 
-const cacheName = 'echoly-shell-1.7.2';
+const cacheName = 'echoly-shell-1.7.3';
 const assets = [
   'index.html', 'learn.html', 'teacher.html', 'catalog.css', 'learn.css', 'teacher.css', 'design/preview.css',
   'data/grade4-upper.js', 'data/phonics.js', 'catalog.js', 'learn.js', 'teacher.js', 'speech.js', 'recorder.js', 'progress.js',
+  'data/pronunciation-timing.js',
   'student-sync.js', 'practice.js', 'student-tools.js', 'clipboard.js', 'pwa.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
 ];
 const scope = new URL(self.registration.scope);

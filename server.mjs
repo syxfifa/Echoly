@@ -30,7 +30,7 @@ const files = new Set([
   'index.html', 'learn.html', 'teacher.html', 'catalog.css', 'learn.css', 'teacher.css',
   'catalog.js', 'learn.js', 'teacher.js', 'progress.js', 'speech.js', 'recorder.js', 'student-sync.js',
   'practice.js', 'student-tools.js', 'clipboard.js', 'pwa.js', 'sw.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
-  'data/grade4-upper.js', 'data/phonics.js', 'design/preview.css',
+  'data/grade4-upper.js', 'data/phonics.js', 'data/pronunciation-timing.js', 'design/preview.css',
 ]);
 
 function servePronunciation(request, response, filename) {

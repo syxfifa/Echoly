@@ -245,7 +245,7 @@
   }
 
   function phonicsLesson(entry) {
-    const { parts, clip, sequence, isLongPhrase, beat } = EcholyPhonics;
+    const { parts, clip, sequence, isLongPhrase, splitRate, wholeRate } = EcholyPhonics;
     const longPhrase = isLongPhrase(entry.english);
     const content = node('section', null, 'phonics-lesson');
     content.setAttribute('aria-label', '拼读练习');
@@ -255,16 +255,18 @@
     const modes = actions();
     const listen = button(longPhrase ? '慢速整句朗读' : '拆读跟一遍', () => {
       if (longPhrase) {
-        EcholySpeech.play(entry.english, playback, entry.audio, { rate: .9 });
+        EcholySpeech.play(entry.english, playback, entry.audio, { rate: wholeRate });
         return;
       }
-      EcholySpeech.play('', playback, sequence(entry.id, mode), {
+      const track = sequence(entry.id, mode);
+      const ends = globalThis.ECHOLY_SPLIT_TIMINGS?.[track];
+      EcholySpeech.play('', playback, track, {
         deviceFallback: false,
-        onTime: (time) => highlight(sounds[Math.floor(time / beat)]),
+        onTime: (time) => highlight(sounds[ends?.findIndex((end) => time < end)]),
         onStop: () => highlight(),
       });
     }, true);
-    const whole = button('整词朗读', () => EcholySpeech.play(entry.english, playback, entry.audio, { rate: .9 }));
+    const whole = button('整词朗读', () => EcholySpeech.play(entry.english, playback, entry.audio, { rate: wholeRate }));
     const stop = button('停止播放', () => EcholySpeech.stop());
     content.append(node('p', entry.chinese, 'phonics-meaning'), modes, spelling, soundButtons,
       actions(listen, whole, stop), playback);
@@ -309,6 +311,7 @@
           const control = button(text, () => {
             EcholySpeech.play('', playback, clip(sound), {
               deviceFallback: false,
+              rate: splitRate,
               onTime: () => highlight(part),
               onStop: () => highlight(),
             });
@@ -445,7 +448,7 @@
     main.append(page(title, `${unit.id} · ${unit.titleZh} · 任务单第 ${entry.day} 天`),
       panel(...(kind === 'new' ? [phonicsLesson(entry)] : [word, ...speechControls(entry.english),
         actions(button(longPhrase ? '慢速整句朗读' : '逐音节听', () => {
-          if (longPhrase) EcholySpeech.play(entry.english, syllableStatus, entry.audio, { rate: .9 });
+          if (longPhrase) EcholySpeech.play(entry.english, syllableStatus, entry.audio, { rate: EcholyPhonics.wholeRate });
           else EcholySpeech.play('', syllableStatus, EcholyPhonics.sequence(entry.id, 'syllables'), { deviceFallback: false });
         })),
         syllableStatus]),

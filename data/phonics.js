@@ -279,5 +279,7 @@ z:z oo:u
   const clip = (sound) => 'sound-' + [...sound].map((char) => char.codePointAt(0).toString(16)).join('-') + '.mp3';
   const sequence = (id, mode) => `break-${mode}-${id}.mp3`;
   const isLongPhrase = (english) => english.trim().split(/\s+/).length >= 3;
-  globalThis.EcholyPhonics = { parts, clip, sequence, isLongPhrase, beat: .82 };
+  globalThis.EcholyPhonics = {
+    parts, clip, sequence, isLongPhrase, interval: .74, splitRate: .55, wholeRate: .9,
+  };
 })();

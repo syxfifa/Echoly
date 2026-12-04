@@ -51,6 +51,9 @@ export async function checkClassroom() {
     const phonicsScript = await fetch(origin + '/data/phonics.js');
     assert.equal(phonicsScript.status, 200);
     await phonicsScript.text();
+    const timingScript = await fetch(origin + '/data/pronunciation-timing.js');
+    assert.equal(timingScript.status, 200);
+    assert.match(await timingScript.text(), /ECHOLY_SPLIT_TIMINGS/);
     for (const clip of ['sound-28a.mp3', 'break-phonics-5.mp3', 'break-syllables-5.mp3']) {
       const response = await fetch(origin + '/pronunciation/' + clip, { method: 'HEAD' });
       assert.equal(response.status, 200);
