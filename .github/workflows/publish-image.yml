@@ -65,14 +65,22 @@ jobs:
           mkdir "$RUNNER_TEMP/echoly-direct"
           cd "$RUNNER_TEMP/echoly-direct"
           sed 's/请替换为你自己的长密码/test-only-password/' "$GITHUB_WORKSPACE/compose.direct.yaml" > compose.yaml
-          sudo install -d -m 750 -o 1000 -g 1000 ./echoly-data
+          sudo install -d -m 750 -o 0 -g 0 ./echoly-data
+          sudo tee ./echoly-data/state.json >/dev/null <<'JSON'
+          {"schemaVersion":1,"classes":[{"code":"ec_abcdefghijklmnopqrstuv","name":"Existing test class","owner":"teacher","students":[]}],"personal":[]}
+          JSON
+          sudo chmod 600 ./echoly-data/state.json
+          sudo touch ./echoly-data/unrelated
           trap 'docker compose down' EXIT
           docker compose up -d --pull never --wait --wait-timeout 60
+          docker top echoly -eo uid,gid,comm | awk '$1 == 1000 && $2 == 1000 && $3 == "node" { ok=1 } END { exit !ok }'
           curl --fail --silent --show-error -c cookies.txt -H 'Content-Type: application/json' \
             -d '{"username":"teacher","password":"test-only-password"}' http://127.0.0.1:8080/api/teacher/login
           curl --fail --silent --show-error -b cookies.txt -H 'Content-Type: application/json' \
             -d '{"name":"Direct deployment test"}' http://127.0.0.1:8080/api/classes
           sudo grep -q 'Direct deployment test' ./echoly-data/state.json
+          sudo grep -q 'Existing test class' ./echoly-data/state.json
+          test "$(sudo stat -c '%u:%g' ./echoly-data/unrelated)" = 0:0
 
       - name: Smoke test automatic HTTPS and both redirects
         if: ${{ hashFiles('compose.auto-https.yaml') != '' }}

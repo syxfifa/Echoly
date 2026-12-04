@@ -8,10 +8,9 @@ Echoly 提供四年级英语上册跟读、练习和班级进度统计。
 
 把 `compose.direct.yaml` 下载到部署目录并保存为 `compose.yaml`。将 `ECHOLY_TEACHERS` 的示例密码换成自己的密码。这份配置使用公开的 `latest` 镜像，账号写在 Compose 中，填写真实密码后的文件只保存在部署机上。
 
-首次部署时，在 Linux Docker 宿主机上创建可由容器用户 UID `1000` 写入的数据目录，再启动。
+首次部署时可以直接启动。镜像会检查数据目录的权限，必要时修复目录本身及现有 `state.json`，随后以 UID/GID `1000` 运行 Echoly。
 
 ```sh
-sudo install -d -m 750 -o 1000 -g 1000 ./echoly-data
 docker compose pull
 docker compose up -d
 ```
@@ -19,6 +18,8 @@ docker compose up -d
 从 `http://服务器IP:8080/healthz` 检查状态，再打开同一地址下的 `/teacher.html`。需要公网访问时，由部署者将选定的公网 TCP 端口转发到宿主机 `8080`，并从这个对外地址登录后复制班级邀请链接。普通 HTTP 支持选择已有音频，网页直接录音需要浏览器信任的 HTTPS。
 
 此模板将数据保存到 `compose.yaml` 旁的 `echoly-data` 目录。若已有命名卷部署，切换前请备份并恢复旧数据，或保留原卷挂载。后续仍在同一目录执行 `docker compose pull && docker compose up -d` 更新。
+
+如果宿主机的 UID 映射、NAS ACL 或文件系统限制容器调整权限，先在宿主机为容器运行身份配置该目录的读写权限。自定义 Compose `user` 会保留指定身份。已由宿主机管理权限的部署可以设 `ECHOLY_INIT_DATA_PERMISSIONS: "false"` 关闭启动修复。
 
 ### 用域名自动启用 HTTPS 和录音
 
@@ -50,7 +51,7 @@ GitHub 仓库收到 `v<版本号>` 标签后，Actions 会核对根目录 `VERSI
 在服务器的部署目录放置 `compose.image.yaml` 和 `teachers.local.json`。教师文件格式见下方。按需添加 `compose.tls.yaml` 和 `tls/` 证书目录。在同一目录创建 `.env`，将下例的所有者、仓库名和版本替换为实际值。
 
 ```dotenv
-ECHOLY_IMAGE=ghcr.io/your-owner/echoly:1.3.0
+ECHOLY_IMAGE=ghcr.io/your-owner/echoly:1.4.0
 ```
 
 ```sh

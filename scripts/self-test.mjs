@@ -156,6 +156,7 @@ assert.equal(imageCompose.replace(/^    image: .*\r?\n/m, '').replace(/\r\n/g, '
 assert.ok(dockerfile.includes(`org.opencontainers.image.version="${versionLine}"`));
 assert.match(compose, /echoly-data:\/var\/lib\/echoly/);
 assert.match(dockerfile, /HEALTHCHECK.*scripts\/healthcheck\.mjs/);
+assert.match(dockerfile, /ENTRYPOINT.*scripts\/container-entrypoint\.sh/);
 assert.match(directCompose, /image: ghcr\.io\/syxfifa\/echoly:latest/);
 assert.match(directCompose, /\.\/echoly-data:\/var\/lib\/echoly/);
 assert.ok(!directCompose.includes('${'), 'The direct deployment must resolve without an .env file.');
