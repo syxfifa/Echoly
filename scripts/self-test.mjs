@@ -146,6 +146,7 @@ const manifest = JSON.parse(readFileSync(new URL('../manifest.webmanifest', impo
 for (const icon of manifest.icons) assert.equal(readFileSync(new URL('../' + icon.src, import.meta.url))[0], 0x89);
 const compose = readFileSync(new URL('../compose.yaml', import.meta.url), 'utf8');
 const imageCompose = readFileSync(new URL('../compose.image.yaml', import.meta.url), 'utf8');
+const directCompose = readFileSync(new URL('../compose.direct.yaml', import.meta.url), 'utf8');
 const dockerfile = readFileSync(new URL('../Dockerfile', import.meta.url), 'utf8');
 assert.ok(compose.includes(`image: echoly:${versionLine}`));
 assert.match(imageCompose, /image: "\$\{ECHOLY_IMAGE:\?[^}]+\}"/);
@@ -155,6 +156,9 @@ assert.equal(imageCompose.replace(/^    image: .*\r?\n/m, '').replace(/\r\n/g, '
 assert.ok(dockerfile.includes(`org.opencontainers.image.version="${versionLine}"`));
 assert.match(compose, /echoly-data:\/var\/lib\/echoly/);
 assert.match(dockerfile, /HEALTHCHECK.*scripts\/healthcheck\.mjs/);
+assert.match(directCompose, /image: ghcr\.io\/syxfifa\/echoly:latest/);
+assert.match(directCompose, /\.\/echoly-data:\/var\/lib\/echoly/);
+assert.ok(!directCompose.includes('${'), 'The direct deployment must resolve without an .env file.');
 await checkClassroom();
 await checkAutoHttps();
 

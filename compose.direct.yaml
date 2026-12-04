@@ -1,0 +1,14 @@
+services:
+  echoly:
+    image: ghcr.io/syxfifa/echoly:latest
+    container_name: echoly
+    init: true
+    restart: always
+    read_only: true
+    ports:
+      - "8080:8080"
+    environment:
+      TZ: Asia/Shanghai
+      ECHOLY_TEACHERS: '{"teacher":"请替换为你自己的长密码"}'
+    volumes:
+      - ./echoly-data:/var/lib/echoly

@@ -56,6 +56,24 @@ jobs:
             const body = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
             assert.deepEqual(body, {status: "ok", version: process.env.ECHOLY_VERSION});'
 
+      - name: Smoke test the single-file direct deployment
+        if: ${{ hashFiles('compose.direct.yaml') != '' }}
+        shell: bash
+        run: |
+          docker compose -f compose.image.yaml down
+          docker tag "$ECHOLY_IMAGE" ghcr.io/syxfifa/echoly:latest
+          mkdir "$RUNNER_TEMP/echoly-direct"
+          cd "$RUNNER_TEMP/echoly-direct"
+          sed 's/请替换为你自己的长密码/test-only-password/' "$GITHUB_WORKSPACE/compose.direct.yaml" > compose.yaml
+          sudo install -d -m 750 -o 1000 -g 1000 ./echoly-data
+          trap 'docker compose down' EXIT
+          docker compose up -d --pull never --wait --wait-timeout 60
+          curl --fail --silent --show-error -c cookies.txt -H 'Content-Type: application/json' \
+            -d '{"username":"teacher","password":"test-only-password"}' http://127.0.0.1:8080/api/teacher/login
+          curl --fail --silent --show-error -b cookies.txt -H 'Content-Type: application/json' \
+            -d '{"name":"Direct deployment test"}' http://127.0.0.1:8080/api/classes
+          sudo grep -q 'Direct deployment test' ./echoly-data/state.json
+
       - name: Smoke test automatic HTTPS and both redirects
         if: ${{ hashFiles('compose.auto-https.yaml') != '' }}
         shell: bash
