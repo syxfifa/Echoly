@@ -144,8 +144,13 @@ assert.ok(worker.includes(`echoly-shell-${versionLine}`));
 const manifest = JSON.parse(readFileSync(new URL('../manifest.webmanifest', import.meta.url), 'utf8'));
 for (const icon of manifest.icons) assert.equal(readFileSync(new URL('../' + icon.src, import.meta.url))[0], 0x89);
 const compose = readFileSync(new URL('../compose.yaml', import.meta.url), 'utf8');
+const imageCompose = readFileSync(new URL('../compose.image.yaml', import.meta.url), 'utf8');
 const dockerfile = readFileSync(new URL('../Dockerfile', import.meta.url), 'utf8');
 assert.ok(compose.includes(`image: echoly:${versionLine}`));
+assert.match(imageCompose, /image: "\$\{ECHOLY_IMAGE:\?[^}]+\}"/);
+assert.equal(imageCompose.replace(/^    image: .*\r?\n/m, '').replace(/\r\n/g, '\n'),
+  compose.replace(/^    image: .*\r?\n    build: .*\r?\n/m, '').replace(/\r\n/g, '\n'),
+  'Source and image deployments must use the same runtime settings.');
 assert.ok(dockerfile.includes(`org.opencontainers.image.version="${versionLine}"`));
 assert.match(compose, /echoly-data:\/var\/lib\/echoly/);
 assert.match(dockerfile, /HEALTHCHECK.*scripts\/healthcheck\.mjs/);

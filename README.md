@@ -4,6 +4,25 @@ Echoly 提供四年级英语上册跟读、练习和班级进度统计。
 
 ## Docker Compose 部署
 
+### 使用 GitHub 构建的镜像
+
+GitHub 仓库收到 `v<版本号>` 标签后，Actions 会核对根目录 `VERSION`、运行自测并启动容器检查 `/healthz`，通过后发布 `ghcr.io/<所有者>/<仓库名>:<版本号>`，支持 Linux `amd64` 和 `arm64`。镜像名称使用小写。发布使用 Actions 自带的 `GITHUB_TOKEN`。首次发布后，可在 GitHub 的包设置中将包设为公开。私有包需要有该包读取权限的 GitHub 账号和含 `read:packages` 的经典令牌，部署前在服务器执行 `docker login ghcr.io`。
+
+在服务器的部署目录放置 `compose.image.yaml` 和 `teachers.local.json`。教师文件格式见下方。按需添加 `compose.tls.yaml` 和 `tls/` 证书目录。在同一目录创建 `.env`，将下例的所有者、仓库名和版本替换为实际值。
+
+```dotenv
+ECHOLY_IMAGE=ghcr.io/your-owner/echoly:1.1.0
+```
+
+```sh
+docker compose -f compose.image.yaml pull
+docker compose -f compose.image.yaml up -d --no-build
+```
+
+公网直连 HTTPS 时，两条命令的 `-f compose.image.yaml` 后都加上 `-f compose.tls.yaml`，并按下方说明配置地址、端口和证书。更新时先备份，再修改 `.env` 中的镜像版本并重复上述两条命令。已有 Compose 部署在同一 Docker 主机使用相同项目名 `echoly` 和相同的 `echoly-data` 卷时，可直接继续使用原数据。镜像部署的备份与恢复命令也需带上相同的 `-f` 参数。
+
+### 使用源码构建
+
 需要 Docker Engine 和 Compose v2，使用 Linux 容器。先在项目目录创建 `teachers.local.json`，内容是账号到密码的 JSON 对象。替换示例密码后再启动。
 
 ```json

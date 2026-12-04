@@ -1,0 +1,24 @@
+name: echoly
+services:
+  echoly:
+    image: "${ECHOLY_IMAGE:?Set ECHOLY_IMAGE to a published GHCR image tag or digest}"
+    init: true
+    restart: unless-stopped
+    read_only: true
+    ports:
+      - "${ECHOLY_BIND_ADDRESS:-127.0.0.1}:${ECHOLY_PUBLIC_PORT:-8080}:8080"
+    environment:
+      ECHOLY_TEACHERS_FILE: /run/secrets/teachers
+      ECHOLY_SECURE_COOKIES: "${ECHOLY_SECURE_COOKIES:-false}"
+      TZ: "${TZ:-Asia/Shanghai}"
+    secrets:
+      - teachers
+    volumes:
+      - echoly-data:/var/lib/echoly
+
+secrets:
+  teachers:
+    file: "${ECHOLY_TEACHERS_PATH:-./teachers.local.json}"
+
+volumes:
+  echoly-data:
