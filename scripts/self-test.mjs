@@ -66,7 +66,7 @@ const pronunciationPack = readFileSync(new URL('../data/pronunciation.pack', imp
 const requiredClips = new Set([...entries, ...sentences].map((entry) => entry.audio));
 entries.forEach((entry) => requiredClips.add(`slow-${entry.audio}`));
 runInNewContext(readFileSync(new URL('../data/phonics.js', import.meta.url), 'utf8'), context);
-const { parts, clip, sequence } = context.EcholyPhonics;
+const { parts, clip, sequence, isLongPhrase } = context.EcholyPhonics;
 for (const entry of entries) {
   for (const mode of ['phonics', 'syllables']) {
     const words = parts(entry.english, mode);
@@ -92,6 +92,18 @@ for (const [offset, length] of Object.values(pronunciationIndex)) {
   audioOffset += length;
 }
 assert.equal(audioOffset, pronunciationPack.length);
+function bundledClip(name) {
+  const [offset, length] = pronunciationIndex[name];
+  return pronunciationPack.subarray(offset, offset + length);
+}
+const longPhrase = entries.find(({ english }) => english === 'sweep the floor');
+assert.equal(isLongPhrase(longPhrase.english), true);
+assert.deepEqual(bundledClip(sequence(longPhrase.id, 'syllables')), bundledClip(longPhrase.audio));
+assert.deepEqual(bundledClip(`slow-${longPhrase.audio}`), bundledClip(longPhrase.audio));
+const shortPhrase = entries.find(({ english }) => english === 'play football');
+assert.equal(isLongPhrase(shortPhrase.english), false);
+assert.ok(bundledClip(sequence(shortPhrase.id, 'syllables')).length > bundledClip(shortPhrase.audio).length);
+assert.deepEqual(bundledClip(`slow-${shortPhrase.audio}`), bundledClip(sequence(shortPhrase.id, 'syllables')));
 
 const learnHtml = readFileSync(new URL('../learn.html', import.meta.url), 'utf8');
 assert.match(learnHtml, /href="learn\.css"/);

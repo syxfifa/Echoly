@@ -56,7 +56,7 @@
     window.speechSynthesis.speak(utterance);
   }
 
-  function play(text, status, clip = clips.get(text), { deviceFallback = true, onTime, onStop } = {}) {
+  function play(text, status, clip = clips.get(text), { deviceFallback = true, rate = 1, onTime, onStop } = {}) {
     stop();
     const playback = { status, onStop };
     active = playback;
@@ -67,6 +67,9 @@
 
     const audio = new Audio();
     audio.hidden = true;
+    audio.preservesPitch = true;
+    audio.defaultPlaybackRate = rate;
+    audio.playbackRate = rate;
     playback.audio = audio;
     const fallback = () => deviceFallback ? deviceSpeech(playback, text) : finish(playback, failure);
     audio.onplaying = () => {

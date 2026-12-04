@@ -3,7 +3,6 @@
 import argparse
 import json
 from pathlib import Path
-import re
 import subprocess
 from zipfile import ZipFile
 
@@ -32,6 +31,71 @@ def write_pack(pack_path, index_path, index, pack):
         "{\n" + ",\n".join(f"  {json.dumps(name)}: {json.dumps(span)}" for name, span in index.items()) + "\n}\n",
         encoding="utf-8", newline="\n",
     )
+
+
+def load_lessons(root):
+    return json.loads(subprocess.check_output([
+        "node", "-e", """
+        require('./data/grade4-upper.js');
+        require('./data/phonics.js');
+        const { parts, clip, sequence, beat, isLongPhrase } = EcholyPhonics;
+        const book = ECHOLY_GRADE4_UPPER;
+        const lessons = book.entries.map(({ id, english, audio }) => ({
+          audio, long: isLongPhrase(english),
+          sequences: ['phonics', 'syllables'].map(mode => [
+            sequence(id, mode), parts(english, mode).flat().filter(part => part.sound)
+              .map(({ sound }) => [clip(sound), sound]),
+          ]),
+        }));
+        process.stdout.write(JSON.stringify([book, lessons, beat]));
+        """,
+    ], cwd=root))
+
+
+def aligned_sequences(lessons, beat, clips):
+    import miniaudio
+
+    sample_rate = 22050
+    slot = round(beat * sample_rate)
+    margin = round(.015 * sample_rate)
+    voiced = {}
+
+    def decode(mp3):
+        return miniaudio.decode(mp3, nchannels=1, sample_rate=sample_rate).samples
+
+    for lesson in lessons:
+        whole = clips[lesson["audio"]]
+        for name, segments in lesson["sequences"]:
+            if lesson["long"] or len(segments) <= 1:
+                clips[name] = whole
+                continue
+            track = bytearray()
+            for part_name, sound in segments:
+                if part_name not in voiced:
+                    pcm = decode(clips[part_name])
+                    try:
+                        start = next(i for i, value in enumerate(pcm) if abs(value) > 450)
+                        end = len(pcm) - next(i for i, value in enumerate(reversed(pcm)) if abs(value) > 450)
+                    except StopIteration as error:
+                        raise ValueError(f"Silent pronunciation segment {sound!r}") from error
+                    part = pcm[max(0, start - margin):end + margin].tobytes()
+                    if len(part) > slot * 2:
+                        raise ValueError(f"Segment {sound!r} does not fit in the playback interval")
+                    voiced[part_name] = part.ljust(slot * 2, b"\0")
+                track.extend(voiced[part_name])
+            track.extend(decode(whole).tobytes())
+            clips[name] = encode(bytes(track), sample_rate)
+        # Older cached pages still request this path.
+        clips["slow-" + lesson["audio"]] = clips[lesson["sequences"][-1][0]]
+
+
+def save_clips(clips, pack_path, index_path):
+    index, pack = {}, bytearray()
+    for name, audio in clips.items():
+        index[name] = [len(pack), len(audio)]
+        pack.extend(audio)
+    write_pack(pack_path, index_path, index, pack)
+    print(f"Bundled {len(index)} clips ({len(pack)} bytes)")
 
 
 def import_original(root, archive, pack_path, index_path):
@@ -72,79 +136,63 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model", nargs="?", type=Path, help="Piper ONNX voice with its adjacent JSON config")
     parser.add_argument("--original-pack", type=Path, help="Replace the whole-item recordings using a local ZIP with audio/ entries")
-    parser.add_argument("--segments-only", action="store_true", help="Keep the existing whole-item and slow clips")
+    parser.add_argument("--segments-only", action="store_true", help="Keep the existing whole-item clips")
+    parser.add_argument("--align-sequences", action="store_true", help="Rebuild split tracks using the current individual and whole-item clips")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     pack_path = root / "data/pronunciation.pack"
     index_path = root / "data/pronunciation.json"
     if args.original_pack:
-        if args.model or args.segments_only:
+        if args.model or args.segments_only or args.align_sequences:
             parser.error("--original-pack cannot be combined with synthesis options")
         import_original(root, args.original_pack, pack_path, index_path)
+        return
+    book, lessons, beat = load_lessons(root)
+    if args.align_sequences:
+        if args.model or args.segments_only:
+            parser.error("--align-sequences cannot be combined with synthesis options")
+        old_pack = pack_path.read_bytes()
+        old_index = json.loads(index_path.read_text(encoding="utf-8"))
+        clips = {name: old_pack[offset:offset + length] for name, (offset, length) in old_index.items()}
+        aligned_sequences(lessons, beat, clips)
+        save_clips(clips, pack_path, index_path)
         return
     if not args.model:
         parser.error("Supply a Piper model or --original-pack")
 
     from piper_tts import PiperVoice, SynthesisConfig
-    book, sequences, beat = json.loads(subprocess.check_output([
-        "node", "-e", """
-        require('./data/grade4-upper.js');
-        require('./data/phonics.js');
-        const { parts, clip, sequence, beat } = EcholyPhonics;
-        const sequences = ECHOLY_GRADE4_UPPER.entries.flatMap(({ id, english }) =>
-          ['phonics', 'syllables'].map(mode => [sequence(id, mode),
-            parts(english, mode).flat().filter(part => part.sound)
-              .map(({sound}) => [clip(sound), sound])]));
-        process.stdout.write(JSON.stringify([ECHOLY_GRADE4_UPPER, sequences, beat]));
-        """,
-    ], cwd=root))
     voice = PiperVoice.load(args.model)
-    clips = {}
+    originals = {}
     for entry in book["entries"] + book["sentences"]:
-        clips.setdefault(entry["audio"], (entry["english"], False))
-    for entry in book["entries"]:
-        pieces = re.split(r"[\s·-]+", entry["syllables"])
-        text = ", ".join(piece for piece in pieces if re.search(r"[a-z0-9]", piece, re.I))
-        clips["slow-" + entry["audio"]] = (text or entry["english"], True)
+        originals.setdefault(entry["audio"], entry["english"])
 
     old_index = json.loads(index_path.read_text(encoding="utf-8")) if args.segments_only else {}
     old_pack = pack_path.read_bytes() if args.segments_only else b""
-    index, pack = {}, bytearray()
+    clips = {}
     sr = voice.config.sample_rate
 
-    def append(name, mp3):
-        index[name] = [len(pack), len(mp3)]
-        pack.extend(mp3)
-
-    for name, (text, slow) in clips.items():
+    for name, text in originals.items():
         if args.segments_only:
             offset, length = old_index[name]
-            append(name, old_pack[offset:offset + length])
+            clips[name] = old_pack[offset:offset + length]
         else:
-            config = SynthesisConfig(length_scale=1.15 if slow else 1.0)
-            append(name, encode(render(voice, text, config), sr))
+            clips[name] = encode(render(voice, text, SynthesisConfig()), sr)
 
-    segments = {}
-    slot_bytes = 2 * round(beat * sr)
     config = SynthesisConfig(length_scale=1.0, noise_scale=0.3, noise_w_scale=0.5)
-    for name, sequence in sequences:
-        track = bytearray()
-        for clip, sound in sequence:
-            if clip not in segments:
+    for lesson in lessons:
+        for _, segments in lesson["sequences"]:
+            for clip, sound in segments:
+                if clip in clips:
+                    continue
                 # The voice uses eSpeak's vowel and rhotic consonant IDs for IPA ɝ.
                 model_sound = sound.replace("ɝ", "ɜːɹ")
                 missing = set(model_sound) - voice.config.phoneme_id_map.keys()
                 if missing:
                     raise ValueError(f"Voice is missing phonemes for {sound!r}: {missing}")
                 pcm = render(voice, f"[[ {model_sound} ]]", config)
-                if len(pcm) > slot_bytes:
-                    raise ValueError(f"Segment {sound!r} exceeds the playback interval")
-                segments[clip] = pcm.ljust(slot_bytes, b"\0")
-                append(clip, encode(pcm + bytes(2 * round(0.3 * sr)), sr))
-            track.extend(segments[clip])
-        append(name, encode(bytes(track), sr))
-    write_pack(pack_path, index_path, index, pack)
-    print(f"Bundled {len(index)} clips ({len(pack)} bytes)")
+                clips[clip] = encode(pcm + bytes(2 * round(0.3 * sr)), sr)
+    aligned_sequences(lessons, beat, clips)
+    save_clips(clips, pack_path, index_path)
 
 
 if __name__ == "__main__":

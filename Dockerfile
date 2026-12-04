@@ -2,7 +2,7 @@ FROM node:24-bookworm-slim
 
 WORKDIR /app
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=8080 ECHOLY_DATA=/var/lib/echoly/state.json
-LABEL org.opencontainers.image.title="Echoly" org.opencontainers.image.version="1.7.1"
+LABEL org.opencontainers.image.title="Echoly" org.opencontainers.image.version="1.7.2"
 
 COPY VERSION server.mjs state-file.mjs auto-https.mjs *.html *.css *.js *.png *.webmanifest ./
 COPY data/grade4-upper.js data/phonics.js data/pronunciation.json data/pronunciation.pack ./data/
