@@ -73,7 +73,7 @@ jobs:
           sudo touch ./echoly-data/unrelated
           trap 'docker compose down' EXIT
           docker compose up -d --pull never --wait --wait-timeout 60
-          docker top echoly -eo uid,gid,comm | awk '$1 == 1000 && $2 == 1000 && $3 == "node" { ok=1 } END { exit !ok }'
+          docker top echoly -eo pid,uid,gid,comm | awk '$2 == 1000 && $3 == 1000 && $4 == "node" { ok=1 } END { exit !ok }'
           curl --fail --silent --show-error -c cookies.txt -H 'Content-Type: application/json' \
             -d '{"username":"teacher","password":"test-only-password"}' http://127.0.0.1:8080/api/teacher/login
           curl --fail --silent --show-error -b cookies.txt -H 'Content-Type: application/json' \
