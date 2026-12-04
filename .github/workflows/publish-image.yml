@@ -3,6 +3,12 @@ name: Publish image to GHCR
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Existing release tag, for example v1.1.0
+        type: string
+        required: true
 
 permissions:
   contents: read
@@ -11,9 +17,15 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    env:
+      RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
     steps:
+      - name: Validate the release tag
+        run: '[[ "$RELEASE_TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]'
+
       - uses: actions/checkout@v6
         with:
+          ref: refs/tags/${{ env.RELEASE_TAG }}
           persist-credentials: false
 
       - uses: actions/setup-node@v6
@@ -24,7 +36,7 @@ jobs:
         run: |
           node scripts/self-test.mjs
           version=$(node -p "require('node:fs').readFileSync('VERSION', 'utf8').trim()")
-          test "$GITHUB_REF_NAME" = "v$version"
+          test "$RELEASE_TAG" = "v$version"
           echo "ECHOLY_VERSION=$version" >> "$GITHUB_ENV"
           echo "ECHOLY_IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}:$version" >> "$GITHUB_ENV"
 
@@ -55,4 +67,4 @@ jobs:
           docker buildx build --platform linux/amd64,linux/arm64 --push \
             --tag "$ECHOLY_IMAGE" \
             --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
-            --label "org.opencontainers.image.revision=$GITHUB_SHA" .
+            --label "org.opencontainers.image.revision=$(git rev-parse HEAD)" .

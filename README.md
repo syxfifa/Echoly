@@ -8,10 +8,12 @@ Echoly 提供四年级英语上册跟读、练习和班级进度统计。
 
 GitHub 仓库收到 `v<版本号>` 标签后，Actions 会核对根目录 `VERSION`、运行自测并启动容器检查 `/healthz`，通过后发布 `ghcr.io/<所有者>/<仓库名>:<版本号>`，支持 Linux `amd64` 和 `arm64`。镜像名称使用小写。发布使用 Actions 自带的 `GITHUB_TOKEN`。首次发布后，可在 GitHub 的包设置中将包设为公开。私有包需要有该包读取权限的 GitHub 账号和含 `read:packages` 的经典令牌，部署前在服务器执行 `docker login ghcr.io`。
 
+需要重新构建已有版本时，在 GitHub Actions 打开 **Publish image to GHCR**，选择 **Run workflow**，填写已推送的版本标签。
+
 在服务器的部署目录放置 `compose.image.yaml` 和 `teachers.local.json`。教师文件格式见下方。按需添加 `compose.tls.yaml` 和 `tls/` 证书目录。在同一目录创建 `.env`，将下例的所有者、仓库名和版本替换为实际值。
 
 ```dotenv
-ECHOLY_IMAGE=ghcr.io/your-owner/echoly:1.1.0
+ECHOLY_IMAGE=ghcr.io/your-owner/echoly:1.1.1
 ```
 
 ```sh
