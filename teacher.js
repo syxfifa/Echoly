@@ -139,19 +139,32 @@
   function inviteLink(item) {
     const link = new URL('learn.html', location.href);
     link.searchParams.set('class', item.code);
-    const { wrapper, input } = field('学生加入链接', 'invite', 'url');
+    const { wrapper, input } = field('学生加入链接', 'invite');
     input.readOnly = true;
     input.value = link.href;
     const message = status();
     const copy = button('复制链接', async () => {
-      try {
-        await navigator.clipboard.writeText(link.href);
-        message.textContent = '链接已复制。';
-      } catch {
-        input.focus();
-        input.select();
-        message.textContent = '已选中链接，可以手动复制。';
+      if (navigator.clipboard?.writeText) {
+        try {
+          await navigator.clipboard.writeText(input.value);
+          message.textContent = '链接已复制。';
+          return;
+        } catch {
+          // The browser can deny clipboard access even when the API is available.
+        }
       }
+      input.focus({ preventScroll: true });
+      input.select();
+      input.setSelectionRange(0, input.value.length);
+      try {
+        if (document.execCommand?.('copy')) {
+          message.textContent = '链接已复制。';
+          return;
+        }
+      } catch {
+        // Leave the complete link selected for manual copying.
+      }
+      message.textContent = '链接已选中。电脑上按 Ctrl+C 或 ⌘C，手机上长按链接并选择复制。';
     });
     const section = make('section', null, 'glass classroom-panel');
     const toolbar = make('div', null, 'classroom-toolbar');

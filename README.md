@@ -51,7 +51,7 @@ GitHub 仓库收到 `v<版本号>` 标签后，Actions 会核对根目录 `VERSI
 在服务器的部署目录放置 `compose.image.yaml` 和 `teachers.local.json`。教师文件格式见下方。按需添加 `compose.tls.yaml` 和 `tls/` 证书目录。在同一目录创建 `.env`，将下例的所有者、仓库名和版本替换为实际值。
 
 ```dotenv
-ECHOLY_IMAGE=ghcr.io/your-owner/echoly:1.4.2
+ECHOLY_IMAGE=ghcr.io/your-owner/echoly:1.5.0
 ```
 
 ```sh
@@ -143,6 +143,8 @@ node server.mjs
 | `ECHOLY_TLS_CERT`、`ECHOLY_TLS_KEY` | 可选的 PEM 证书链和私钥文件。启用直连 HTTPS 时同时设置。 |
 
 学生可按教材顺序跟读，或在词组目录勾选后开始自选背诵。学习计划支持调整每日新词目标并查看未来 7 天复习，学习报告与积分按实际学习记录生成。录音的星级依据时长、音量和节奏，可在本机回放。
+
+示范发音和逐音节慢读使用镜像自带的 MP3，可在普通 HTTP 下播放。音频暂时无法取得时，支持设备朗读的浏览器会尝试设备语音。音频由 Piper 和 [LJSpeech 英语音色](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/ljspeech/medium/MODEL_CARD) 合成，[模型文件来自 Sherpa-ONNX 发布](https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_US-ljspeech-medium.tar.bz2)。需要重建音频时，用 Piper 模型和相邻的 JSON 配置运行 `python scripts/generate-pronunciation.py <模型路径>`。
 
 班级学生的学习记录会同步给老师。自由学习也可在「换设备续学」中选择同步个人学习进度。需要换设备时，在原设备的学习档案中复制续学码，在新设备打开同一班级链接或同一站点的自由学习页，填原昵称和续学码。续学码可读取该学生的学习进度，应由学生自行保管。目标和提醒属于本机偏好。
 

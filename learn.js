@@ -306,7 +306,8 @@
     }
     const complete = button(isReview ? '已掌握' : '完成跟读', () => finish(true), true);
     complete.dataset.completeStudy = '';
-    const syllables = entry.syllables?.split(/[\s-]+/).join(', ') || entry.english;
+    const syllables = entry.syllables?.split(/[\s·-]+/).filter(Boolean).join(', ') || entry.english;
+    const syllableStatus = status();
     const word = sample(entry);
     const reviewQuestion = node('div', '', 'quiz-body');
     if (isReview) {
@@ -357,7 +358,8 @@
     }
     main.append(page(title, `${unit.id} · ${unit.titleZh} · 任务单第 ${entry.day} 天`),
       panel(word, ...speechControls(entry.english),
-        actions(button('逐音节听', () => EcholySpeech.play(syllables, recorderStatus))),
+        actions(button('逐音节听', () => EcholySpeech.play(syllables, syllableStatus, `slow-${entry.audio}`))),
+        syllableStatus,
         recorderPanel, ...(isReview ? [reviewQuestion] : []), ...(manual ? [writing] : []),
         actions(complete, next, returnButton), message));
     disposeRecorder = mountEcholyRecorder(recorderPanel, entry.english);
@@ -532,7 +534,10 @@
   addEventListener('online', () => classroomSync?.flush());
   document.addEventListener('visibilitychange', () => { if (!document.hidden) classroomSync?.refresh(); });
   addEventListener('storage', () => classroomSync?.flush());
-  addEventListener('pagehide', () => disposeRecorder?.());
+  addEventListener('pagehide', () => {
+    EcholySpeech.stop();
+    disposeRecorder?.();
+  });
   addEventListener('pageshow', (event) => { if (event.persisted) show(activeView, false); });
   show(location.hash === '#selection' ? 'manual' : 'today', false);
   startSync();

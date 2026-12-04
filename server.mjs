@@ -9,6 +9,8 @@ import { emptyState, readState, replaceState } from './state-file.mjs';
 import { createAcmeServer, watchCertificate } from './auto-https.mjs';
 
 const version = (await readFile(new URL('VERSION', import.meta.url), 'utf8')).trim();
+const pronunciation = JSON.parse(await readFile(new URL('data/pronunciation.json', import.meta.url), 'utf8'));
+const pronunciationData = await readFile(new URL('data/pronunciation.pack', import.meta.url));
 
 const context = {};
 for (const file of ['data/grade4-upper.js', 'progress.js']) {
@@ -30,6 +32,36 @@ const files = new Set([
   'practice.js', 'student-tools.js', 'pwa.js', 'sw.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
   'data/grade4-upper.js', 'design/preview.css',
 ]);
+
+function servePronunciation(request, response, filename) {
+  if (!['GET', 'HEAD'].includes(request.method) || !Object.hasOwn(pronunciation, filename)) {
+    throw new RequestError(404, '找不到请求的发音。');
+  }
+
+  const [offset, length] = pronunciation[filename];
+  const headers = { 'Content-Type': 'audio/mpeg', 'Accept-Ranges': 'bytes', 'Cache-Control': 'no-cache' };
+  let start = 0;
+  let end = length - 1;
+  if (request.headers.range) {
+    const range = /^bytes=(\d*)-(\d*)$/.exec(request.headers.range);
+    if (range && (range[1] || range[2])) {
+      if (range[1]) {
+        start = Number(range[1]);
+        if (range[2]) end = Math.min(end, Number(range[2]));
+      } else {
+        start = Math.max(0, length - Number(range[2]));
+      }
+    }
+    if (!range || !(range[1] || range[2]) || start > end) {
+      response.writeHead(416, { ...headers, 'Content-Range': `bytes */${length}` }).end();
+      return;
+    }
+    headers['Content-Range'] = `bytes ${start}-${end}/${length}`;
+  }
+  headers['Content-Length'] = end - start + 1;
+  response.writeHead(request.headers.range ? 206 : 200, headers);
+  response.end(request.method === 'HEAD' ? undefined : pronunciationData.subarray(offset + start, offset + end + 1));
+}
 const kinds = new Set(['learn', 'review', 'spelling', 'sentence', 'attempt-spelling', 'attempt-sentence']);
 for (const mode of Object.keys(quizModes)) {
   kinds.add('practice-' + mode);
@@ -281,6 +313,7 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
       const path = new URL(request.url, 'http://localhost').pathname;
       if (path === '/healthz' && request.method === 'GET') return json(response, 200, { status: 'ok', version });
       if (path.startsWith('/api/')) return await api(request, response, path);
+      if (path.startsWith('/pronunciation/')) return servePronunciation(request, response, path.slice('/pronunciation/'.length));
       const file = path === '/' ? 'index.html' : path.slice(1);
       if (!files.has(file) || !['HEAD', 'GET'].includes(request.method)) throw new RequestError(404, '找不到请求的页面。');
       const contents = await readFile(new URL(file, import.meta.url));

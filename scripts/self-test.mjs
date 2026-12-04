@@ -61,6 +61,20 @@ for (const entry of [...entries, ...sentences]) {
   assert.ok(entry.english && entry.chinese);
   assert.match(entry.audio, /^[\w.-]+\.mp3$/i);
 }
+const pronunciationIndex = JSON.parse(readFileSync(new URL('../data/pronunciation.json', import.meta.url), 'utf8'));
+const pronunciationPack = readFileSync(new URL('../data/pronunciation.pack', import.meta.url));
+const requiredClips = new Set([...entries, ...sentences].map((entry) => entry.audio));
+entries.forEach((entry) => requiredClips.add(`slow-${entry.audio}`));
+assert.deepEqual(new Set(Object.keys(pronunciationIndex)), requiredClips);
+let audioOffset = 0;
+for (const [offset, length] of Object.values(pronunciationIndex)) {
+  assert.equal(offset, audioOffset);
+  assert.ok(Number.isInteger(length) && length > 256 && offset + length <= pronunciationPack.length);
+  assert.equal(pronunciationPack[offset], 0xff, 'Each bundled clip must start with an MP3 frame.');
+  assert.equal(pronunciationPack[offset + 1] & 0xe0, 0xe0);
+  audioOffset += length;
+}
+assert.equal(audioOffset, pronunciationPack.length);
 
 const learnHtml = readFileSync(new URL('../learn.html', import.meta.url), 'utf8');
 assert.match(learnHtml, /href="learn\.css"/);
