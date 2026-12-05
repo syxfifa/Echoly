@@ -194,7 +194,7 @@
     const learned = make('ul', null, 'classroom-words');
     for (const word of student.learned) learned.append(make('li', `${word.english} · ${word.chinese}`));
     host.replaceChildren(actions,
-      make('p', `档案 ${student.id.slice(-6)} · 拼写 ${student.spelling} 题 · 连词成句 ${student.sentences} 题`, 'muted'),
+      make('p', `档案 ${student.id.slice(-6)} · 首答正确率 ${student.correctRate === null ? '—' : student.correctRate + '%'} · 拼写 ${student.spelling} 题 · 连词成句 ${student.sentences} 题`, 'muted'),
       make('p', `学习 ${student.minutes} 分钟 · 复习 ${student.reviews} 次 · 打卡 ${student.checkIns} 天 · 积分 ${student.points}`, 'muted'),
       make('h3', '单元进度'), units, make('h3', '已学词汇'),
       student.learned.length ? learned : make('p', '暂无已学词汇。', 'muted'));
@@ -204,32 +204,58 @@
 
   function roster(students) {
     const section = make('section', null, 'glass classroom-panel');
-    const heading = make('h2', '学生记录');
+    const heading = make('h2', '今日学习情况');
     section.append(heading);
     if (!students.length) {
       section.append(make('p', '还没有学生加入。把班级链接发给学生后，再刷新数据。', 'muted classroom-empty'));
       return section;
     }
+    const states = { complete: '已完成', active: '进行中', inactive: '暂无记录' };
+    const totals = make('div', null, 'classroom-today-counts');
+    for (const [state, label] of Object.entries(states)) {
+      totals.append(metric(label, students.filter((student) => student.todayStatus === state).length + ' 人'));
+    }
+    const search = field('搜索学生', 'student-search', 'search');
+    search.input.required = false;
+    const filterLabel = make('label', '今日状态', 'study-field');
+    const filter = make('select');
+    for (const [value, label] of [['', '全部学生'], ...Object.entries(states)]) filter.add(new Option(label, value));
+    filterLabel.append(filter);
+    const controls = make('div', null, 'study-choice');
+    controls.append(search.wrapper, filterLabel);
+    const count = status();
     const detail = make('section', null, 'classroom-student study-panel');
     detail.hidden = true;
     const table = make('table', null, 'classroom-table');
     table.setAttribute('aria-label', '学生学习情况');
     const head = table.createTHead().insertRow();
-    for (const label of ['学生', '已学', '首答正确率', '待复习']) {
+    for (const label of ['学生', '今日状态', '待复习', '累计已学']) {
       const th = make('th', label);
       th.scope = 'col';
       head.append(th);
     }
     const body = table.createTBody();
-    for (const student of [...students].sort((left, right) => right.learned.length - left.learned.length)) {
-      const row = body.insertRow();
-      const detailButton = button(student.name, () => studentDetail(student, detail, detailButton), 'link');
-      row.insertCell().append(detailButton, make('div', student.id.slice(-6), 'muted study-hint'));
-      row.insertCell().textContent = student.learned.length + ' 词';
-      row.insertCell().textContent = student.correctRate === null ? '—' : student.correctRate + '%';
-      row.insertCell().textContent = student.due + ' 词';
+    function draw() {
+      const query = search.input.value.trim().toLowerCase();
+      const matches = students.filter((student) => (!filter.value || student.todayStatus === filter.value)
+        && student.name.toLowerCase().includes(query));
+      body.replaceChildren();
+      detail.hidden = true;
+      table.hidden = !matches.length;
+      count.textContent = matches.length ? `显示 ${matches.length} / ${students.length} 人` : '没有符合条件的学生。';
+      for (const student of matches) {
+        const row = body.insertRow();
+        const detailButton = button(student.name, () => studentDetail(student, detail, detailButton), 'link');
+        row.insertCell().append(detailButton, make('div', student.id.slice(-6), 'muted study-hint'));
+        row.insertCell().textContent = states[student.todayStatus] || '—';
+        row.insertCell().textContent = student.due + ' 词';
+        row.insertCell().textContent = student.learned.length + ' 词';
+      }
     }
-    section.append(table, detail);
+    search.input.addEventListener('input', draw);
+    filter.addEventListener('change', draw);
+    draw();
+    section.append(totals, controls, count, table, detail);
     return section;
   }
 
@@ -329,14 +355,18 @@
     refresh.disabled = true;
     title.append(label, refresh);
     const message = status();
+    const invitation = inviteLink(item);
     message.textContent = '正在读取学习记录…';
-    main.replaceChildren(title, inviteLink(item), message);
+    main.replaceChildren(title, invitation, message);
     label.focus({ preventScroll: true });
     try {
       const { students } = await request(`classes/${item.code}/students`);
       if (ownRevision !== revision) return;
       message.textContent = '';
-      main.append(overview(students), roster(students), ranking(students), sentenceReport(students));
+      const daily = roster(students);
+      if (students.length) invitation.before(daily);
+      else main.append(daily);
+      main.append(overview(students), ranking(students), sentenceReport(students));
     } catch (error) {
       if (ownRevision !== revision) return;
       if (error.status === 401) return login(error.message);

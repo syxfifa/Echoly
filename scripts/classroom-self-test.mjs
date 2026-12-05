@@ -98,6 +98,8 @@ export async function checkClassroom() {
     assert.equal(result.length, 2);
     assert.equal(new Set(result.map((student) => student.id)).size, 2);
     const first = result.find((entry) => entry.learned.length);
+    assert.equal(first.todayStatus, 'active');
+    assert.equal(result.find((entry) => entry.learned.length === 0).todayStatus, 'inactive');
     assert.equal(first.name, '同名学生');
     assert.equal(first.learned.length, 2);
     assert.equal(first.units[0].learned, 2);
@@ -139,6 +141,14 @@ export async function checkClassroom() {
     assert.equal((await request('/api/classes', { cookie: alpha })).content.classes.length, 1);
     result = (await request(listing, { cookie: alpha })).content.students;
     assert.deepEqual(result.find((entry) => entry.id === first.id), first, 'Persist class records across restarts.');
+    const second = { ...guest, deviceKey: 'b'.repeat(64) };
+    const goal = { count: 1, changedAt: 10 };
+    await request('/api/student/sync', { payload: { ...second, goal, events: [{ kind: 'learn', id: 1, day: '2026-12-04' }] } });
+    const staleGoal = { count: 5, changedAt: 5 };
+    assert.deepEqual((await request('/api/student/sync', { payload: { ...second, events: [], goal: staleGoal } })).content.goal, goal);
+    assert.deepEqual((await request('/api/student/sync', { payload: { ...second, events: [], resume: true } })).content.goal, goal);
+    result = (await request(listing, { cookie: alpha })).content.students;
+    assert.equal(result.find((entry) => entry.id !== first.id).todayStatus, 'complete');
   } finally {
     await stop();
     for (const file of [dataPath, backupPath, invalidPath, priorStatePath]) {

@@ -17,7 +17,7 @@ for (const file of ['data/grade4-upper.js', 'progress.js']) {
   runInNewContext(await readFile(new URL(file, import.meta.url), 'utf8'), context);
 }
 const book = context.ECHOLY_GRADE4_UPPER;
-const { dateKey, summarize, eventKey, quizModes } = context.EcholyProgress;
+const { dateKey, summarize, eventKey, quizModes, dailyPlan } = context.EcholyProgress;
 const fileTypes = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -140,7 +140,7 @@ async function createStore(dataPath) {
 }
 
 function studentReport(student, today) {
-  const score = summarize(book.entries, Object.values(student.events), today);
+  const score = summarize(book.entries, Object.values(student.events), today, student.goal?.count);
   const unitTotals = book.units.map(({ id, titleZh }) => ({
     id, name: titleZh,
     total: book.entries.filter((entry) => entry.unit === id).length,
@@ -148,6 +148,7 @@ function studentReport(student, today) {
   }));
   return {
     id: student.id, name: student.name, updatedAt: student.updatedAt,
+    todayStatus: dailyPlan(score).status,
     learned: score.known.map(({ id, unit, english, chinese }) => ({ id, unit, english, chinese })),
     due: score.due.length, correct: score.correct, attempts: score.attempts,
     correctRate: score.attempts ? Math.round(score.correct / score.attempts * 100) : null,
@@ -212,11 +213,15 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
   async function sync(request, response) {
     const input = await body(request);
     const name = clean(input.name, 24);
-    const { classCode, deviceKey, events } = input;
+    const { classCode, deviceKey, events, goal } = input;
     if (!name || typeof classCode !== 'string' || (classCode !== '' && !classPattern.test(classCode))
       || typeof deviceKey !== 'string' || !/^[0-9a-f]{64}$/.test(deviceKey)
       || !Array.isArray(events) || events.length > 150 || !events.every(validEvent)) {
       throw new RequestError(400, '班级或学习记录格式无效。');
+    }
+    if (goal !== undefined && (!goal || !Number.isInteger(goal.count) || goal.count < 1 || goal.count > 20 ||
+        !Number.isSafeInteger(goal.changedAt) || goal.changedAt <= 0)) {
+      throw new RequestError(400, '学习目标格式无效。');
     }
     const identity = digest(deviceKey);
     const containerFor = (state) => classCode
@@ -226,7 +231,7 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
       const classroom = containerFor(data.read());
       const student = classroom?.students.find((entry) => entry.identity === identity && entry.name === name);
       if (!student) throw new RequestError(404, '续学码或昵称不匹配。');
-      return json(response, 200, { className: classroom.name, events: Object.values(student.events) });
+      return json(response, 200, { className: classroom.name, events: Object.values(student.events), ...(student.goal && { goal: student.goal }) });
     }
     const result = await data.change((state) => {
       const classroom = containerFor(state);
@@ -238,6 +243,10 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
       }
       if (student.name !== name) throw new RequestError(409, '班级学习档案与当前昵称不匹配。');
       let changed = false;
+      if (goal && goal.changedAt > (student.goal?.changedAt ?? 0)) {
+        student.goal = { count: goal.count, changedAt: goal.changedAt };
+        changed = true;
+      }
       for (const event of events) {
         const key = eventKey(event);
         if (Object.hasOwn(student.events, key)) continue;
@@ -250,7 +259,7 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
       }
       if (changed) student.updatedAt = now().toISOString();
       const confirmed = input.pull === true ? Object.values(student.events) : events.map((event) => student.events[eventKey(event)]);
-      return { className: classroom.name, events: confirmed };
+      return { className: classroom.name, events: confirmed, ...(student.goal && { goal: student.goal }) };
     });
     json(response, 200, result);
   }

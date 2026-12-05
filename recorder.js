@@ -29,13 +29,17 @@ globalThis.scoreEcholyRecording = function scoreEcholyRecording(samples, sampleR
   const seconds = samples.length / sampleRate;
   const audible = seconds >= 0.35 && voiced >= Math.max(3, frames.length * 0.15);
   const stars = !audible ? 1 : peak >= 0.06 && Math.abs(groups - expected) <= 1 ? 3 : 2;
-  return { stars, seconds, groups, expected, hint: !audible ? '声音过短或较小，可以再读一次。'
-    : Math.abs(groups - expected) > 1 ? '可以放慢一点，读清每个音节。' : '声音清楚，可以回放对照。' };
+  const hint = peak < .008 ? '没有检测到声音，请确认麦克风已开启后重录。'
+    : seconds < .35 ? '录音太短，请把完整词句读完再结束。'
+      : !audible ? '声音偏小，试着靠近麦克风再读一次。'
+        : Math.abs(groups - expected) > 1 ? '可以放慢一点，读清每个音节。' : '录音音量合适，可以回放对照。';
+  return { stars, seconds, groups, expected, hint };
 };
 
 globalThis.mountEcholyRecorder = function mountEcholyRecorder(panel, phrase) {
   const start = panel.querySelector('[data-record]');
   const file = panel.querySelector('[type="file"]');
+  const playbackLabel = panel.querySelector('[data-record-playback]');
   const audio = panel.querySelector('audio');
   const status = panel.querySelector('[data-record-status]');
   const canRecord = window.isSecureContext && navigator.mediaDevices?.getUserMedia && window.MediaRecorder;
@@ -55,6 +59,7 @@ globalThis.mountEcholyRecorder = function mountEcholyRecorder(panel, phrase) {
   }
 
   function clearAudio() {
+    if (playbackLabel) playbackLabel.hidden = true;
     audioRevision += 1;
     audio.pause();
     audio.removeAttribute('src');
@@ -68,6 +73,7 @@ globalThis.mountEcholyRecorder = function mountEcholyRecorder(panel, phrase) {
     url = URL.createObjectURL(blob);
     audio.src = url;
     audio.hidden = false;
+    if (playbackLabel) playbackLabel.hidden = false;
     status.textContent = '可以播放录音。';
     score(blob);
   }
@@ -82,7 +88,7 @@ globalThis.mountEcholyRecorder = function mountEcholyRecorder(panel, phrase) {
       const data = await context.decodeAudioData(await blob.arrayBuffer());
       if (disposed || revision !== audioRevision) return;
       const score = scoreEcholyRecording(data.getChannelData(0), data.sampleRate, phrase);
-      status.textContent = `录音反馈 ${score.stars} / 3 星 · ${score.seconds.toFixed(1)} 秒 · ${score.hint} 评分依据为时长、音量和节奏。`;
+      status.textContent = `${score.hint} 录音 ${score.seconds.toFixed(1)} 秒。反馈基于时长、音量和节奏。`;
     } catch {
       if (!disposed && revision === audioRevision && url) status.textContent = '此录音无法分析，仍可尝试回放。';
     } finally {
@@ -107,6 +113,7 @@ globalThis.mountEcholyRecorder = function mountEcholyRecorder(panel, phrase) {
     }
 
     const request = ++generation;
+    globalThis.EcholySpeech?.stop();
     start.disabled = true;
     status.textContent = '等待麦克风授权…';
     try {
@@ -156,12 +163,18 @@ globalThis.mountEcholyRecorder = function mountEcholyRecorder(panel, phrase) {
           active.stop();
         }
       }, 30000);
-    } catch {
+    } catch (error) {
       if (disposed || request !== generation) return;
       release();
       resetButton();
       file.disabled = false;
-      status.textContent = '麦克风未授权或不可用，可以重试或选择已有录音。';
+      if (error.name === 'NotAllowedError' || error.name === 'SecurityError') {
+        status.textContent = '麦克风未授权。请在浏览器的站点权限中允许麦克风，再试一次。';
+      } else if (error.name === 'NotFoundError' || error.name === 'NotReadableError') {
+        status.textContent = '麦克风不可用。请检查设备或关闭占用麦克风的应用，也可以选择录音文件。';
+      } else {
+        status.textContent = '录音未能开始，可以重试或选择录音文件。';
+      }
     }
   }
 

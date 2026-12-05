@@ -87,12 +87,22 @@ globalThis.EcholyProgress = (() => {
       return true;
     }
 
-    function goalForProfile() {
-      return Number(store.get(prefix + 'setting-goal')) || goal;
+    function goalSetting() {
+      const [count, changedAt = 1] = String(store.get(prefix + 'setting-goal') || '').split('|').map(Number);
+      return Number.isInteger(count) && count >= 1 && count <= 20 ? { count, changedAt } : null;
     }
 
-    function setGoal(value) {
-      if (Number.isInteger(value) && value >= 1 && value <= 20) store.set(prefix + 'setting-goal', String(value));
+    function goalForProfile() { return goalSetting()?.count ?? goal; }
+
+    function mergeGoal(setting) {
+      if (!setting || !Number.isInteger(setting.count) || setting.count < 1 || setting.count > 20 ||
+          !Number.isSafeInteger(setting.changedAt) || setting.changedAt <= (goalSetting()?.changedAt ?? 0)) return false;
+      store.set(prefix + 'setting-goal', `${setting.count}|${setting.changedAt}`);
+      return true;
+    }
+
+    function setGoal(count) {
+      if (count !== goalForProfile()) mergeGoal({ count, changedAt: Math.max(Date.now(), (goalSetting()?.changedAt ?? 0) + 1) });
     }
 
     function events() {
@@ -115,7 +125,7 @@ globalThis.EcholyProgress = (() => {
       complete: (kind, id, day, seconds, correct) => add({ kind, id, day, seconds, correct }),
       attempt: (kind, id, day, correct) => add({ kind: 'attempt-' + kind, id, day, correct }),
       merge: (items) => items.map((event) => add(event, true)).some(Boolean),
-      events, goal: goalForProfile, setGoal,
+      events, goal: goalForProfile, setGoal, goalSetting, mergeGoal,
       reminder: () => store.get(prefix + 'setting-reminder') !== 'off',
       setReminder: (enabled) => store.set(prefix + 'setting-reminder', enabled ? 'on' : 'off'),
       snapshot: (entries, today) => summarize(entries, events(), today, goalForProfile()),
@@ -231,6 +241,13 @@ globalThis.EcholyProgress = (() => {
     } catch {}
     return { ids: [], done: [] };
   }
-  return { dateKey, addDays, eventKey, goal, intervals, quizModes, normalize, open, storageFor, summarize,
+  function dailyPlan(score) {
+    const today = score.recent.at(-1);
+    const remaining = Math.max(0, Math.min(score.dailyGoal - score.todayCount, score.totalWords - score.known.length));
+    const active = Boolean(today.learned || today.reviews || today.practice);
+    return { remaining, status: !active ? 'inactive' : remaining || score.due.length ? 'active' : 'complete' };
+  }
+
+  return { dateKey, addDays, eventKey, goal, intervals, quizModes, normalize, open, storageFor, summarize, dailyPlan,
     readSelection, saveSelection: (store, classCode, selection) => store.set(selectionKey(classCode), JSON.stringify(selection)) };
 })();

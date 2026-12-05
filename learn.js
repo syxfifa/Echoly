@@ -30,12 +30,13 @@
   let activeView = 'today';
   let disposeRecorder;
   let classroomSync;
+  let updateRecoveryCode;
   const personalKey = (name) => 'echoly:personal:' + encodeURIComponent(name);
 
   function startSync() {
     classroomSync?.stop();
     classroomSync = null;
-    syncStatus.textContent = '';
+    syncStatus.textContent = profile ? (store.available ? '进度保存在本机。' : '当前浏览器无法保存进度。') : '';
     if (!profile || (!invited && (classCode || store.get(personalKey(profile)) !== 'on'))) return;
     if (!/^https?:$/.test(location.protocol)) {
       syncStatus.textContent = '通过 Echoly 服务打开班级链接即可同步。';
@@ -43,7 +44,10 @@
     }
     classroomSync = createEcholyStudentSync({
       store, classCode, name: profile, progress: record,
-      setStatus(text) { syncStatus.textContent = text; },
+      setStatus(text) {
+        syncStatus.textContent = text;
+        updateRecoveryCode?.();
+      },
       onMerge() { if (activeView === 'today' || activeView === 'today-report') show(activeView, false); },
     });
     classroomSync.flush();
@@ -138,6 +142,7 @@
     if (invited || !classCode) {
       const extra = node('details');
       extra.append(node('summary', '换设备续学'));
+      extra.open = Boolean(profile && (invited || store.get(personalKey(profile)) === 'on'));
       if (!classCode) {
         const personal = node('label', '', 'study-check');
         personalSync = node('input');
@@ -155,19 +160,23 @@
       extra.append(node('p', invited ? '使用同一班级链接和原来的昵称，再填入续学码。'
         : '启用个人同步后可获得续学码，换设备时填入原昵称和续学码。', 'muted study-hint'), recoveryLabel);
       form.insertBefore(extra, controls);
-      if (classroomSync?.registered()) {
+      const codeArea = node('div', null, 'study-form');
+      extra.append(codeArea);
+      updateRecoveryCode = () => {
+        if (!classroomSync?.registered() || codeArea.children.length) return;
         const codeLabel = node('label', '本档案的续学码', 'study-field');
         const code = node('input');
         code.readOnly = true;
         code.value = classroomSync.deviceKey;
         codeLabel.append(code);
         const copyMessage = status();
-        extra.append(codeLabel, button('复制我的续学码', async () => {
+        codeArea.append(codeLabel, button('复制我的续学码', async () => {
           copyMessage.textContent = await copyEcholyField(code)
             ? '续学码已复制。'
             : '续学码已选中。电脑上按 Ctrl+C 或 ⌘C，手机和平板上长按续学码并选择复制。';
         }), copyMessage);
-      }
+      };
+      updateRecoveryCode();
     }
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
@@ -213,13 +222,17 @@
     const content = node('div', null, 'dashboard study-layout');
     const focus = node('section', null, 'glass focus');
     const intro = node('div', null, 'focus-copy');
-    const today = current.next ? `还差 ${current.dailyGoal - current.todayCount} 个新词，完成今日目标。`
-      : current.known.length === book.entries.length ? '本册新词已全部学完。' : '今日新词目标已完成。';
-    intro.append(node('h2', '跟读新词'), node('p', today),
-      button('继续学新词', () => show('new'), true));
-    if (!current.next) intro.lastElementChild.disabled = true;
+    const reviewFirst = current.due.length && (record.reminder() || !current.next);
+    const plan = EcholyProgress.dailyPlan(current);
+    const nextView = reviewFirst ? 'review' : current.next ? 'new' : 'today-report';
+    const summary = reviewFirst ? `还有 ${current.due.length} 个词待复习。`
+      : plan.remaining ? `今天还要学 ${plan.remaining} 个新词。`
+        : plan.status === 'complete' ? '今天的新学与复习任务已完成。' : '今天暂无待完成的新学和复习任务。';
+    const nextLabel = reviewFirst ? '开始今日复习'
+      : current.next ? (current.todayCount ? `继续学第 ${current.todayCount + 1} 个词` : '开始今日学习') : '查看今日成长报告';
+    intro.append(node('h2', '接下来'), node('p', summary), button(nextLabel, () => show(nextView), true));
     focus.append(intro);
-    if (current.next) focus.append(sample(current.next));
+    if (nextView === 'new') focus.append(sample(current.next));
 
     const tasks = node('section', null, 'glass tasks');
     const heading = node('h2', '学习进度');
@@ -236,15 +249,10 @@
     content.append(focus, tasks, exercises);
     const classLabel = invited ? '班级学习' : classCode && '班级 ' + classCode;
     main.append(page('今日学习', [classLabel, book.title].filter(Boolean).join(' · ')));
-    if (current.due.length && record.reminder()) {
-      const notice = panel(node('p', `今天有 ${current.due.length} 个词需要复习。`), actions(button('开始复习', () => show('review'), true)));
-      notice.classList.add('review-notice');
-      main.append(notice);
-    }
     main.append(content);
   }
 
-  function phonicsLesson(entry) {
+  function phonicsLesson(entry, recorderPanel) {
     const { parts, pointClip, sequence, isLongPhrase, wholeRate } = EcholyPhonics;
     const longPhrase = isLongPhrase(entry.english);
     const content = node('section', null, 'phonics-lesson');
@@ -270,7 +278,7 @@
     const stop = button('停止播放', () => EcholySpeech.stop());
     const cueNote = node('p', '辅音点读带短提示音，最后听整词怎么拼合。', 'muted study-hint');
     content.append(node('p', entry.chinese, 'phonics-meaning'), modes, spelling, soundButtons, cueNote,
-      actions(listen, whole, stop), playback);
+      actions(listen, whole, stop), playback, recorderPanel);
     let mode = 'phonics';
     let sounds = [];
     let selected;
@@ -367,12 +375,16 @@
     audio.controls = true;
     audio.hidden = true;
     audio.setAttribute('aria-label', '跟读录音回放');
+    const playbackLabel = node('p', '听自己的录音', 'study-hint');
+    playbackLabel.hidden = true;
+    playbackLabel.dataset.recordPlayback = '';
     const recorderStatus = status();
     recorderStatus.dataset.recordStatus = '';
-    recorderPanel.append(actions(recordButton, upload), audio, recorderStatus);
+    recorderPanel.append(node('h2', '跟读录音'), actions(recordButton, upload), playbackLabel, audio, recorderStatus);
 
     const message = status();
-    const next = button('继续', () => show(kind), true);
+    let nextView = kind;
+    const next = button('继续', () => show(nextView), true);
     next.hidden = true;
     function finish(correct) {
       complete.disabled = true;
@@ -392,6 +404,12 @@
       message.textContent = correct ? '进度已更新，可以继续。' : '已记录，明天再复习这个词。';
       if (!store.available) message.textContent = '浏览器无法保存进度，本次记录仅在当前页面有效。';
       next.hidden = false;
+      if (!manual) {
+        const updated = getProgress();
+        if (kind === 'new' && !updated.next) nextView = updated.due.length ? 'review' : 'today-report';
+        if (kind === 'review' && !updated.due.length) nextView = updated.next ? 'new' : 'today-report';
+        next.textContent = nextView === kind ? '继续' : { new: '继续学新词', review: '开始复习', 'today-report': '查看今日成长报告' }[nextView];
+      }
       next.focus();
     }
     const complete = button(isReview ? '已掌握' : '完成跟读', () => finish(true), true);
@@ -447,14 +465,14 @@
       writing.append(actions(hide), form);
     }
     main.append(page(title, `${unit.id} · ${unit.titleZh} · 任务单第 ${entry.day} 天`),
-      panel(...(kind === 'new' ? [phonicsLesson(entry)] : [word, ...speechControls(entry.english),
+      panel(...(kind === 'new' ? [phonicsLesson(entry, recorderPanel)] : [word, ...speechControls(entry.english),
         actions(button(longPhrase ? '慢速整句朗读' : '逐音节听', () => {
           if (longPhrase) EcholySpeech.play(entry.english, syllableStatus, entry.audio, { rate: EcholyPhonics.wholeRate });
           else EcholySpeech.play('', syllableStatus, EcholyPhonics.sequence(entry.id, 'syllables'), { deviceFallback: false });
         })),
-        syllableStatus]),
-        recorderPanel, ...(isReview ? [reviewQuestion] : []), ...(manual ? [writing] : []),
-        actions(complete, next, returnButton), message));
+        syllableStatus, recorderPanel]),
+        ...(isReview ? [reviewQuestion] : []), ...(manual ? [writing] : []),
+        actions(complete, next, returnButton), message, syncStatus));
     disposeRecorder = mountEcholyRecorder(recorderPanel, entry.english);
   }
 
@@ -528,7 +546,7 @@
       const matching = bank.filter((item) => item.unit === practiceUnit);
       EcholyQuiz.render(content, { mode: quizMode, entry, entries: matching, units: book.units,
         node, button, actions, speechControls, check });
-      content.append(actions(next), response);
+      content.append(actions(next), response, syncStatus);
       return;
     }
     if (spelling) {
@@ -551,7 +569,7 @@
           input.readOnly = true;
         }
       });
-      content.append(node('h2', entry.chinese), ...speechControls(entry.english), form);
+      content.append(node('h2', entry.chinese), ...speechControls(entry.english), form, syncStatus);
       return;
     }
 
@@ -595,6 +613,7 @@
   }
 
   function show(view, focus = true) {
+    updateRecoveryCode = undefined;
     disposeRecorder?.();
     disposeRecorder = null;
     EcholySpeech.stop();
@@ -613,7 +632,10 @@
     if (needsProfile) showProfile();
     else if (view === 'today') dashboard();
     else if (view === 'new' || view === 'review' || view === 'manual') followAlong(view);
-    else if (view === 'plan') main.append(...tools.plan(getProgress(), record, dateKey(), () => show('plan')));
+    else if (view === 'plan') main.append(...tools.plan(getProgress(), record, dateKey(), () => {
+      classroomSync?.flush();
+      show('plan');
+    }));
     else if (view === 'today-report' || view === 'report') {
       const today = dateKey();
       const wordIds = new Set(record.events().filter((event) => event.kind === 'learn' && event.day === today).map((event) => event.id));
@@ -621,6 +643,7 @@
         (text, message) => EcholySpeech.play(text, message)));
     } else if (view === 'rewards') main.append(...tools.rewards(getProgress()));
     else practice(view);
+    if (!needsProfile && !main.contains(syncStatus)) main.append(syncStatus);
     if (!store.available) main.append(node('p', '浏览器暂时无法保存学习进度，请保留当前页面。', 'muted study-status'));
     if (focus) main.querySelector('h1').focus();
   }
