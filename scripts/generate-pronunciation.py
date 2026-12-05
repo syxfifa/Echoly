@@ -7,12 +7,29 @@ from pathlib import Path
 import subprocess
 from zipfile import ZipFile
 
+CONSONANT_HINTS = {
+    "b": "buh", "d": "duh", "f": "fuh", "ɡ": "guh", "h": "huh", "k": "kuh",
+    "l": "luh", "m": "muh", "n": "nuh", "p": "puh", "ɹ": "ruh", "s": "suh",
+    "t": "tuh", "v": "vuh", "w": "wuh", "z": "zuh", "pl": "pluh", "st": "stuh",
+}
+CONSONANT_SYMBOLS = frozenset("bdfɡhklmnpɹstvwzθðʃʒŋdʒtʃj")
+
 
 def render(voice, text, config):
     frames = list(voice.synthesize(text, config))
     if not frames:
         raise ValueError(f"No speech generated for {text!r}")
     return b"".join(frame.audio_int16_bytes for frame in frames)
+
+
+def segment_prompt(sound):
+    if sound in CONSONANT_HINTS:
+        return CONSONANT_HINTS[sound], False
+    # The vowel in a full syllable already supports its consonants.
+    model_sound = sound.replace("ɝ", "ɜːɹ")
+    if all(symbol in CONSONANT_SYMBOLS for symbol in model_sound):
+        model_sound += "ə"
+    return f"[[ {model_sound} ]]", True
 
 
 def encode(pcm, sample_rate, bitrate=32):
@@ -213,17 +230,18 @@ def main():
             clips[name] = encode(render(voice, text, SynthesisConfig()), sr)
 
     config = SynthesisConfig(length_scale=1.0, noise_scale=0.3, noise_w_scale=0.5)
+    hint_config = SynthesisConfig()
     for lesson in lessons:
         for _, segments in lesson["sequences"]:
             for clip, sound in segments:
                 if clip in clips:
                     continue
-                # The voice uses eSpeak's vowel and rhotic consonant IDs for IPA ɝ.
-                model_sound = sound.replace("ɝ", "ɜːɹ")
-                missing = set(model_sound) - voice.config.phoneme_id_map.keys()
-                if missing:
-                    raise ValueError(f"Voice is missing phonemes for {sound!r}: {missing}")
-                pcm = render(voice, f"[[ {model_sound} ]]", config)
+                prompt, raw = segment_prompt(sound)
+                if raw:
+                    missing = set(prompt[3:-3]) - voice.config.phoneme_id_map.keys()
+                    if missing:
+                        raise ValueError(f"Voice is missing phonemes for {sound!r}: {missing}")
+                pcm = render(voice, prompt, config if raw else hint_config)
                 clips[clip] = encode(pcm + bytes(2 * round(0.3 * sr)), sr)
     timestamps = aligned_sequences(lessons, timing, clips, args.ffmpeg)
     save_clips(clips, timestamps, pack_path, index_path)

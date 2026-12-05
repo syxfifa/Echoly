@@ -1,7 +1,7 @@
 name: echoly
 services:
   echoly:
-    image: echoly:1.7.5
+    image: echoly:1.7.6
     build: .
     init: true
     restart: unless-stopped

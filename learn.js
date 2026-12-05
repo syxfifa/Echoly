@@ -268,7 +268,8 @@
     }, true);
     const whole = button('整词朗读', () => EcholySpeech.play(entry.english, playback, entry.audio, { rate: wholeRate }));
     const stop = button('停止播放', () => EcholySpeech.stop());
-    content.append(node('p', entry.chinese, 'phonics-meaning'), modes, spelling, soundButtons,
+    const cueNote = node('p', '辅音点读带短提示音，最后听整词怎么拼合。', 'muted study-hint');
+    content.append(node('p', entry.chinese, 'phonics-meaning'), modes, spelling, soundButtons, cueNote,
       actions(listen, whole, stop), playback);
     let mode = 'phonics';
     let sounds = [];
@@ -287,6 +288,7 @@
       EcholySpeech.stop();
       playback.textContent = '';
       mode = nextMode;
+      cueNote.hidden = mode !== 'phonics';
       for (const control of modes.children) control.setAttribute('aria-pressed', String(control.dataset.mode === mode));
       spelling.replaceChildren();
       soundButtons.replaceChildren();
