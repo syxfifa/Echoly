@@ -184,6 +184,10 @@ assert.equal(restored.mergeGoal({ count: 2, changedAt: 1 }), false);
 assert.equal(restored.merge(progress.events()), true);
 assert.equal(restored.merge(progress.events()), false);
 assert.equal(restored.snapshot(entries, '2026-12-07').totalSeconds, 45);
+const taskId = 'et_abcdefghijklmnopqrstuv';
+assert.ok(restored.completeTask(taskId, 1, '2026-12-07'));
+assert.ok(restored.hasTask(taskId, 1));
+assert.equal(restored.completeTask(taskId, 1, '2026-12-08'), false);
 for (const kind of ['spelling', 'sentence']) {
   assert.equal(progress.complete(kind, 1, '2026-12-04'), true);
   assert.equal(progress.complete(kind, 1, '2026-12-04'), false);

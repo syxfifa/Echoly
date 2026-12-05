@@ -16,6 +16,11 @@
 .classroom-table { white-space: normal; }
 .classroom-today-counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-block: 10px; }
 .classroom-today-counts .metric { padding-inline: 8px; }
+.classroom-assignments { display: grid; gap: 12px; margin-top: 12px; }
+.classroom-assignment, .classroom-panel details[open] .study-form { display: grid; gap: 8px; }
+.classroom-assignment + .classroom-assignment { border-top: 1px solid var(--line); padding-top: 12px; }
+.classroom-assignment > button, .classroom-panel details[open] .primary { justify-self: start; }
+.classroom-panel details[open] > summary { margin-bottom: 8px; }
 .classroom-table th, .classroom-table td { padding-inline: 8px; }
 .classroom-table .link, .classroom-table td { overflow-wrap: anywhere; }
 .classroom-table .link { min-height: 42px; }

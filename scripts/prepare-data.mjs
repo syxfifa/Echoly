@@ -43,6 +43,8 @@ async function prepareData(repair) {
 try {
   await prepareData(process.argv[2] === '--repair');
 } catch (error) {
-  console.error(`Echoly cannot prepare ${dataDirectory}: ${error.message}. Check the host mount permissions and UID mapping.`);
+  if (process.argv[2] !== '--check-quiet') {
+    console.error(`[Echoly 数据目录] 无法写入 ${dataDirectory}。检查宿主机挂载目录权限和容器 UID/GID 1000 的映射。(${error.message})`);
+  }
   process.exitCode = 1;
 }

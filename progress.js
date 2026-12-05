@@ -74,11 +74,11 @@ globalThis.EcholyProgress = (() => {
   function open(store, bookId, profile) {
     const prefix = 'echoly:v1:' + [bookId, profile.classCode, profile.name].map(encodeURIComponent).join(':') + ':';
 
-    const keyFor = (kind, id, day) => prefix + kind + ':' + id + (kind === 'learn' ? '' : ':' + day);
+    const keyFor = (kind, id, day, task) => prefix + eventKey({ kind, id, day, task });
 
     function add(event, fromServer = false) {
-      const { kind, id, day, seconds, correct } = event;
-      const key = keyFor(kind, id, day);
+      const { kind, id, day, seconds, correct, task } = event;
+      const key = keyFor(kind, id, day, task);
       const current = store.get(key);
       const value = kind.startsWith('attempt-') ? day + '|' + (correct ? '1' : '0')
         : [day, String(seconds || 0), correct === false ? '0' : ''].join('|');
@@ -108,10 +108,11 @@ globalThis.EcholyProgress = (() => {
     function events() {
       return store.records(prefix).flatMap(([key, value]) => {
         if (typeof value !== 'string') return [];
-        const [kind, rawId] = key.slice(prefix.length).split(':');
+        const [kind, rawId, task] = key.slice(prefix.length).split(':');
         const [day, number, outcome] = value.split('|');
         if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return [];
         const event = { kind, id: Number(rawId), day };
+        if (kind === 'assignment') event.task = task;
         if (kind.startsWith('attempt-')) event.correct = number === '1';
         else {
           if (Number(number) > 0) event.seconds = Number(number);
@@ -124,6 +125,8 @@ globalThis.EcholyProgress = (() => {
     return {
       complete: (kind, id, day, seconds, correct) => add({ kind, id, day, seconds, correct }),
       attempt: (kind, id, day, correct) => add({ kind: 'attempt-' + kind, id, day, correct }),
+      completeTask: (task, id, day) => add({ kind: 'assignment', task, id, day }),
+      hasTask: (task, id) => Boolean(store.get(keyFor('assignment', id, '', task))),
       merge: (items) => items.map((event) => add(event, true)).some(Boolean),
       events, goal: goalForProfile, setGoal, goalSetting, mergeGoal,
       reminder: () => store.get(prefix + 'setting-reminder') !== 'off',
@@ -154,6 +157,7 @@ globalThis.EcholyProgress = (() => {
     };
     const ordered = [...events].sort((left, right) => left.day.localeCompare(right.day));
     for (const { kind, id, day, correct: right, seconds = 0 } of ordered) {
+      if (kind === 'assignment') continue;
       const stats = dayStats(day);
       stats.seconds += seconds;
       totalSeconds += seconds;
@@ -232,7 +236,7 @@ globalThis.EcholyProgress = (() => {
   }
 
   const normalize = (value) => value.trim().toLowerCase().replace(/[’]/g, "'").replace(/\s+/g, ' ');
-  const eventKey = ({ kind, id, day }) => kind + ':' + id + (kind === 'learn' ? '' : ':' + day);
+  const eventKey = ({ kind, id, day, task }) => kind + ':' + id + (kind === 'assignment' ? ':' + task : kind === 'learn' ? '' : ':' + day);
   const selectionKey = (classCode) => 'echoly:catalog-selection:' + encodeURIComponent(classCode);
   function readSelection(store, classCode) {
     try {

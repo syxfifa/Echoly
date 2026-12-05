@@ -46,6 +46,7 @@ globalThis.createEcholyStudentSync = function createEcholyStudentSync({ store, c
     clearTimeout(timer);
     setStatus('正在同步班级进度…');
     try {
+      let rejectedTasks = false;
       while (!stopped) {
         const events = progress.events().filter((event) => !sent.has(EcholyProgress.eventKey(event))).slice(0, 150);
         const goal = progress.goalSetting();
@@ -64,6 +65,7 @@ globalThis.createEcholyStudentSync = function createEcholyStudentSync({ store, c
         }
         if (!response.ok) throw new Error('Could not sync study progress.');
         const result = await response.json();
+        rejectedTasks ||= result.rejectedTasks === true;
         className = result.className;
         registered = true;
         for (const event of events) sent.add(EcholyProgress.eventKey(event));
@@ -75,7 +77,8 @@ globalThis.createEcholyStudentSync = function createEcholyStudentSync({ store, c
         }
       }
       delay = 2000;
-      if (!stopped) setStatus(className ? `${className} · 进度已同步` : '进度已同步');
+      if (!stopped) setStatus(rejectedTasks ? '学习进度已同步。有作业记录超出截止日期或不属于此任务。'
+        : className ? `${className} · 进度已同步` : '进度已同步');
     } catch {
       if (stopped) return;
       pull = true;

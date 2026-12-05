@@ -53,10 +53,12 @@
 .study-choice .study-field { flex: 1 1 160px; }
 .quiz-modes { min-inline-size: 0; padding: 0; margin-inline: 0; border: 0; }
 .quiz-modes legend { padding: 0; margin-bottom: 6px; font-size: .9rem; }
+.quiz-modes > div + div { margin-top: 9px; }
+.quiz-modes .study-hint { margin-bottom: 3px; }
 .quiz-mode-options {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(90px, 100%), 1fr)); gap: 7px;
+  display: flex; flex-wrap: wrap; gap: 7px;
 }
-.quiz-mode-options button { min-height: 44px; min-width: 0; padding-inline: 5px; }
+.quiz-mode-options button { min-height: 44px; min-width: min(90px, 100%); padding-inline: 7px; }
 .quiz-mode-options [aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .study-panel details > * + *, .quiz-body > * + * { margin-top: 10px; }
 .study-check { display: flex; gap: 8px; align-items: center; }

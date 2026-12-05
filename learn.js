@@ -14,6 +14,8 @@
   }
   const classCode = params.get('class')?.trim().slice(0, 32) || '';
   const invited = /^ec_[A-Za-z0-9_-]{22}$/.test(classCode);
+  const taskId = params.get('task');
+  const initialView = taskId ? 'assignment' : location.hash === '#selection' ? 'manual' : 'today';
   const profileKey = 'echoly:profile:' + encodeURIComponent(classCode);
   const byId = (id) => document.getElementById(id);
   const main = byId('study');
@@ -31,6 +33,8 @@
   let disposeRecorder;
   let classroomSync;
   let updateRecoveryCode;
+  let assignment;
+  let loadingTask = false;
   const personalKey = (name) => 'echoly:personal:' + encodeURIComponent(name);
 
   function startSync() {
@@ -48,7 +52,7 @@
         syncStatus.textContent = text;
         updateRecoveryCode?.();
       },
-      onMerge() { if (activeView === 'today' || activeView === 'today-report') show(activeView, false); },
+      onMerge() { if (['today', 'today-report', 'assignment'].includes(activeView)) show(activeView, false); },
     });
     classroomSync.flush();
   }
@@ -209,7 +213,7 @@
       if (invited || !classCode) store.set('echoly:last-class', classCode);
       if (personalSync) store.set(personalKey(name), personalSync.checked || code ? 'on' : 'off');
       record = nextRecord;
-      show(location.hash === '#selection' ? 'manual' : 'today');
+      show(initialView);
       startSync();
     });
     main.append(page('开始学习', invited ? '班级邀请 · 四年级英语上册' : classCode ? '班级 ' + classCode : '四年级英语上册'),
@@ -245,7 +249,8 @@
     exercises.append(node('h2', '专项练习'),
       actions(button('多题型练习', () => show('quiz')), button('拼写练习', () => show('spelling')), button('连词成句', () => show('sentence'))),
       node('p', `已完成练习 ${current.practice} 题 · 累计打卡 ${current.checkIns} 天 · 积分 ${current.points}`, 'muted study-hint'),
-      actions(button('今日成长报告', () => show('today-report'))));
+      actions(button('今日成长报告', () => show('today-report')), button('再练错题', () => show('mistakes'))));
+    if (taskId) exercises.append(actions(button('返回班级作业', () => show('assignment'))));
     content.append(focus, tasks, exercises);
     const classLabel = invited ? '班级学习' : classCode && '班级 ' + classCode;
     main.append(page('今日学习', [classLabel, book.title].filter(Boolean).join(' · ')));
@@ -476,12 +481,54 @@
     disposeRecorder = mountEcholyRecorder(recorderPanel, entry.english);
   }
 
-  function practice(kind) {
+  function retryKey({ kind, day, id }) {
+    return `${profileKey}:retry:${encodeURIComponent(profile)}:${day}:${kind}:${id}`;
+  }
+
+  function mistakes() {
+    const today = dateKey();
+    const pending = record.events().find((event) => event.day === today && event.correct === false
+      && event.kind.startsWith('attempt-') && !store.get(retryKey(event)));
+    if (pending) {
+      const activity = pending.kind.slice('attempt-'.length);
+      return practice(activity.startsWith('practice-') ? 'quiz' : activity, { retry: pending });
+    }
+    main.append(page('再练错题'), panel(node('p', '今天没有需要重练的错题。'),
+      actions(button('回到今日学习', () => show('today'), true))));
+  }
+
+  function studyAssignment() {
+    if (assignment) return practice('quiz', { task: assignment });
+    const message = status();
+    message.textContent = '正在读取班级作业…';
+    message.dataset.taskLoading = '';
+    main.append(page('班级作业'), panel(message));
+    if (!invited || !/^et_[A-Za-z0-9_-]{22}$/.test(taskId)) {
+      message.textContent = '这个作业链接不完整，请向老师核对。';
+      return;
+    }
+    if (loadingTask) return;
+    loadingTask = true;
+    fetch(`api/study-tasks/${classCode}/${taskId}`).then(async (result) => {
+      if (!result.ok) throw new Error(result.status === 404 ? '没有找到这份作业，请向老师核对链接。' : '暂时无法读取作业。');
+      assignment = (await result.json()).task;
+      if (activeView === 'assignment') show('assignment', false);
+    }).catch((error) => {
+      const visible = main.querySelector('[data-task-loading]');
+      if (activeView === 'assignment' && visible) {
+        visible.textContent = error.message;
+        visible.after(actions(button('重试', () => show('assignment'))));
+      }
+    }).finally(() => { loadingTask = false; });
+  }
+
+  function practice(kind, { retry, task } = {}) {
     const start = Date.now();
     const spelling = kind === 'spelling';
     const quiz = kind === 'quiz';
-    const activity = quiz ? 'practice-' + quizMode : kind;
-    const title = quiz ? '多题型练习' : spelling ? '拼写练习' : '连词成句';
+    const mode = task?.mode ?? (retry && quiz ? retry.kind.slice('attempt-practice-'.length) : quizMode);
+    const activity = quiz ? 'practice-' + mode : kind;
+    const title = task ? '班级作业' : retry ? '再练错题' : quiz ? '多题型练习' : spelling ? '拼写练习' : '连词成句';
     const current = getProgress();
     practiceUnit ??= current.next?.unit || current.known.at(-1)?.unit || book.units[0].id;
     const label = node('label', '选择单元', 'study-field');
@@ -496,46 +543,73 @@
     label.append(select);
     const choice = node('div', null, 'study-choice');
     choice.append(label);
-    const content = panel(choice);
-    if (quiz) {
+    const content = task || retry ? panel() : panel(choice);
+    if (quiz && !task && !retry) {
       const modes = node('fieldset', null, 'quiz-modes');
       modes.append(node('legend', '题型'));
-      const options = node('div', null, 'quiz-mode-options');
-      for (const [name, label] of Object.entries(quizModes)) {
-        const control = button(label, () => {
-          if (quizMode === name) return;
-          quizMode = name;
-          show(kind, false);
-          main.querySelector('.quiz-mode-options [aria-pressed="true"]').focus({ preventScroll: true });
-        });
-        control.setAttribute('aria-pressed', String(quizMode === name));
-        options.append(control);
+      for (const [name, types] of [
+        ['听音', ['listenWord', 'listenImage', 'listenFill']],
+        ['看词义与图片', ['wordMeaning', 'meaningWord', 'wordImage', 'imageWord', 'classify']],
+        ['补全', ['fill']],
+        ['配对', ['match', 'memory']],
+      ]) {
+        const group = node('div');
+        const options = node('div', null, 'quiz-mode-options');
+        for (const type of types) {
+          const control = button(quizModes[type], () => {
+            if (quizMode === type) return;
+            quizMode = type;
+            show(kind, false);
+            main.querySelector('.quiz-mode-options [aria-pressed="true"]').focus({ preventScroll: true });
+          });
+          control.setAttribute('aria-pressed', String(quizMode === type));
+          options.append(control);
+        }
+        group.append(node('p', name, 'muted study-hint'), options);
+        modes.append(group);
       }
-      modes.append(options);
       content.append(modes);
     }
-    main.append(page(title, book.title), content);
+    const unitName = task && book.units.find((item) => item.id === task.unit)?.titleZh;
+    main.append(page(title, task ? `${unitName} · ${quizModes[mode]} · 截止 ${task.due}`
+      : retry ? (quiz ? quizModes[mode] : spelling ? '拼写练习' : '连词成句') : book.title), content);
 
     const bank = spelling || quiz ? book.entries : sentences;
-    const entry = bank.find((item) => item.unit === practiceUnit && !record.has(activity, item.id, dateKey()));
+    const completed = task ? task.items.filter((id) => record.hasTask(task.id, id)).length : 0;
+    if (task) content.append(node('p', `已完成 ${completed} / ${task.items.length} 题`, 'study-stat'));
+    const expired = task && dateKey() > task.due;
+    const entry = task ? bank.find((item) => !expired && task.items.includes(item.id) && !record.hasTask(task.id, item.id))
+      : retry ? bank.find((item) => item.id === retry.id)
+        : bank.find((item) => item.unit === practiceUnit && !record.has(activity, item.id, dateKey()));
     if (!entry) {
-      content.append(node('p', '本单元今天的练习已完成。可以选择其他单元。', 'muted'));
+      content.append(node('p', task ? completed === task.items.length ? '这份作业已完成。' : '这份作业已截止。'
+        : retry ? '找不到这道错题。' : '本单元今天的练习已完成。可以选择其他单元。', 'muted'));
+      if (task || retry) content.append(actions(button('回到今日学习', () => show('today'))));
+      else content.append(actions(button('再练错题', () => show('mistakes'))));
       return;
     }
     const response = status();
-    const next = button('下一题', () => show(kind), true);
+    const next = button('下一题', () => show(task ? 'assignment' : retry ? 'mistakes' : kind), true);
     next.hidden = true;
     function check(answer, silent = false) {
       const day = dateKey();
+      if (task && day > task.due) {
+        response.textContent = '这份作业已截止，当前答案不再计入作业。';
+        return false;
+      }
       const correct = quiz ? answer === true : normalize(answer) === normalize(entry.english);
-      const firstAttempt = record.attempt(activity, entry.id, day, correct);
+      const firstAttempt = !retry && record.attempt(activity, entry.id, day, correct);
       if (!correct) {
         if (firstAttempt) classroomSync?.flush();
         response.textContent = silent ? '这两张不配对，再试一次。' : '答案还不完全正确，再试一次。';
         return false;
       }
-      record.complete(activity, entry.id, day, elapsed(start));
-      classroomSync?.flush();
+      if (retry) store.set(retryKey(retry), 'done');
+      else {
+        record.complete(activity, entry.id, day, elapsed(start));
+        if (task) record.completeTask(task.id, entry.id, day);
+        classroomSync?.flush();
+      }
       response.textContent = store.available ? '答对了！' : '答对了！本次记录仅在当前页面有效。';
       next.hidden = false;
       next.focus();
@@ -543,10 +617,10 @@
     }
 
     if (quiz) {
-      const matching = bank.filter((item) => item.unit === practiceUnit);
-      EcholyQuiz.render(content, { mode: quizMode, entry, entries: matching, units: book.units,
+      const matching = bank.filter((item) => item.unit === entry.unit);
+      EcholyQuiz.render(content, { mode, entry, entries: matching, units: book.units,
         node, button, actions, speechControls, check });
-      content.append(actions(next), response, syncStatus);
+      content.append(actions(next, ...(!task && !retry ? [button('再练错题', () => show('mistakes'))] : [])), response, syncStatus);
       return;
     }
     if (spelling) {
@@ -631,6 +705,8 @@
     byId('today').textContent = new Intl.DateTimeFormat('zh-CN', { month: 'long', day: 'numeric', weekday: 'short' }).format(new Date());
     if (needsProfile) showProfile();
     else if (view === 'today') dashboard();
+    else if (view === 'assignment') studyAssignment();
+    else if (view === 'mistakes') mistakes();
     else if (view === 'new' || view === 'review' || view === 'manual') followAlong(view);
     else if (view === 'plan') main.append(...tools.plan(getProgress(), record, dateKey(), () => {
       classroomSync?.flush();
@@ -639,8 +715,10 @@
     else if (view === 'today-report' || view === 'report') {
       const today = dateKey();
       const wordIds = new Set(record.events().filter((event) => event.kind === 'learn' && event.day === today).map((event) => event.id));
-      main.append(...tools.report(getProgress(), view === 'today-report', profile, book.entries.filter((entry) => wordIds.has(entry.id)),
-        (text, message) => EcholySpeech.play(text, message)));
+      const report = tools.report(getProgress(), view === 'today-report', profile, book.entries.filter((entry) => wordIds.has(entry.id)),
+        (text, message) => EcholySpeech.play(text, message));
+      if (view === 'today-report') report.at(-1).append(actions(button('再练错题', () => show('mistakes'))));
+      main.append(...report);
     } else if (view === 'rewards') main.append(...tools.rewards(getProgress()));
     else practice(view);
     if (!needsProfile && !main.contains(syncStatus)) main.append(syncStatus);
@@ -659,6 +737,6 @@
     disposeRecorder?.();
   });
   addEventListener('pageshow', (event) => { if (event.persisted) show(activeView, false); });
-  show(location.hash === '#selection' ? 'manual' : 'today', false);
+  show(initialView, false);
   startSync();
 })();

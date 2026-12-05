@@ -41,15 +41,18 @@ fi
 child=
 trap 'if [ -n "$child" ]; then kill "$child" 2>/dev/null || true; fi; exit 0' TERM INT
 while :; do
+  printf '%s\n' "[Echoly 证书] 正在检查 $domain 的证书。首次签发会等待 Cloudflare DNS-01 验证。"
   certbot certonly --dns-cloudflare --dns-cloudflare-credentials "$credentials" \
     --dns-cloudflare-propagation-seconds 60 --non-interactive --agree-tos \
     --email "$email" --keep-until-expiring --cert-name "$domain" -d "$domain" &
   child=$!
   if wait "$child" && publish; then
     printf '%s\n' 'Certificate bundle ready. Checking for renewal again in 12 hours.'
+    printf '%s\n' "[Echoly 证书] 如果公网打不开，请检查 $domain 的 A/AAAA 记录、仅 DNS 设置，以及公网端口到宿主机的转发。"
     delay=43200
   else
     printf '%s\n' 'Certificate issuance or publishing failed. Retrying in one hour.' >&2
+    printf '%s\n' '[Echoly 证书] 请根据上方错误检查 Cloudflare Token、域名区域权限或证书挂载目录。' >&2
     delay=3600
   fi
   sleep "$delay" &

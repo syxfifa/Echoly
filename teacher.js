@@ -155,6 +155,79 @@
     return section;
   }
 
+  function assignmentPanel(item, received) {
+    const { quizModes } = EcholyProgress;
+    const units = ECHOLY_GRADE4_UPPER.units;
+    const section = make('section', null, 'glass classroom-panel');
+    const create = make('details');
+    create.append(make('summary', '布置作业'));
+    const form = make('form', null, 'study-form');
+    const filters = make('div', null, 'study-choice');
+    const label = make('label', '单元', 'study-field');
+    const unit = make('select');
+    unit.setAttribute('aria-label', '单元');
+    for (const entry of units) unit.add(new Option(`${entry.id} · ${entry.titleZh}`, entry.id));
+    label.append(unit);
+    const typeLabel = make('label', '题型', 'study-field');
+    const mode = make('select');
+    mode.setAttribute('aria-label', '题型');
+    for (const [name, value] of Object.entries(quizModes)) mode.add(new Option(value, name));
+    typeLabel.append(mode);
+    const due = field('截止日期', 'due', 'date');
+    due.input.min = received.today;
+    due.input.value = received.today;
+    const count = field('题数', 'count', 'number');
+    count.input.min = '1';
+    count.input.value = '5';
+    function setLimit() {
+      count.input.max = String(Math.min(20, ECHOLY_GRADE4_UPPER.entries.filter((entry) => entry.unit === unit.value).length));
+      count.input.value = String(Math.min(Number(count.input.value) || 1, Number(count.input.max)));
+    }
+    unit.addEventListener('change', setLimit);
+    setLimit();
+    const publish = make('button', '发布作业', 'primary');
+    publish.type = 'submit';
+    const message = status();
+    filters.append(label, typeLabel, count.wrapper, due.wrapper);
+    form.append(filters, publish, message);
+    create.append(form);
+    const list = make('div', null, 'classroom-assignments');
+    function draw(tasks) {
+      list.replaceChildren();
+      if (!tasks.length) list.append(make('p', '还没有布置作业。', 'muted'));
+      for (const task of tasks) {
+        const row = make('section', null, 'classroom-assignment');
+        const unitName = units.find((entry) => entry.id === task.unit)?.titleZh || task.unit;
+        const { wrapper, input } = field('学生作业链接', 'task-link');
+        input.readOnly = true;
+        input.value = new URL('learn.html?' + new URLSearchParams({ class: item.code, task: task.id }), location.href).href;
+        const feedback = status();
+        const copy = button('复制作业链接', async () => {
+          feedback.textContent = await copyEcholyField(input) ? '作业链接已复制。' : '链接已选中，请手动复制。';
+        });
+        row.append(make('h3', `${unitName} · ${quizModes[task.mode]}`),
+          make('p', `${task.items.length} 题 · 截止 ${task.due} · 已完成 ${task.completed} / ${task.total} 人`, 'study-hint'),
+          wrapper, copy, feedback);
+        list.append(row);
+      }
+    }
+    draw(received.tasks);
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      publish.disabled = true;
+      try {
+        const { task } = await request(`classes/${item.code}/tasks`, { unit: unit.value, mode: mode.value, count: Number(count.input.value), due: due.input.value });
+        draw([{ ...task, total: received.students, completed: 0 }, ...received.tasks]);
+        received.tasks = [{ ...task, total: received.students, completed: 0 }, ...received.tasks];
+        message.textContent = '作业已发布。';
+      } catch (error) {
+        message.textContent = error.message;
+      } finally { publish.disabled = false; }
+    });
+    section.append(make('h2', '班级作业'), create, list);
+    return section;
+  }
+
   function metric(label, value, detail) {
     const card = make('div', null, 'metric');
     card.append(make('span', label), make('strong', value), make('small', detail));
@@ -360,13 +433,15 @@
     main.replaceChildren(title, invitation, message);
     label.focus({ preventScroll: true });
     try {
-      const { students } = await request(`classes/${item.code}/students`);
+      const [{ students }, assignments] = await Promise.all([
+        request(`classes/${item.code}/students`), request(`classes/${item.code}/tasks`),
+      ]);
       if (ownRevision !== revision) return;
       message.textContent = '';
       const daily = roster(students);
       if (students.length) invitation.before(daily);
       else main.append(daily);
-      main.append(overview(students), ranking(students), sentenceReport(students));
+      main.append(assignmentPanel(item, { ...assignments, students: students.length }), overview(students), ranking(students), sentenceReport(students));
     } catch (error) {
       if (ownRevision !== revision) return;
       if (error.status === 401) return login(error.message);

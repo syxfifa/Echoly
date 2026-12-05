@@ -10,7 +10,8 @@ if [ "$#" -ge 2 ] && [ "$1" = node ] && [ "$2" = server.mjs ] &&
    [ "${ECHOLY_DATA:-}" = /var/lib/echoly/state.json ] &&
    [ "${ECHOLY_INIT_DATA_PERMISSIONS:-true}" = true ]; then
   if ! setpriv --reuid=1000 --regid=1000 --clear-groups --no-new-privs \
-      node /app/scripts/prepare-data.mjs --check; then
+      node /app/scripts/prepare-data.mjs --check-quiet; then
+    printf '%s\n' '[Echoly 数据目录] 正在尝试修复挂载目录的写入权限。'
     node /app/scripts/prepare-data.mjs --repair
     setpriv --reuid=1000 --regid=1000 --clear-groups --no-new-privs \
       node /app/scripts/prepare-data.mjs --check

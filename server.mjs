@@ -62,13 +62,14 @@ function servePronunciation(request, response, filename) {
   response.writeHead(request.headers.range ? 206 : 200, headers);
   response.end(request.method === 'HEAD' ? undefined : pronunciationData.subarray(offset + start, offset + end + 1));
 }
-const kinds = new Set(['learn', 'review', 'spelling', 'sentence', 'attempt-spelling', 'attempt-sentence']);
+const kinds = new Set(['learn', 'review', 'spelling', 'sentence', 'attempt-spelling', 'attempt-sentence', 'assignment']);
 for (const mode of Object.keys(quizModes)) {
   kinds.add('practice-' + mode);
   kinds.add('attempt-practice-' + mode);
 }
 const sessionAge = 8 * 60 * 60 * 1000;
 const classPattern = /^ec_[A-Za-z0-9_-]{22}$/;
+const taskPattern = /^et_[A-Za-z0-9_-]{22}$/;
 const digest = (value) => createHash('sha256').update(value).digest('hex');
 const token = (bytes) => randomBytes(bytes).toString('base64url');
 const clean = (value, max) => typeof value === 'string' && value.trim().length <= max ? value.trim() : '';
@@ -110,6 +111,7 @@ function validEvent(event) {
   const date = new Date(event.day + 'T00:00:00Z');
   if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== event.day) return false;
   if (event.seconds !== undefined && (!Number.isInteger(event.seconds) || event.seconds < 0 || event.seconds > 300)) return false;
+  if (event.kind === 'assignment') return typeof event.task === 'string' && taskPattern.test(event.task);
   return !event.kind.startsWith('attempt-') || typeof event.correct === 'boolean';
 }
 
@@ -243,23 +245,32 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
       }
       if (student.name !== name) throw new RequestError(409, '班级学习档案与当前昵称不匹配。');
       let changed = false;
+      let rejectedTasks = false;
       if (goal && goal.changedAt > (student.goal?.changedAt ?? 0)) {
         student.goal = { count: goal.count, changedAt: goal.changedAt };
         changed = true;
       }
       for (const event of events) {
+        if (event.kind === 'assignment') {
+          const task = classroom.tasks?.find((item) => item.id === event.task);
+          if (!task || !task.items.includes(event.id) || event.day < task.created || event.day > task.due || event.day > dateKey(now())) {
+            rejectedTasks = true;
+            continue;
+          }
+        }
         const key = eventKey(event);
         if (Object.hasOwn(student.events, key)) continue;
-        const { kind, id, day, correct, seconds } = event;
+        const { kind, id, day, correct, seconds, task } = event;
         student.events[key] = { kind, id, day,
+          ...(kind === 'assignment' ? { task } : {}),
           ...(kind.startsWith('attempt-') || kind === 'review' ? { correct } : {}),
           ...(seconds ? { seconds } : {}),
         };
         changed = true;
       }
       if (changed) student.updatedAt = now().toISOString();
-      const confirmed = input.pull === true ? Object.values(student.events) : events.map((event) => student.events[eventKey(event)]);
-      return { className: classroom.name, events: confirmed, ...(student.goal && { goal: student.goal }) };
+      const confirmed = input.pull === true ? Object.values(student.events) : events.map((event) => student.events[eventKey(event)]).filter(Boolean);
+      return { className: classroom.name, events: confirmed, ...(student.goal && { goal: student.goal }), ...(rejectedTasks && { rejectedTasks }) };
     });
     json(response, 200, result);
   }
@@ -271,6 +282,13 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
     }
     if (path === '/api/teacher/login' && method === 'POST') return login(request, response);
     if (path === '/api/student/sync' && method === 'POST') return sync(request, response);
+    const studyTask = path.match(/^\/api\/study-tasks\/(ec_[A-Za-z0-9_-]{22})\/(et_[A-Za-z0-9_-]{22})$/);
+    if (studyTask && method === 'GET') {
+      const classroom = data.read().classes.find(({ code }) => code === studyTask[1]);
+      const task = classroom?.tasks?.find(({ id }) => id === studyTask[2]);
+      if (!task) throw new RequestError(404, '没有找到这份班级作业。');
+      return json(response, 200, { task, today: dateKey(now()) });
+    }
 
     const authenticated = session(request);
     if (!authenticated) throw new RequestError(401, '请先登录教师账号。');
@@ -304,6 +322,34 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
         classes.push({ code, owner: username, name, students: [] });
       });
       return json(response, 201, { code, name });
+    }
+    const taskRoute = path.match(/^\/api\/classes\/(ec_[A-Za-z0-9_-]{22})\/tasks$/);
+    if (taskRoute && (method === 'GET' || method === 'POST')) {
+      const classroom = owned.find(({ code }) => code === taskRoute[1]);
+      if (!classroom) throw new RequestError(404, '没有找到可查看的班级。');
+      const today = dateKey(now());
+      if (method === 'GET') {
+        const tasks = (classroom.tasks ?? []).map((task) => ({
+          ...task, total: classroom.students.length,
+          completed: classroom.students.filter((student) => task.items.every((item) =>
+            Object.hasOwn(student.events, eventKey({ kind: 'assignment', id: item, task: task.id })))).length,
+        }));
+        return json(response, 200, { today, tasks });
+      }
+      const { unit, mode, due, count } = await body(request);
+      const items = book.entries.filter((item) => item.unit === unit);
+      const deadline = typeof due === 'string' && /^20\d{2}-\d{2}-\d{2}$/.test(due) ? new Date(due + 'T00:00:00Z') : null;
+      if (typeof mode !== 'string' || !Object.hasOwn(quizModes, mode) || !deadline || !Number.isFinite(deadline.getTime())
+          || deadline.toISOString().slice(0, 10) !== due || due < today
+          || !Number.isInteger(count) || count < 1 || count > Math.min(20, items.length)) {
+        throw new RequestError(400, '请检查单元、题型、题数和截止日期。');
+      }
+      const task = { id: 'et_' + token(16), unit, mode, created: today, due, items: items.slice(0, count).map((item) => item.id) };
+      await data.change(({ classes }) => {
+        const selected = classes.find(({ code }) => code === classroom.code);
+        (selected.tasks ??= []).unshift(task);
+      });
+      return json(response, 201, { task });
     }
     const match = path.match(/^\/api\/classes\/(ec_[A-Za-z0-9_-]{22})\/students$/);
     if (match && method === 'GET') {

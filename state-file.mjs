@@ -15,6 +15,12 @@ function student(value) {
       && !Number.isNaN(Date.parse(event.day + 'T00:00:00Z')));
 }
 
+function task(value) {
+  return object(value) && /^et_[A-Za-z0-9_-]{22}$/.test(value.id) && typeof value.unit === 'string'
+    && typeof value.mode === 'string' && typeof value.created === 'string' && typeof value.due === 'string'
+    && Array.isArray(value.items) && value.items.length > 0 && value.items.every(Number.isSafeInteger);
+}
+
 export function emptyState() {
   return { schemaVersion: 1, classes: [], personal: [] };
 }
@@ -25,7 +31,8 @@ export function parseState(text) {
     || !Array.isArray(data.classes) || !data.classes.every((item) =>
       object(item) && typeof item.code === 'string' && /^ec_[A-Za-z0-9_-]{22}$/.test(item.code)
       && typeof item.name === 'string' && typeof item.owner === 'string'
-      && Array.isArray(item.students) && item.students.every(student))
+      && Array.isArray(item.students) && item.students.every(student)
+      && (item.tasks === undefined || (Array.isArray(item.tasks) && item.tasks.every(task))))
     || (data.personal !== undefined && (!Array.isArray(data.personal) || !data.personal.every(student)))) {
     throw new Error('备份或数据文件的结构不符合 Echoly 格式。');
   }

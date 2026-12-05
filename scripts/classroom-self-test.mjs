@@ -79,6 +79,7 @@ export async function checkClassroom() {
     const beta = await login('beta');
     const { content: classroom } = await request('/api/classes', { payload: { name: '四年级一班' }, cookie: alpha, status: 201 });
     const listing = `/api/classes/${classroom.code}/students`;
+    const tasksPath = `/api/classes/${classroom.code}/tasks`;
     assert.equal((await request('/api/classes', { cookie: beta })).content.classes.length, 0);
     await request(listing, { cookie: beta, status: 404 });
     const guest = { classCode: classroom.code, deviceKey: 'a'.repeat(64), name: '同名学生' };
@@ -149,6 +150,24 @@ export async function checkClassroom() {
     assert.deepEqual((await request('/api/student/sync', { payload: { ...second, events: [], resume: true } })).content.goal, goal);
     result = (await request(listing, { cookie: alpha })).content.students;
     assert.equal(result.find((entry) => entry.id !== first.id).todayStatus, 'complete');
+    const spec = { unit: 'U1', mode: 'wordMeaning', count: 2, due: '2026-12-05' };
+    await request(tasksPath, { cookie: beta, status: 401 });
+    await request(tasksPath, { cookie: alpha, payload: { ...spec, mode: ['wordMeaning'] }, status: 400 });
+    const { content: { task } } = await request(tasksPath, { cookie: alpha, payload: spec, status: 201 });
+    const publicPath = `/api/study-tasks/${classroom.code}/${task.id}`;
+    assert.deepEqual((await request(publicPath)).content.task, task);
+    const taskEvents = task.items.map((id) => ({ kind: 'assignment', task: task.id, id, day: '2026-12-04' }));
+    const rejected = await request('/api/student/sync', { payload: { ...guest, events: [{ ...taskEvents[0], day: '2026-12-06' }] } });
+    assert.equal(rejected.content.rejectedTasks, true);
+    assert.equal(rejected.content.events.length, 0);
+    await send(guest.deviceKey, taskEvents);
+    await send(guest.deviceKey, taskEvents);
+    const report = (await request(tasksPath, { cookie: alpha })).content.tasks[0];
+    assert.equal(report.completed, 1);
+    assert.equal(report.total, 2);
+    await stop();
+    await start();
+    assert.deepEqual((await request(publicPath)).content.task, task, 'Persist assignments through restart.');
   } finally {
     await stop();
     for (const file of [dataPath, backupPath, invalidPath, priorStatePath]) {
