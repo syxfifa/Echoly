@@ -98,18 +98,54 @@ globalThis.EcholyQuiz = (() => {
         if (pool.length === 3) break;
       }
       const memory = mode === 'memory';
-      const deck = shuffle(pool.flatMap((word) => [{ word, side: 'english' }, { word, side: 'chinese' }]));
-      const board = node('div', '', 'quiz-board');
+      const sides = ['chinese', 'english'];
+      const columns = sides.map((side) => shuffle(pool).map((word, row) => ({ word, side, row })));
+      const deck = memory ? shuffle(columns.flat()) : columns.flat();
+      const board = node('div', '', `quiz-board ${memory ? 'quiz-memory' : 'quiz-connect'}`);
+      board.style.setProperty('--quiz-pairs', pool.length);
+      const svgNamespace = 'http://www.w3.org/2000/svg';
+      const lines = memory ? null : document.createElementNS(svgNamespace, 'svg');
+      if (lines) {
+        lines.setAttribute('viewBox', `0 0 100 ${pool.length * 100}`);
+        lines.setAttribute('preserveAspectRatio', 'none');
+        lines.setAttribute('aria-hidden', 'true');
+        board.append(lines);
+      }
+      function connect(a, b, correct) {
+        if (!lines) return;
+        const [left, right] = a.side === 'chinese' ? [a, b] : [b, a];
+        const path = document.createElementNS(svgNamespace, 'path');
+        const y1 = 50 + left.row * 100;
+        const y2 = 50 + right.row * 100;
+        path.setAttribute('d', `M 0 ${y1} C 45 ${y1}, 55 ${y2}, 100 ${y2}`);
+        path.setAttribute('vector-effect', 'non-scaling-stroke');
+        path.setAttribute('class', correct ? 'quiz-line-correct' : 'quiz-line-wrong');
+        lines.append(path);
+        return path;
+      }
       let first;
       let locked = false;
       let matched = 0;
       progress.textContent = `已配对 0 / ${pool.length}`;
-      exercise.append(node('p', memory ? '翻开两张卡，找到互相对应的英文和中文。' : '依次选择对应的英文和中文。'), board);
+      exercise.append(node('p', memory ? '翻开两张卡，找到互相对应的英文和中文。' : '从两列各选一项，连起对应的中文和英文。'));
+      if (!memory) {
+        const headings = node('div', '', 'quiz-connect-headings');
+        headings.append(node('span', '中文'), node('span', '英文'));
+        exercise.append(headings);
+      }
+      exercise.append(board);
       deck.forEach((card, index) => {
         const label = card.word[card.side];
         const concealed = '第 ' + (index + 1) + ' 张';
         const control = button(memory ? concealed : label, () => {
-          if (locked || first?.control === control) return;
+          if (locked) return;
+          if (!memory && first?.card.side === card.side) {
+            const same = first.control === control;
+            first.control.setAttribute('aria-pressed', 'false');
+            first = null;
+            if (same) return;
+          }
+          if (first?.control === control) return;
           control.textContent = label;
           control.setAttribute('aria-pressed', 'true');
           if (!first) {
@@ -118,7 +154,9 @@ globalThis.EcholyQuiz = (() => {
           }
           const previous = first;
           first = null;
-          if (previous.card.word.id === card.word.id && previous.card.side !== card.side) {
+          const correct = previous.card.word.id === card.word.id && previous.card.side !== card.side;
+          const line = connect(previous.card, card, correct);
+          if (correct) {
             previous.control.disabled = true;
             control.disabled = true;
             matched += 1;
@@ -130,6 +168,7 @@ globalThis.EcholyQuiz = (() => {
           check(false, true);
           locked = true;
           setTimeout(() => {
+            line?.remove();
             for (const [item, hiddenLabel] of [[previous.control, previous.concealed], [control, concealed]]) {
               item.setAttribute('aria-pressed', 'false');
               if (memory) item.textContent = hiddenLabel;
@@ -138,6 +177,11 @@ globalThis.EcholyQuiz = (() => {
           }, 650);
         });
         control.setAttribute('aria-pressed', 'false');
+        if (!memory) {
+          control.lang = card.side === 'english' ? 'en' : 'zh-CN';
+          control.style.gridColumn = card.side === 'chinese' ? '1' : '3';
+          control.style.gridRow = card.row + 1;
+        }
         board.append(control);
       });
       return;

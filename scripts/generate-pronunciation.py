@@ -57,7 +57,8 @@ def aligned_sequences(lessons, timing, clips, ffmpeg):
 
     sample_rate = 22050
     minimum_slot = 2 * round(timing["interval"] * sample_rate)
-    gap = bytes(2 * round(.06 * sample_rate))
+    filter_padding = bytes(2 * round(.06 * sample_rate))
+    follow_pause = bytes(2 * round(.45 * sample_rate))
     margin = round(.015 * sample_rate)
     voiced = {}
     endings = {}
@@ -89,10 +90,10 @@ def aligned_sequences(lessons, timing, clips, ffmpeg):
                     except StopIteration as error:
                         raise ValueError(f"Silent pronunciation segment {sound!r}") from error
                     part = pcm[max(0, start - margin):end + margin].tobytes()
-                    stretched = slow(part + gap, timing["splitRate"])
+                    stretched = slow(part + filter_padding, timing["splitRate"])
                     if not stretched:
                         raise ValueError(f"Could not slow pronunciation segment {sound!r}")
-                    voiced[part_name] = (stretched + gap).ljust(minimum_slot, b"\0")
+                    voiced[part_name] = (stretched + follow_pause).ljust(minimum_slot, b"\0")
                 track.extend(voiced[part_name])
                 ends.append(round(len(track) / (2 * sample_rate), 3))
             if lesson["audio"] not in endings:

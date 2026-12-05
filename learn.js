@@ -477,20 +477,24 @@
     label.append(select);
     const choice = node('div', null, 'study-choice');
     choice.append(label);
-    if (quiz) {
-      const modes = node('label', '题型', 'study-field');
-      const picker = node('select');
-      for (const [name, title] of Object.entries(quizModes)) picker.add(new Option(title, name));
-      picker.value = quizMode;
-      picker.addEventListener('change', () => {
-        quizMode = picker.value;
-        show(kind, false);
-        main.querySelectorAll('select')[1].focus();
-      });
-      modes.append(picker);
-      choice.append(modes);
-    }
     const content = panel(choice);
+    if (quiz) {
+      const modes = node('fieldset', null, 'quiz-modes');
+      modes.append(node('legend', '题型'));
+      const options = node('div', null, 'quiz-mode-options');
+      for (const [name, label] of Object.entries(quizModes)) {
+        const control = button(label, () => {
+          if (quizMode === name) return;
+          quizMode = name;
+          show(kind, false);
+          main.querySelector('.quiz-mode-options [aria-pressed="true"]').focus({ preventScroll: true });
+        });
+        control.setAttribute('aria-pressed', String(quizMode === name));
+        options.append(control);
+      }
+      modes.append(options);
+      content.append(modes);
+    }
     main.append(page(title, book.title), content);
 
     const bank = spelling || quiz ? book.entries : sentences;

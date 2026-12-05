@@ -70,7 +70,7 @@ runInNewContext(readFileSync(new URL('../data/pronunciation-timing.js', import.m
 const { parts, clip, sequence, isLongPhrase, interval, splitRate, wholeRate } = context.EcholyPhonics;
 assert.equal(splitRate, .55);
 assert.equal(wholeRate, .9);
-assert.equal(interval, .74);
+assert.equal(interval, 1.2);
 const timedClips = new Set();
 for (const entry of entries) {
   for (const mode of ['phonics', 'syllables']) {
