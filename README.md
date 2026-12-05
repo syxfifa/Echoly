@@ -160,7 +160,7 @@ node server.mjs
 
 学生可按教材顺序跟读，或在词组目录勾选后开始自选背诵。学习计划支持调整每日新词目标并查看未来 7 天复习，学习报告与积分按实际学习记录生成。录音的星级依据时长、音量和节奏，可在本机回放。
 
-整词、短语和例句播放原版范音 MP3。自然拼读的单段点读使用 0.55 倍速的合成音频。拆读和逐音节听的相邻分段起点至少相隔 1.2 秒，每段播完还留至少 0.45 秒的跟读停顿，末尾接上 0.9 倍速的原版整词示范。三个词及以上的长短语默认以 0.9 倍速播放原版整句，保持音高。普通 HTTP 可播放这些音频。
+整词、短语和例句播放原版范音 MP3。自然拼读的单段点读和连续拆读使用同一套 0.55 倍速音素，生成时保留较轻的音头和音尾。拆读和逐音节听的相邻分段起点至少相隔 1.2 秒，每段播完还留至少 0.45 秒的跟读停顿，末尾接上 0.9 倍速的原版整词示范。三个词及以上的长短语默认以 0.9 倍速播放原版整句，保持音高。普通 HTTP 可播放这些音频。
 
 可用 `python scripts/generate-pronunciation.py --original-pack <本地音频 ZIP 路径>` 从归档的 `audio/` 目录导入原版范音。脚本保留原版 MP3 音频帧并去除 ID3 元数据。导入后运行 `python scripts/generate-pronunciation.py --align-sequences` 更新跟播音轨和高亮时间，需安装 `miniaudio`、`lameenc` 和 FFmpeg。可用 `--ffmpeg <可执行文件路径>` 指定 FFmpeg。需要重新合成单段时，使用 Piper 和 [LJSpeech 英语音色](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/ljspeech/medium/MODEL_CARD)，运行 `python scripts/generate-pronunciation.py <模型路径> --segments-only`，保留现有整词和例句范音。[模型文件来自 Sherpa-ONNX 发布](https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_US-ljspeech-medium.tar.bz2)。
 

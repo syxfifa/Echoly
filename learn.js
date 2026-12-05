@@ -245,7 +245,7 @@
   }
 
   function phonicsLesson(entry) {
-    const { parts, clip, sequence, isLongPhrase, splitRate, wholeRate } = EcholyPhonics;
+    const { parts, pointClip, sequence, isLongPhrase, wholeRate } = EcholyPhonics;
     const longPhrase = isLongPhrase(entry.english);
     const content = node('section', null, 'phonics-lesson');
     content.setAttribute('aria-label', '拼读练习');
@@ -309,9 +309,8 @@
             continue;
           }
           const control = button(text, () => {
-            EcholySpeech.play('', playback, clip(sound), {
+            EcholySpeech.play('', playback, pointClip(sound), {
               deviceFallback: false,
-              rate: splitRate,
               onTime: () => highlight(part),
               onStop: () => highlight(),
             });

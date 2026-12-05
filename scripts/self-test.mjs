@@ -67,7 +67,7 @@ const requiredClips = new Set([...entries, ...sentences].map((entry) => entry.au
 entries.forEach((entry) => requiredClips.add(`slow-${entry.audio}`));
 runInNewContext(readFileSync(new URL('../data/phonics.js', import.meta.url), 'utf8'), context);
 runInNewContext(readFileSync(new URL('../data/pronunciation-timing.js', import.meta.url), 'utf8'), context);
-const { parts, clip, sequence, isLongPhrase, interval, splitRate, wholeRate } = context.EcholyPhonics;
+const { parts, clip, pointClip, sequence, isLongPhrase, interval, splitRate, wholeRate } = context.EcholyPhonics;
 assert.equal(splitRate, .55);
 assert.equal(wholeRate, .9);
 assert.equal(interval, 1.2);
@@ -82,7 +82,10 @@ for (const entry of entries) {
       }
     }
     const segments = words.flat().filter(({ sound }) => sound);
-    for (const { sound } of segments) requiredClips.add(clip(sound));
+    for (const { sound } of segments) {
+      requiredClips.add(clip(sound));
+      requiredClips.add(pointClip(sound));
+    }
     const track = sequence(entry.id, mode);
     requiredClips.add(track);
     if (!isLongPhrase(entry.english) && segments.length > 1) {

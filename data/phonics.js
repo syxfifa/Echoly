@@ -281,5 +281,6 @@ z:z oo:u
   const isLongPhrase = (english) => english.trim().split(/\s+/).length >= 3;
   globalThis.EcholyPhonics = {
     parts, clip, sequence, isLongPhrase, interval: 1.2, splitRate: .55, wholeRate: .9,
+    pointClip: (sound) => 'point-' + clip(sound),
   };
 })();

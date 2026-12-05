@@ -1,6 +1,7 @@
 """Import original whole-item MP3s or generate clips with Piper and LAME."""
 
 import argparse
+from array import array
 import json
 from pathlib import Path
 import subprocess
@@ -14,11 +15,11 @@ def render(voice, text, config):
     return b"".join(frame.audio_int16_bytes for frame in frames)
 
 
-def encode(pcm, sample_rate):
+def encode(pcm, sample_rate, bitrate=32):
     import lameenc
 
     encoder = lameenc.Encoder()
-    encoder.set_bit_rate(32)
+    encoder.set_bit_rate(bitrate)
     encoder.set_in_sample_rate(sample_rate)
     encoder.set_channels(1)
     encoder.set_quality(2)
@@ -57,9 +58,9 @@ def aligned_sequences(lessons, timing, clips, ffmpeg):
 
     sample_rate = 22050
     minimum_slot = 2 * round(timing["interval"] * sample_rate)
-    filter_padding = bytes(2 * round(.06 * sample_rate))
+    filter_padding = bytes(2 * round(.12 * sample_rate))
     follow_pause = bytes(2 * round(.45 * sample_rate))
-    margin = round(.015 * sample_rate)
+    margin = round(.07 * sample_rate)
     voiced = {}
     endings = {}
     timestamps = {}
@@ -73,34 +74,43 @@ def aligned_sequences(lessons, timing, clips, ffmpeg):
             "-ac", "1", "-i", "pipe:0", "-af", f"atempo={rate}", "-f", "s16le", "pipe:1",
         ], input=pcm)
 
+    def prepare_part(part_name, sound):
+        if part_name in voiced:
+            return voiced[part_name]
+        pcm = decode(clips[part_name])
+        # Preserve quiet releases and breath sounds at both ends.
+        start = next((i for i, value in enumerate(pcm) if abs(value) > 16), None)
+        if start is None:
+            raise ValueError(f"Silent pronunciation segment {sound!r}")
+        end = len(pcm) - next(i for i, value in enumerate(reversed(pcm)) if abs(value) > 16)
+        part = pcm[max(0, start - margin):end + margin]
+        peak = max(abs(value) for value in part)
+        gain = min(4, 18000 / peak)
+        samples = array("h", (round(value * gain) for value in part)).tobytes()
+        stretched = slow(samples + filter_padding, timing["splitRate"])
+        if not stretched:
+            raise ValueError(f"Could not slow pronunciation segment {sound!r}")
+        clips["point-" + part_name] = encode(stretched, sample_rate, 64)
+        voiced[part_name] = stretched
+        return stretched
+
     for lesson in lessons:
         whole = clips[lesson["audio"]]
         for name, segments in lesson["sequences"]:
+            parts = [prepare_part(part_name, sound) for part_name, sound in segments]
             if lesson["long"] or len(segments) <= 1:
                 clips[name] = whole
                 continue
             track = bytearray()
             ends = []
-            for part_name, sound in segments:
-                if part_name not in voiced:
-                    pcm = decode(clips[part_name])
-                    try:
-                        start = next(i for i, value in enumerate(pcm) if abs(value) > 450)
-                        end = len(pcm) - next(i for i, value in enumerate(reversed(pcm)) if abs(value) > 450)
-                    except StopIteration as error:
-                        raise ValueError(f"Silent pronunciation segment {sound!r}") from error
-                    part = pcm[max(0, start - margin):end + margin].tobytes()
-                    stretched = slow(part + filter_padding, timing["splitRate"])
-                    if not stretched:
-                        raise ValueError(f"Could not slow pronunciation segment {sound!r}")
-                    voiced[part_name] = (stretched + follow_pause).ljust(minimum_slot, b"\0")
-                track.extend(voiced[part_name])
+            for part in parts:
+                track.extend((part + follow_pause).ljust(minimum_slot, b"\0"))
                 ends.append(round(len(track) / (2 * sample_rate), 3))
             if lesson["audio"] not in endings:
                 endings[lesson["audio"]] = slow(decode(whole).tobytes(), timing["wholeRate"])
             track.extend(endings[lesson["audio"]])
             timestamps[name] = ends
-            clips[name] = encode(bytes(track), sample_rate)
+            clips[name] = encode(bytes(track), sample_rate, 48)
         # Older cached pages still request this path.
         clips["slow-" + lesson["audio"]] = clips[lesson["sequences"][-1][0]]
     return timestamps
