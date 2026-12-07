@@ -34,8 +34,15 @@ new Script(readFileSync(new URL('../design/preview.js', import.meta.url), 'utf8'
 const catalogHtml = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 assert.match(catalogHtml, /src="data\/grade4-upper\.js" defer[\s\S]*src="catalog\.js" defer/);
 assert.match(catalogHtml, /href="catalog\.css"/);
+assert.match(catalogHtml, /src="theme\.js"/);
+assert.match(catalogHtml, /href="playful\.css"/);
 assert.ok(readFileSync(new URL('../catalog.css', import.meta.url), 'utf8').length > 0);
 new Script(readFileSync(new URL('../catalog.js', import.meta.url), 'utf8'), { filename: 'catalog.js' });
+const playfulCss = readFileSync(new URL('../playful.css', import.meta.url), 'utf8');
+for (const theme of ['journal', 'blocks', 'chalk']) {
+  assert.match(playfulCss, new RegExp(`data-palette="${theme}"`), `Missing ${theme} theme styles.`);
+}
+assert.match(playfulCss, /\.theme-switch/);
 
 const context = {};
 runInNewContext(readFileSync(new URL('../data/grade4-upper.js', import.meta.url), 'utf8'), context);
@@ -124,7 +131,11 @@ assert.deepEqual(bundledClip(`slow-${shortPhrase.audio}`), bundledClip(sequence(
 
 const learnHtml = readFileSync(new URL('../learn.html', import.meta.url), 'utf8');
 assert.match(learnHtml, /href="learn\.css"/);
+assert.match(learnHtml, /src="theme\.js"/);
+assert.match(learnHtml, /href="playful\.css"/);
 assert.ok(readFileSync(new URL('../learn.css', import.meta.url), 'utf8').length > 0);
+new Script(readFileSync(new URL('../theme.js', import.meta.url), 'utf8'), { filename: 'theme.js' });
+assert.ok(playfulCss.length > 0);
 for (const name of ['data/phonics.js', 'data/pronunciation-timing.js', 'progress.js', 'speech.js', 'recorder.js', 'student-sync.js', 'practice.js', 'student-tools.js', 'clipboard.js', 'learn.js', 'pwa.js']) {
   assert.ok(learnHtml.includes(`src="${name}" defer`));
   new Script(readFileSync(new URL('../' + name, import.meta.url), 'utf8'), { filename: name });
@@ -206,6 +217,8 @@ const teacherHtml = readFileSync(new URL('../teacher.html', import.meta.url), 'u
 assert.match(teacherHtml, /src="clipboard\.js" defer/);
 assert.match(teacherHtml, /src="teacher\.js" defer/);
 assert.match(teacherHtml, /href="teacher\.css"/);
+assert.match(teacherHtml, /src="theme\.js"/);
+assert.match(teacherHtml, /href="playful\.css"/);
 assert.ok(readFileSync(new URL('../teacher.css', import.meta.url), 'utf8').length > 0);
 new Script(readFileSync(new URL('../teacher.js', import.meta.url), 'utf8'), { filename: 'teacher.js' });
 const clipboardActions = [];
@@ -241,6 +254,8 @@ assert.equal(context.scoreEcholyRecording(voiced, 8000, 'run fast').stars, 3);
 const worker = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
 new Script(worker, { filename: 'sw.js' });
 assert.ok(worker.includes(`echoly-shell-${versionLine}`));
+assert.match(worker, /theme\.js/);
+assert.match(worker, /playful\.css/);
 const manifest = JSON.parse(readFileSync(new URL('../manifest.webmanifest', import.meta.url), 'utf8'));
 for (const icon of manifest.icons) assert.equal(readFileSync(new URL('../' + icon.src, import.meta.url))[0], 0x89);
 const compose = readFileSync(new URL('../compose.yaml', import.meta.url), 'utf8');
