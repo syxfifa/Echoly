@@ -9,6 +9,7 @@ function object(value) {
 function student(value) {
   return object(value) && typeof value.id === 'string' && typeof value.name === 'string'
     && typeof value.identity === 'string' && /^[a-f0-9]{64}$/.test(value.identity)
+    && (value.code === undefined || (typeof value.code === 'string' && /^[2-9A-HJ-NP-Z]{8}$/.test(value.code)))
     && object(value.events) && Object.values(value.events).every((event) =>
       object(event) && typeof event.kind === 'string' && Number.isInteger(event.id)
       && typeof event.day === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(event.day)

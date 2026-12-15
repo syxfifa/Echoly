@@ -70,9 +70,26 @@ for (const mode of Object.keys(quizModes)) {
 const sessionAge = 8 * 60 * 60 * 1000;
 const classPattern = /^ec_[A-Za-z0-9_-]{22}$/;
 const taskPattern = /^et_[A-Za-z0-9_-]{22}$/;
+const studentCodePattern = /^[2-9A-HJ-NP-Z]{8}$/;
+const studentCodeAlphabet = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
 const digest = (value) => createHash('sha256').update(value).digest('hex');
 const token = (bytes) => randomBytes(bytes).toString('base64url');
 const clean = (value, max) => typeof value === 'string' && value.trim().length <= max ? value.trim() : '';
+const normalizeStudentCode = (value) => typeof value === 'string' ? value.trim().toUpperCase().replace(/[-\s]/g, '') : '';
+
+function newStudentCode() {
+  let code = '';
+  for (const byte of randomBytes(8)) code += studentCodeAlphabet[byte & 31];
+  return code;
+}
+
+function uniqueStudentCode(state) {
+  const used = new Set([...state.classes.flatMap((item) => item.students), ...state.personal].map((item) => item.code).filter(Boolean));
+  for (;;) {
+    const code = newStudentCode();
+    if (!used.has(code)) return code;
+  }
+}
 
 class RequestError extends Error {
   constructor(code, message) {
@@ -149,7 +166,7 @@ function studentReport(student, today) {
     learned: score.known.filter((entry) => entry.unit === id).length,
   }));
   return {
-    id: student.id, name: student.name, updatedAt: student.updatedAt,
+    id: student.id, name: student.name, code: student.code || null, updatedAt: student.updatedAt,
     todayStatus: dailyPlan(score).status,
     learned: score.known.map(({ id, unit, english, chinese }) => ({ id, unit, english, chinese })),
     due: score.due.length, correct: score.correct, attempts: score.attempts,
@@ -216,7 +233,11 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
     const input = await body(request);
     const name = clean(input.name, 24);
     const { classCode, deviceKey, events, goal } = input;
-    if (!name || typeof classCode !== 'string' || (classCode !== '' && !classPattern.test(classCode))
+    const studentCode = typeof input.studentCode === 'string' ? normalizeStudentCode(input.studentCode) : '';
+    const resumingByCode = input.resume === true && Boolean(studentCode);
+    if ((!name && !resumingByCode) || (input.studentCode !== undefined && typeof input.studentCode !== 'string')
+      || (studentCode && !studentCodePattern.test(studentCode))
+      || typeof classCode !== 'string' || (classCode !== '' && !classPattern.test(classCode))
       || typeof deviceKey !== 'string' || !/^[0-9a-f]{64}$/.test(deviceKey)
       || !Array.isArray(events) || events.length > 150 || !events.every(validEvent)) {
       throw new RequestError(400, '班级或学习记录格式无效。');
@@ -229,21 +250,40 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
     const containerFor = (state) => classCode
       ? state.classes.find((item) => item.code === classCode)
       : { name: '个人档案', students: state.personal };
+    const duplicateName = (classroom, student) => classroom.students.some((entry) => entry !== student && entry.name === student.name);
     if (input.resume === true) {
-      const classroom = containerFor(data.read());
-      const student = classroom?.students.find((entry) => entry.identity === identity && entry.name === name);
-      if (!student) throw new RequestError(404, '续学码或昵称不匹配。');
-      return json(response, 200, { className: classroom.name, events: Object.values(student.events), ...(student.goal && { goal: student.goal }) });
+      const result = await data.change((state) => {
+        const classroom = containerFor(state);
+        if (!classroom) throw new RequestError(404, '班级链接无效。');
+        const student = studentCode
+          ? classroom.students.find((entry) => entry.code === studentCode)
+          : classroom.students.find((entry) => entry.identity === identity && entry.name === name);
+        if (!student) throw new RequestError(404, studentCode ? '学生码无效，请核对后重试。' : '续学码或昵称不匹配。');
+        if (!student.code) student.code = uniqueStudentCode(state);
+        return {
+          className: classroom.name, name: student.name, studentCode: student.code,
+          events: Object.values(student.events), ...(student.goal && { goal: student.goal }),
+          duplicateName: duplicateName(classroom, student),
+        };
+      });
+      return json(response, 200, result);
     }
     const result = await data.change((state) => {
       const classroom = containerFor(state);
       if (!classroom) throw new RequestError(404, '班级链接无效。');
-      let student = classroom.students.find((entry) => entry.identity === identity);
+      let student;
+      if (studentCode) {
+        student = classroom.students.find((entry) => entry.code === studentCode);
+        if (!student) throw new RequestError(404, '学生码无效，请核对后重试。');
+      } else {
+        student = classroom.students.find((entry) => entry.identity === identity);
+      }
       if (!student) {
-        student = { id: token(12), identity, name, updatedAt: now().toISOString(), events: {} };
+        student = { id: token(12), identity, name, code: uniqueStudentCode(state), updatedAt: now().toISOString(), events: {} };
         classroom.students.push(student);
       }
       if (student.name !== name) throw new RequestError(409, '班级学习档案与当前昵称不匹配。');
+      if (!student.code) student.code = uniqueStudentCode(state);
       let changed = false;
       let rejectedTasks = false;
       if (goal && goal.changedAt > (student.goal?.changedAt ?? 0)) {
@@ -270,7 +310,12 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
       }
       if (changed) student.updatedAt = now().toISOString();
       const confirmed = input.pull === true ? Object.values(student.events) : events.map((event) => student.events[eventKey(event)]).filter(Boolean);
-      return { className: classroom.name, events: confirmed, ...(student.goal && { goal: student.goal }), ...(rejectedTasks && { rejectedTasks }) };
+      return {
+        className: classroom.name, name: student.name, studentCode: student.code,
+        events: confirmed, ...(student.goal && { goal: student.goal }),
+        ...(duplicateName(classroom, student) && { duplicateName: true }),
+        ...(rejectedTasks && { rejectedTasks }),
+      };
     });
     json(response, 200, result);
   }
@@ -282,6 +327,12 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
     }
     if (path === '/api/teacher/login' && method === 'POST') return login(request, response);
     if (path === '/api/student/sync' && method === 'POST') return sync(request, response);
+    const studyTaskList = path.match(/^\/api\/study-tasks\/(ec_[A-Za-z0-9_-]{22})$/);
+    if (studyTaskList && method === 'GET') {
+      const classroom = data.read().classes.find(({ code }) => code === studyTaskList[1]);
+      if (!classroom) throw new RequestError(404, '没有找到这个班级的作业。');
+      return json(response, 200, { className: classroom.name, today: dateKey(now()), tasks: classroom.tasks ?? [] });
+    }
     const studyTask = path.match(/^\/api\/study-tasks\/(ec_[A-Za-z0-9_-]{22})\/(et_[A-Za-z0-9_-]{22})$/);
     if (studyTask && method === 'GET') {
       const classroom = data.read().classes.find(({ code }) => code === studyTask[1]);

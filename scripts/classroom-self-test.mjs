@@ -113,10 +113,32 @@ export async function checkClassroom() {
     assert.equal(first.sentenceCorrect, 1);
     assert.equal(first.reviews, 1);
     assert.equal('identity' in first, false);
+    assert.match(first.code, /^[2-9A-HJ-NP-Z]{8}$/);
+    assert.equal(new Set(result.map((student) => student.code)).size, 2);
+    assert.equal((await request('/api/student/sync', { payload: { ...guest, events: [], resume: true } })).content.duplicateName, true);
+    const resumedByCode = await request('/api/student/sync', {
+      payload: { classCode: classroom.code, deviceKey: 'e'.repeat(64), studentCode: first.code, events: [], resume: true },
+    });
+    assert.equal(resumedByCode.content.name, first.name);
+    assert.equal(resumedByCode.content.studentCode, first.code);
+    assert.equal(resumedByCode.content.events.length, events.length);
+    await request('/api/student/sync', {
+      payload: { classCode: classroom.code, deviceKey: 'e'.repeat(64), studentCode: 'invalid', events: [], resume: true },
+      status: 400,
+    });
+    await request('/api/student/sync', {
+      payload: { classCode: classroom.code, deviceKey: 'e'.repeat(64), studentCode: 'ZZZZZZZZ', events: [], resume: true },
+      status: 404,
+    });
     await request('/api/student/sync', { payload: { ...guest, deviceKey: 'c'.repeat(64), events: [], resume: true }, status: 404 });
     const pulled = (await request('/api/student/sync', { payload: { ...guest, events: [], resume: true } })).content.events;
     assert.equal(pulled.length, events.length);
     assert.equal(pulled.find((event) => event.kind === 'learn').seconds, 120);
+    const continuedByCode = await request('/api/student/sync', {
+      payload: { ...guest, deviceKey: 'e'.repeat(64), studentCode: first.code, events: [] },
+    });
+    assert.equal(continuedByCode.content.studentCode, first.code);
+    assert.equal((await request(listing, { cookie: alpha })).content.students.length, 2);
     assert.deepEqual((await request('/api/classes/compare', { cookie: alpha })).content.classes,
       [{ name: '四年级一班', count: 2, average: 1 }]);
     assert.deepEqual((await request('/api/classes/compare', { cookie: beta })).content.classes, []);
@@ -156,6 +178,10 @@ export async function checkClassroom() {
     const { content: { task } } = await request(tasksPath, { cookie: alpha, payload: spec, status: 201 });
     const publicPath = `/api/study-tasks/${classroom.code}/${task.id}`;
     assert.deepEqual((await request(publicPath)).content.task, task);
+    const taskList = await request(`/api/study-tasks/${classroom.code}`);
+    assert.equal(taskList.content.className, '四年级一班');
+    assert.deepEqual(taskList.content.tasks, [task]);
+    await request('/api/study-tasks/ec_zzzzzzzzzzzzzzzzzzzzzz', { status: 404 });
     const taskEvents = task.items.map((id) => ({ kind: 'assignment', task: task.id, id, day: '2026-12-04' }));
     const rejected = await request('/api/student/sync', { payload: { ...guest, events: [{ ...taskEvents[0], day: '2026-12-06' }] } });
     assert.equal(rejected.content.rejectedTasks, true);
