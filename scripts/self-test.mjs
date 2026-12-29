@@ -271,18 +271,20 @@ const booksContext = {};
 runInNewContext(readFileSync(new URL('../data/books.js', import.meta.url), 'utf8'), booksContext);
 assert.equal(booksContext.ECHOLY_BOOKS.defaultBookId, 'grade4-upper');
 assert.equal(booksContext.ECHOLY_BOOKS.catalog.length, 8);
-assert.equal(booksContext.EcholyBooks.readyBooks().length, 6);
+assert.equal(booksContext.EcholyBooks.readyBooks().length, 7);
 assert.equal(booksContext.EcholyBooks.resolveBookId('grade3-upper'), 'grade3-upper');
 assert.equal(booksContext.EcholyBooks.resolveBookId('grade3-lower'), 'grade3-lower');
 assert.equal(booksContext.EcholyBooks.resolveBookId('grade4-lower'), 'grade4-lower');
 assert.equal(booksContext.EcholyBooks.resolveBookId('grade5-upper'), 'grade5-upper');
 assert.equal(booksContext.EcholyBooks.resolveBookId('grade5-lower'), 'grade5-lower');
+assert.equal(booksContext.EcholyBooks.resolveBookId('grade6-upper'), 'grade6-upper');
 assert.equal(booksContext.EcholyBooks.resolveBookId('grade6-lower'), 'grade4-upper');
 runInNewContext(readFileSync(new URL('../data/books/grade3-upper.js', import.meta.url), 'utf8'), booksContext);
 runInNewContext(readFileSync(new URL('../data/books/grade3-lower.js', import.meta.url), 'utf8'), booksContext);
 runInNewContext(readFileSync(new URL('../data/books/grade4-lower.js', import.meta.url), 'utf8'), booksContext);
 runInNewContext(readFileSync(new URL('../data/books/grade5-upper.js', import.meta.url), 'utf8'), booksContext);
 runInNewContext(readFileSync(new URL('../data/books/grade5-lower.js', import.meta.url), 'utf8'), booksContext);
+runInNewContext(readFileSync(new URL('../data/books/grade6-upper.js', import.meta.url), 'utf8'), booksContext);
 const g3u = booksContext.EcholyBooks.get('grade3-upper');
 assert.equal(g3u.units.length, 7);
 assert.equal(g3u.entries.length, 208);
@@ -298,7 +300,10 @@ assert.equal(g5u.entries.length, 113);
 const g5l = booksContext.EcholyBooks.get('grade5-lower');
 assert.equal(g5l.units.length, 6);
 assert.equal(g5l.entries.length, 107);
-for (const targetBook of [g3u, g3l, g4l, g5u, g5l]) {
+const g6u = booksContext.EcholyBooks.get('grade6-upper');
+assert.equal(g6u.units.length, 6);
+assert.equal(g6u.entries.length, 79);
+for (const targetBook of [g3u, g3l, g4l, g5u, g5l, g6u]) {
   for (const entry of targetBook.entries) {
     for (const word of entry.english.split(/[\s-]+/)) {
       const cleaned = word.toLowerCase().replace(/^[^a-z0-9']+|[^a-z0-9']+$/g, '');
