@@ -1236,7 +1236,8 @@ html[data-palette="chalk"] main .study-sync {
   color: var(--muted);
 }
 
-html .study-tasks-toolbar [aria-pressed="true"] {
+html .study-tasks-toolbar [aria-pressed="true"],
+html .classroom-tabs [aria-pressed="true"] {
   border-color: var(--accent);
   color: var(--on-accent);
   background: var(--accent);

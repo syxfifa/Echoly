@@ -2,7 +2,7 @@
 
 globalThis.makeEcholyStudentTools = function makeEcholyStudentTools({ node, button, actions, status, page, panel }) {
   const pct = (stats) => stats.attempts ? Math.round(stats.correct / stats.attempts * 100) + '%' : '—';
-  const minutes = (seconds) => Math.round(seconds / 60) + ' 分钟';
+  const minutes = (seconds) => seconds > 0 && seconds < 60 ? '<1 分钟' : Math.round(seconds / 60) + ' 分钟';
 
   function statsList(items) {
     const list = node('dl', '', 'report-metrics');
@@ -30,9 +30,9 @@ globalThis.makeEcholyStudentTools = function makeEcholyStudentTools({ node, butt
     return element;
   }
 
-  function plan(score, record, today, refresh) {
+  function plan(score, record, today, refresh, saved = false) {
     const form = node('form', '', 'study-form');
-    const goalLabel = node('label', '每天学习的新词数', 'study-field');
+    const goalLabel = node('label', '每天学习的新词数（1–20 词）', 'study-field');
     const input = node('input');
     input.type = 'number';
     input.min = '1';
@@ -40,6 +40,13 @@ globalThis.makeEcholyStudentTools = function makeEcholyStudentTools({ node, butt
     input.required = true;
     input.value = score.dailyGoal;
     goalLabel.append(input);
+    const estimate = node('p', '', 'muted study-hint');
+    function updateEstimate() {
+      const count = Math.max(1, Math.min(20, Number(input.value) || score.dailyGoal));
+      estimate.textContent = `范围 1–20 词，预计每天学习约 ${Math.max(2, Math.round(count * 1.5))}–${Math.max(4, count * 2)} 分钟。`;
+    }
+    updateEstimate();
+    input.addEventListener('input', updateEstimate);
     const reminder = node('label', '', 'study-check');
     const enabled = node('input');
     enabled.type = 'checkbox';
@@ -47,7 +54,9 @@ globalThis.makeEcholyStudentTools = function makeEcholyStudentTools({ node, butt
     reminder.append(enabled, node('span', '打开今日学习时提醒我复习'));
     const submit = node('button', '保存计划', 'primary');
     submit.type = 'submit';
-    form.append(goalLabel, reminder, actions(submit));
+    const feedback = status();
+    if (saved) feedback.textContent = `学习计划已更新：每天 ${score.dailyGoal} 个新词。`;
+    form.append(goalLabel, estimate, reminder, actions(submit), feedback);
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       record.setGoal(Number(input.value));

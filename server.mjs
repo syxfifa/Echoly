@@ -173,8 +173,37 @@ function studentReport(student, today) {
     correctRate: score.attempts ? Math.round(score.correct / score.attempts * 100) : null,
     spelling: score.spelling, sentences: score.sentences, units: unitTotals,
     reviews: score.reviews, points: score.points, minutes: Math.round(score.totalSeconds / 60),
+    seconds: score.totalSeconds,
     checkIns: score.checkIns, sentenceAttempts: score.sentenceAttempts, sentenceCorrect: score.sentenceCorrect,
   };
+}
+
+function classMistakes(classroom) {
+  const byId = new Map();
+  for (const student of classroom.students) {
+    for (const event of Object.values(student.events)) {
+      if (!event.kind.startsWith('attempt-') || event.kind === 'attempt-sentence') continue;
+      const stats = byId.get(event.id) ?? { attempts: 0, wrong: 0 };
+      stats.attempts += 1;
+      if (event.correct === false) stats.wrong += 1;
+      byId.set(event.id, stats);
+    }
+  }
+  const entryMap = new Map(book.entries.map((entry) => [entry.id, entry]));
+  return [...byId.entries()]
+    .filter(([, stats]) => stats.wrong > 0)
+    .map(([id, stats]) => {
+      const entry = entryMap.get(id);
+      if (!entry) return null;
+      return {
+        id, unit: entry.unit, english: entry.english, chinese: entry.chinese,
+        wrong: stats.wrong, attempts: stats.attempts,
+        errorRate: Math.round(stats.wrong / stats.attempts * 100),
+      };
+    })
+    .filter(Boolean)
+    .sort((a, b) => b.wrong - a.wrong || b.errorRate - a.errorRate)
+    .slice(0, 20);
 }
 
 function normalizePublicUrl(value) {
@@ -510,15 +539,35 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
         }));
         return json(response, 200, { today, tasks });
       }
-      const { unit, mode, due, count } = await body(request);
-      const items = book.entries.filter((item) => item.unit === unit);
+      const { unit, mode, due, count, items: customItems, note } = await body(request);
+      const unitEntries = book.entries.filter((item) => item.unit === unit);
+      const validIds = new Set(unitEntries.map((item) => item.id));
       const deadline = typeof due === 'string' && /^20\d{2}-\d{2}-\d{2}$/.test(due) ? new Date(due + 'T00:00:00Z') : null;
+      if (note !== undefined && (typeof note !== 'string' || note.trim().length > 120)) {
+        throw new RequestError(400, '作业说明最多 120 个字符。');
+      }
+      const cleanNote = typeof note === 'string' ? note.trim() : '';
+      let selectedIds;
+      if (customItems !== undefined) {
+        if (!Array.isArray(customItems) || customItems.length < 1 || customItems.length > 20
+          || !customItems.every((id) => Number.isSafeInteger(id) && validIds.has(id))) {
+          throw new RequestError(400, '请选择当前单元内 1 到 20 个有效词条。');
+        }
+        selectedIds = [...new Set(customItems)];
+      } else {
+        if (!Number.isInteger(count) || count < 1 || count > Math.min(20, unitEntries.length)) {
+          throw new RequestError(400, '请检查单元、题型、题数和截止日期。');
+        }
+        selectedIds = unitEntries.slice(0, count).map((item) => item.id);
+      }
       if (typeof mode !== 'string' || !Object.hasOwn(quizModes, mode) || !deadline || !Number.isFinite(deadline.getTime())
-          || deadline.toISOString().slice(0, 10) !== due || due < today
-          || !Number.isInteger(count) || count < 1 || count > Math.min(20, items.length)) {
+          || deadline.toISOString().slice(0, 10) !== due || due < today) {
         throw new RequestError(400, '请检查单元、题型、题数和截止日期。');
       }
-      const task = { id: 'et_' + token(16), unit, mode, created: today, due, items: items.slice(0, count).map((item) => item.id) };
+      const task = {
+        id: 'et_' + token(16), unit, mode, created: today, due, items: selectedIds,
+        ...(cleanNote && { note: cleanNote }),
+      };
       await data.change(({ classes }) => {
         const selected = classes.find(({ code }) => code === classroom.code);
         (selected.tasks ??= []).unshift(task);
@@ -531,7 +580,7 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
       if (!classroom) throw new RequestError(404, '没有找到可查看的班级。');
       const today = dateKey(now());
       const students = classroom.students.map((entry) => studentReport(entry, today));
-      return json(response, 200, { students, syncedAt: now().toISOString() });
+      return json(response, 200, { students, mistakes: classMistakes(classroom), syncedAt: now().toISOString() });
     }
     throw new RequestError(404, '找不到请求的页面。');
   }

@@ -136,6 +136,10 @@
 .study-task-badge[data-state="due-today"] { background: var(--apricot); }
 .study-task-badge[data-state="completed"] { background: var(--mint); }
 .study-task-badge[data-state="expired"] { color: var(--muted); }
+.study-task-note { padding: 8px 11px; border-radius: 8px; background: var(--wash); font-size: .9rem; }
+.quiz-mode-group { padding: 6px 0; border-top: 1px dashed var(--line); }
+.quiz-mode-group summary { cursor: pointer; font-weight: 650; font-size: .92rem; padding-block: 4px; }
+.quiz-mode-group[open] summary { margin-bottom: 8px; }
 .study-layout .focus { grid-template-columns: minmax(0, 1fr) minmax(0, .83fr); }
 .study-layout .focus .word { white-space: normal; overflow-wrap: anywhere; }
 @media (min-width: 761px) and (max-width: 1000px) {

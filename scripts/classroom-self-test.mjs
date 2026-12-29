@@ -246,9 +246,28 @@ export async function checkClassroom() {
     clientSync.stop();
     assert.match(latestStatus, /进度已同步/);
     alpha = await login('alpha');
-    const afterClientSync = (await request(listing, { cookie: alpha })).content.students;
+    const afterClientSyncPayload = (await request(listing, { cookie: alpha })).content;
+    const afterClientSync = afterClientSyncPayload.students;
     assert.equal(afterClientSync.length, 2, 'Syncing from a restored device must not create a duplicate student.');
     assert.equal(afterClientSync.find((entry) => entry.id === first.id).learned.length, 3);
+    assert.equal(afterClientSync.find((entry) => entry.id === first.id).seconds, 155);
+    assert.equal(afterClientSyncPayload.mistakes[0]?.id, 1);
+    assert.equal(afterClientSyncPayload.mistakes[0]?.wrong, 1);
+    assert.equal(afterClientSyncPayload.mistakes[0]?.errorRate, 100);
+
+    await request(tasksPath, {
+      cookie: alpha,
+      payload: { unit: 'U1', mode: 'wordMeaning', due: '2026-12-06', items: [1, 999] },
+      status: 400,
+    });
+    const customTask = (await request(tasksPath, {
+      cookie: alpha,
+      payload: { unit: 'U1', mode: 'wordMeaning', due: '2026-12-06', items: [2, 3], note: '先跟读再做题' },
+      status: 201,
+    })).content.task;
+    assert.deepEqual(customTask.items, [2, 3]);
+    assert.equal(customTask.note, '先跟读再做题');
+    await request(`/api/classes/${classroom.code}/tasks/${customTask.id}`, { method: 'DELETE', cookie: alpha });
 
     const sessionInfo = (await request('/api/teacher/session', { cookie: alpha })).content;
     assert.equal(sessionInfo.publicUrl, 'https://study.example.com');

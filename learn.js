@@ -41,6 +41,7 @@
   let assignment;
   let loadingTask = false;
   let taskFilter = 'all';
+  let planSaved = false;
   let taskList = { loading: false, loaded: false, error: '', className: '', today: '', tasks: [] };
   const personalKey = (name) => 'echoly:personal:' + encodeURIComponent(name);
 
@@ -549,7 +550,8 @@
       const meta = node('p', `进度 ${completed} / ${total} 题 · 截止日期 ${task.due}`, 'muted study-hint');
       const actionText = state === 'pending' ? (completed > 0 ? '继续作业' : '开始作业')
         : state === 'completed' ? '查看已完成' : '查看详情';
-      item.append(head, meta, actions(button(actionText, () => openTask(task), state === 'pending')));
+      item.append(head, meta, ...(task.note ? [node('p', `老师说明：${task.note}`, 'study-task-note')] : []),
+        actions(button(actionText, () => openTask(task), state === 'pending')));
       list.append(item);
     }
     content.append(list);
@@ -684,7 +686,11 @@
     playbackLabel.dataset.recordPlayback = '';
     const recorderStatus = status();
     recorderStatus.dataset.recordStatus = '';
-    recorderPanel.append(node('h2', '跟读录音'), actions(recordButton, upload), playbackLabel, audio, recorderStatus);
+    recorderPanel.append(
+      node('h2', '跟读录音'),
+      node('p', '录音后提供音量与节奏反馈，可回放对照示范发音。', 'muted study-hint'),
+      actions(recordButton, upload), playbackLabel, audio, recorderStatus,
+    );
 
     const message = status();
     let nextView = kind;
@@ -853,26 +859,28 @@
     const content = task || retry ? panel() : panel(choice);
     if (quiz && !task && !retry) {
       const modes = node('fieldset', null, 'quiz-modes');
-      modes.append(node('legend', '题型'));
+      modes.append(node('legend', `当前题型：${quizModes[quizMode]}（点击分组切换）`));
       for (const [name, types] of [
         ['听音', ['listenWord', 'listenImage', 'listenFill']],
         ['看词义与图片', ['wordMeaning', 'meaningWord', 'wordImage', 'imageWord', 'classify']],
         ['补全', ['fill']],
         ['配对', ['match', 'memory']],
       ]) {
-        const group = node('div');
+        const group = node('details', null, 'quiz-mode-group');
+        group.open = types.includes(quizMode);
+        group.append(node('summary', `${name}（${types.length} 种）`));
         const options = node('div', null, 'quiz-mode-options');
         for (const type of types) {
           const control = button(quizModes[type], () => {
             if (quizMode === type) return;
             quizMode = type;
             show(kind, false);
-            main.querySelector('.quiz-mode-options [aria-pressed="true"]').focus({ preventScroll: true });
+            main.querySelector('.quiz-mode-options [aria-pressed="true"]')?.focus({ preventScroll: true });
           });
           control.setAttribute('aria-pressed', String(quizMode === type));
           options.append(control);
         }
-        group.append(node('p', name, 'muted study-hint'), options);
+        group.append(options);
         modes.append(group);
       }
       content.append(modes);
@@ -883,7 +891,10 @@
 
     const bank = spelling || quiz ? book.entries : sentences;
     const completed = task ? task.items.filter((id) => record.hasTask(task.id, id)).length : 0;
-    if (task) content.append(node('p', `已完成 ${completed} / ${task.items.length} 题`, 'study-stat'));
+    if (task) {
+      content.append(node('p', `已完成 ${completed} / ${task.items.length} 题`, 'study-stat'));
+      if (task.note) content.append(node('p', `老师说明：${task.note}`, 'study-task-note'));
+    }
     const todayRef = task ? (taskList.today || dateKey()) : dateKey();
     const expired = task && todayRef > task.due;
     const entry = task ? bank.find((item) => !expired && task.items.includes(item.id) && !record.hasTask(task.id, item.id))
@@ -1026,10 +1037,15 @@
     else if (view === 'assignment') studyAssignment();
     else if (view === 'mistakes') mistakes();
     else if (view === 'new' || view === 'review' || view === 'manual') followAlong(view);
-    else if (view === 'plan') main.append(...tools.plan(getProgress(), record, dateKey(), () => {
-      classroomSync?.flush();
-      show('plan');
-    }));
+    else if (view === 'plan') {
+      const showSaved = planSaved;
+      planSaved = false;
+      main.append(...tools.plan(getProgress(), record, dateKey(), () => {
+        planSaved = true;
+        classroomSync?.flush();
+        show('plan');
+      }, showSaved));
+    }
     else if (view === 'today-report' || view === 'report') {
       const today = dateKey();
       const wordIds = new Set(record.events().filter((event) => event.kind === 'learn' && event.day === today).map((event) => event.id));

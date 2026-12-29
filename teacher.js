@@ -11,7 +11,7 @@
   let serverPublicUrl = '';
   let revision = 0;
   let autoRefreshTimer;
-  const viewState = { search: '', filter: '', studentId: '' };
+  const viewState = { tab: 'overview', search: '', filter: '', sort: 'default', studentId: '' };
 
   function readStored(key) {
     try {
@@ -54,6 +54,43 @@
     return Number.isNaN(date.getTime())
       ? ''
       : new Intl.DateTimeFormat('zh-CN', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(date);
+  }
+
+  function formatDuration(student) {
+    const seconds = Number(student.seconds);
+    if (Number.isFinite(seconds) && seconds > 0 && seconds < 60) return '<1 分钟';
+    return (student.minutes ?? 0) + ' 分钟';
+  }
+
+  function csvCell(value) {
+    const text = String(value ?? '');
+    return /[",\r\n]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
+  }
+
+  function exportClassCsv(item, students) {
+    const states = { complete: '已完成', active: '进行中', inactive: '暂无记录' };
+    const header = ['学生姓名', '学生码', '今日状态', '累计已学词数', '待复习词数', '首答正确率', '学习时长', '复习次数', '拼写题数', '连词成句题数', '累计打卡天数', '积分'];
+    const rows = students.map((student) => [
+      student.name,
+      student.code || student.id.slice(-6),
+      states[student.todayStatus] || '—',
+      student.learned.length,
+      student.due,
+      student.correctRate === null ? '—' : student.correctRate + '%',
+      formatDuration(student),
+      student.reviews,
+      student.spelling,
+      student.sentences,
+      student.checkIns,
+      student.points,
+    ]);
+    const csv = '\uFEFF' + [header, ...rows].map((row) => row.map(csvCell).join(',')).join('\r\n');
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    const link = make('a');
+    link.href = url;
+    link.download = `Echoly-${item.name}-${new Date().toISOString().slice(0, 10)}.csv`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   function make(tag, text, className) {
@@ -193,6 +230,7 @@
       const link = button(label, () => {
         viewState.search = '';
         viewState.filter = '';
+        viewState.sort = 'default';
         viewState.studentId = '';
         render(item);
       }, 'nav-button');
@@ -390,20 +428,66 @@
     const due = field('截止日期', 'due', 'date', 0);
     due.input.min = received.today;
     due.input.value = received.today;
-    const count = field('题数', 'count', 'number', 0);
+    const count = field('快速选题数', 'count', 'number', 0);
     count.input.min = '1';
     count.input.value = '5';
-    function setLimit() {
-      count.input.max = String(Math.min(20, ECHOLY_GRADE4_UPPER.entries.filter((entry) => entry.unit === unit.value).length));
-      count.input.value = String(Math.min(Number(count.input.value) || 1, Number(count.input.max)));
+    const noteField = field('作业说明（选填，最多 120 字）', 'note', 'text', 120);
+    noteField.input.required = false;
+    noteField.input.placeholder = '例如：先听示范发音，再独立完成';
+
+    const pickerWrap = make('div', null, 'classroom-word-picker');
+    const pickerSummary = make('p', '', 'muted study-hint');
+    const pickerList = make('div', null, 'classroom-word-grid');
+    let selectedWordIds = new Set();
+
+    function updatePickerSummary() {
+      pickerSummary.textContent = `自定义选词（已选 ${selectedWordIds.size} / 20 词，可勾选或取消具体词条）`;
     }
-    unit.addEventListener('change', setLimit);
-    setLimit();
+
+    function drawWordPicker(applyCountPreset = true) {
+      const entries = ECHOLY_GRADE4_UPPER.entries.filter((entry) => entry.unit === unit.value);
+      const maxCount = Math.min(20, entries.length);
+      count.input.max = String(maxCount);
+      const preset = Math.max(1, Math.min(Number(count.input.value) || 5, maxCount));
+      count.input.value = String(preset);
+      if (applyCountPreset) selectedWordIds = new Set(entries.slice(0, preset).map((entry) => entry.id));
+      pickerList.replaceChildren();
+      for (const entry of entries) {
+        const option = make('label', '', 'study-check classroom-word-option');
+        const box = make('input');
+        box.type = 'checkbox';
+        box.value = String(entry.id);
+        box.checked = selectedWordIds.has(entry.id);
+        box.addEventListener('change', () => {
+          if (box.checked) {
+            if (selectedWordIds.size >= 20) {
+              box.checked = false;
+              message.textContent = '每份作业最多选择 20 个词。';
+              return;
+            }
+            selectedWordIds.add(entry.id);
+          } else {
+            selectedWordIds.delete(entry.id);
+          }
+          message.textContent = '';
+          updatePickerSummary();
+        });
+        option.append(box, make('span', `${entry.english} · ${entry.chinese}`));
+        pickerList.append(option);
+      }
+      updatePickerSummary();
+    }
+
+    unit.addEventListener('change', () => drawWordPicker(true));
+    count.input.addEventListener('change', () => drawWordPicker(true));
+    drawWordPicker(true);
+    pickerWrap.append(pickerSummary, pickerList);
+
     const publish = make('button', '发布作业', 'primary');
     publish.type = 'submit';
     const message = status();
     filters.append(label, typeLabel, count.wrapper, due.wrapper);
-    form.append(filters, publish, message);
+    form.append(filters, noteField.wrapper, pickerWrap, publish, message);
     create.append(form);
     const list = make('div', null, 'classroom-assignments');
     function draw(tasks) {
@@ -476,6 +560,7 @@
         row.append(
           make('h3', `${unitName} · ${quizModes[task.mode]}`),
           make('p', `${task.items.length} 题 · 截止 ${task.due} · 已完成 ${task.completed} / ${task.total} 人`, 'study-hint'),
+          ...(task.note ? [make('p', `说明：${task.note}`, 'classroom-task-note')] : []),
           wrapper, controls, editDue, feedback,
         );
         list.append(row);
@@ -484,11 +569,21 @@
     draw(received.tasks);
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
+      if (!selectedWordIds.size) {
+        message.textContent = '请至少勾选 1 个词条再发布作业。';
+        return;
+      }
       publish.disabled = true;
       try {
-        const { task } = await request(`classes/${item.code}/tasks`, { unit: unit.value, mode: mode.value, count: Number(count.input.value), due: due.input.value });
+        const items = [...selectedWordIds];
+        const note = noteField.input.value.trim();
+        const { task } = await request(`classes/${item.code}/tasks`, {
+          unit: unit.value, mode: mode.value, due: due.input.value, items,
+          ...(note && { note }),
+        });
         received.tasks = [{ ...task, total: received.students, completed: 0 }, ...received.tasks];
         draw(received.tasks);
+        noteField.input.value = '';
         message.textContent = '作业已发布。';
       } catch (error) {
         if (error.status === 401) return login(error.message);
@@ -509,7 +604,9 @@
     const correct = students.reduce((total, student) => total + student.correct, 0);
     const attempts = students.reduce((total, student) => total + student.attempts, 0);
     const due = students.reduce((total, student) => total + student.due, 0);
-    const minutes = students.reduce((total, student) => total + student.minutes, 0);
+    const totalSeconds = students.reduce((total, student) => total + (Number.isFinite(Number(student.seconds)) ? Number(student.seconds) : (student.minutes || 0) * 60), 0);
+    const avgSeconds = students.length ? Math.round(totalSeconds / students.length) : 0;
+    const avgDuration = avgSeconds > 0 && avgSeconds < 60 ? '<1 分钟' : Math.round(avgSeconds / 60) + ' 分钟';
     const reviews = students.reduce((total, student) => total + student.reviews, 0);
     const mastered = students.reduce((total, student) => total + student.learned.length, 0);
     const section = make('section', null, 'glass teacher-overview classroom-overview');
@@ -518,8 +615,27 @@
       metric('首答正确率', attempts ? Math.round(correct / attempts * 100) + '%' : '—', attempts + ' 次首答'),
       metric('待复习', due + ' 词', '班级合计'),
       metric('人均已学', (students.length ? Math.round(mastered / students.length * 10) / 10 : 0) + ' 词', '按班级档案统计'),
-      metric('人均学习', (students.length ? Math.round(minutes / students.length) : 0) + ' 分钟', '累计学习时间'),
+      metric('人均学习', avgDuration, '累计学习时间'),
       metric('复习记录', reviews + ' 次', '班级累计'));
+    return section;
+  }
+
+  function todaySummaryPanel(students, openStudentsTab) {
+    const section = make('section', null, 'glass classroom-panel');
+    section.append(make('h2', '今日学习状态'));
+    const states = { complete: '已完成', active: '进行中', inactive: '暂无记录' };
+    const totals = make('div', null, 'classroom-today-counts');
+    for (const [state, label] of Object.entries(states)) {
+      totals.append(metric(label, students.filter((student) => student.todayStatus === state).length + ' 人'));
+    }
+    section.append(totals);
+    if (students.length) {
+      const actionsRow = make('div', null, 'study-actions');
+      actionsRow.append(button('查看学生名单与明细', openStudentsTab, 'primary'));
+      section.append(actionsRow);
+    } else {
+      section.append(make('p', '还没有学生加入。把下方班级链接发给学生后，学习记录会自动同步。', 'muted classroom-empty'));
+    }
     return section;
   }
 
@@ -588,7 +704,7 @@
     for (const word of student.learned) learned.append(make('li', `${word.english} · ${word.chinese}`));
     host.replaceChildren(actions,
       make('p', `${studentLabel(student)} · 首答正确率 ${student.correctRate === null ? '—' : student.correctRate + '%'} · 拼写 ${student.spelling} 题 · 连词成句 ${student.sentences} 题`, 'muted'),
-      make('p', `学习 ${student.minutes} 分钟 · 复习 ${student.reviews} 次 · 打卡 ${student.checkIns} 天 · 积分 ${student.points}`, 'muted'),
+      make('p', `学习 ${formatDuration(student)} · 复习 ${student.reviews} 次 · 打卡 ${student.checkIns} 天 · 积分 ${student.points}`, 'muted'),
       manage,
       make('h3', '单元进度'), units, make('h3', '已学词汇'),
       student.learned.length ? learned : make('p', '暂无已学词汇。', 'muted'));
@@ -596,19 +712,30 @@
     if (shouldFocus) title.focus();
   }
 
+  function sortStudents(list, order) {
+    const copy = [...list];
+    const secondsOf = (student) => Number.isFinite(Number(student.seconds)) ? Number(student.seconds) : (student.minutes || 0) * 60;
+    if (order === 'accuracy-desc') return copy.sort((a, b) => (b.correctRate ?? -1) - (a.correctRate ?? -1));
+    if (order === 'accuracy-asc') return copy.sort((a, b) => (a.correctRate ?? 101) - (b.correctRate ?? 101));
+    if (order === 'due-desc') return copy.sort((a, b) => b.due - a.due);
+    if (order === 'time-desc') return copy.sort((a, b) => secondsOf(b) - secondsOf(a));
+    if (order === 'learned-desc') return copy.sort((a, b) => b.learned.length - a.learned.length);
+    return copy;
+  }
+
   function roster(students, item) {
     const section = make('section', null, 'glass classroom-panel');
-    const heading = make('h2', '今日学习情况');
-    section.append(heading);
+    const headRow = make('div', null, 'classroom-panel-head');
+    headRow.append(make('h2', '学生名单与学习情况'));
+    if (students.length) {
+      headRow.append(button('导出班级 CSV', () => exportClassCsv(item, students)));
+    }
+    section.append(headRow);
     if (!students.length) {
       section.append(make('p', '还没有学生加入。把班级链接发给学生后，再刷新数据。', 'muted classroom-empty'));
       return section;
     }
     const states = { complete: '已完成', active: '进行中', inactive: '暂无记录' };
-    const totals = make('div', null, 'classroom-today-counts');
-    for (const [state, label] of Object.entries(states)) {
-      totals.append(metric(label, students.filter((student) => student.todayStatus === state).length + ' 人'));
-    }
     const search = field('搜索学生或学生码', 'student-search', 'search');
     search.input.required = false;
     search.input.value = viewState.search;
@@ -617,15 +744,28 @@
     for (const [value, label] of [['', '全部学生'], ...Object.entries(states)]) filter.add(new Option(label, value));
     filter.value = viewState.filter;
     filterLabel.append(filter);
+    const sortLabel = make('label', '排序方式', 'study-field');
+    const sortSelect = make('select');
+    sortSelect.name = 'student-sort';
+    for (const [value, label] of [
+      ['default', '默认顺序'],
+      ['accuracy-desc', '正确率从高到低'],
+      ['accuracy-asc', '正确率从低到高'],
+      ['due-desc', '待复习最多'],
+      ['time-desc', '学习时长最多'],
+      ['learned-desc', '累计已学最多'],
+    ]) sortSelect.add(new Option(label, value));
+    sortSelect.value = viewState.sort;
+    sortLabel.append(sortSelect);
     const controls = make('div', null, 'study-choice');
-    controls.append(search.wrapper, filterLabel);
+    controls.append(search.wrapper, filterLabel, sortLabel);
     const count = status();
     const detail = make('section', null, 'classroom-student study-panel');
     detail.hidden = true;
     const table = make('table', null, 'classroom-table');
     table.setAttribute('aria-label', '学生学习情况');
     const head = table.createTHead().insertRow();
-    for (const label of ['学生', '今日状态', '待复习', '累计已学']) {
+    for (const label of ['学生', '今日状态', '待复习', '正确率', '累计已学']) {
       const th = make('th', label);
       th.scope = 'col';
       head.append(th);
@@ -634,9 +774,11 @@
     function draw(restoreOpen = false) {
       viewState.search = search.input.value;
       viewState.filter = filter.value;
+      viewState.sort = sortSelect.value;
       const query = search.input.value.trim().toLowerCase();
-      const matches = students.filter((student) => (!filter.value || student.todayStatus === filter.value)
+      const filtered = students.filter((student) => (!filter.value || student.todayStatus === filter.value)
         && (student.name.toLowerCase().includes(query) || (student.code || '').toLowerCase().includes(query)));
+      const matches = sortStudents(filtered, sortSelect.value);
       body.replaceChildren();
       detail.hidden = true;
       table.hidden = !matches.length;
@@ -653,14 +795,42 @@
         row.insertCell().append(detailButton, make('div', studentLabel(student), 'muted study-hint'));
         row.insertCell().textContent = states[student.todayStatus] || '—';
         row.insertCell().textContent = student.due + ' 词';
+        row.insertCell().textContent = student.correctRate === null ? '—' : student.correctRate + '%';
         row.insertCell().textContent = student.learned.length + ' 词';
       }
       if (reopenedStudent) studentDetail(reopenedStudent, detail, reopenedTrigger, item, false);
     }
     search.input.addEventListener('input', () => draw(false));
     filter.addEventListener('change', () => draw(false));
+    sortSelect.addEventListener('change', () => draw(false));
     draw(true);
-    section.append(totals, controls, count, table, detail);
+    section.append(controls, count, table, detail);
+    return section;
+  }
+
+  function mistakesReport(mistakes) {
+    const section = make('section', null, 'glass classroom-panel');
+    section.append(make('h2', '班级高频错词'));
+    if (!mistakes.length) {
+      section.append(make('p', '暂无错词记录。学生完成拼读或拼写练习后，这里会汇总高频错词。', 'muted'));
+      return section;
+    }
+    const table = make('table', null, 'classroom-table');
+    const head = table.createTHead().insertRow();
+    for (const label of ['词汇', '单元', '错答次数', '首答错误率']) {
+      const th = make('th', label);
+      th.scope = 'col';
+      head.append(th);
+    }
+    const body = table.createTBody();
+    for (const entry of mistakes) {
+      const row = body.insertRow();
+      row.insertCell().append(make('strong', entry.english), make('div', entry.chinese, 'muted study-hint'));
+      row.insertCell().textContent = entry.unit;
+      row.insertCell().textContent = entry.wrong + ' 次';
+      row.insertCell().textContent = entry.errorRate + '%';
+    }
+    section.append(table);
     return section;
   }
 
@@ -781,25 +951,59 @@
     title.append(titleWrap, headerActions);
 
     const message = status();
-    const invitation = inviteLink(item);
-    const manage = manageClassPanel(item);
     if (!silent) {
-      main.replaceChildren(title, invitation, manage, message);
+      main.replaceChildren(title, message);
       label.focus({ preventScroll: true });
     }
     try {
-      const [{ students, syncedAt }, assignments] = await Promise.all([
+      const [{ students, mistakes = [], syncedAt }, assignments] = await Promise.all([
         request(`classes/${item.code}/students`), request(`classes/${item.code}/tasks`),
       ]);
       if (ownRevision !== revision) return;
       message.textContent = '';
       syncMeta.textContent = `上次更新 ${formatSyncTime(syncedAt)}`;
-      const daily = roster(students, item);
-      const nodes = [title];
-      if (students.length) nodes.push(daily, invitation);
-      else nodes.push(invitation, daily);
-      nodes.push(manage, assignmentPanel(item, { ...assignments, students: students.length }), overview(students), ranking(students), sentenceReport(students));
-      main.replaceChildren(...nodes);
+
+      const tabBar = make('div', null, 'study-actions classroom-tabs');
+      tabBar.setAttribute('role', 'group');
+      tabBar.setAttribute('aria-label', '班级功能视图');
+      const tabBody = make('div', null, 'classroom-tab-body');
+
+      const tabDefs = [
+        ['overview', '总览'],
+        ['students', `学生 (${students.length})`],
+        ['tasks', `作业 (${(assignments.tasks || []).length})`],
+        ['analytics', '分析'],
+      ];
+
+      function drawTab(nextTab) {
+        viewState.tab = nextTab;
+        for (const btn of tabBar.children) {
+          btn.setAttribute('aria-pressed', String(btn.dataset.tab === nextTab));
+        }
+        if (nextTab === 'overview') {
+          tabBody.replaceChildren(
+            overview(students),
+            todaySummaryPanel(students, () => drawTab('students')),
+            inviteLink(item),
+            manageClassPanel(item),
+          );
+        } else if (nextTab === 'students') {
+          tabBody.replaceChildren(roster(students, item));
+        } else if (nextTab === 'tasks') {
+          tabBody.replaceChildren(assignmentPanel(item, { ...assignments, students: students.length }));
+        } else {
+          tabBody.replaceChildren(mistakesReport(mistakes), ranking(students), sentenceReport(students));
+        }
+      }
+
+      for (const [key, text] of tabDefs) {
+        const tabButton = button(text, () => drawTab(key));
+        tabButton.dataset.tab = key;
+        tabBar.append(tabButton);
+      }
+
+      main.replaceChildren(title, tabBar, tabBody);
+      drawTab(viewState.tab);
       startAutoRefresh();
     } catch (error) {
       if (ownRevision !== revision) return;

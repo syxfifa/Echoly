@@ -20,6 +20,16 @@
 .classroom-danger { color: #8c2f23; border-color: #c98c82; }
 .classroom-danger-primary { background: #9c3324; border-color: #7d2519; color: #fff; }
 .classroom-dialog > * + * { margin-top: 12px; }
+.classroom-tabs { margin-bottom: 14px; }
+.classroom-panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.classroom-panel-head h2 { margin-bottom: 0; }
+.classroom-word-picker { display: grid; gap: 8px; }
+.classroom-word-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 6px 10px;
+  max-height: 220px; overflow-y: auto; padding: 10px; border: 1px dashed var(--line); border-radius: 10px; background: var(--solid);
+}
+.classroom-word-option { font-size: .88rem; }
+.classroom-task-note { padding: 7px 10px; border-radius: 8px; background: var(--wash); font-size: .9rem; }
 .classroom-toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
 .classroom-toolbar label { flex: 1 1 230px; max-width: none; }
 .classroom-toolbar input { text-overflow: ellipsis; }
