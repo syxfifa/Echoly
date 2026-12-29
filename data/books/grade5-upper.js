@@ -1,0 +1,2170 @@
+'use strict';
+
+globalThis.EcholyBooks?.register({
+  "id": "grade5-upper",
+  "title": "五年级英语上册",
+  "edition": "2024 新课标版",
+  "source": "外研社版（2024新课标）五年级英语上册 Words and expressions",
+  "units": [
+    {
+      "id": "U1",
+      "group": "U1",
+      "firstDay": 1,
+      "lastDay": 7,
+      "title": "Unit 1",
+      "titleZh": "健康饮食"
+    },
+    {
+      "id": "U2",
+      "group": "U2",
+      "firstDay": 1,
+      "lastDay": 4,
+      "title": "Unit 2",
+      "titleZh": "环保与回收"
+    },
+    {
+      "id": "U3",
+      "group": "U3",
+      "firstDay": 1,
+      "lastDay": 3,
+      "title": "Unit 3",
+      "titleZh": "友谊与沟通"
+    },
+    {
+      "id": "U4",
+      "group": "U4",
+      "firstDay": 1,
+      "lastDay": 5,
+      "title": "Unit 4",
+      "titleZh": "目标与锻炼"
+    },
+    {
+      "id": "U5",
+      "group": "U5",
+      "firstDay": 1,
+      "lastDay": 3,
+      "title": "Unit 5",
+      "titleZh": "未来生活"
+    },
+    {
+      "id": "U6",
+      "group": "U6",
+      "firstDay": 1,
+      "lastDay": 2,
+      "title": "Unit 6",
+      "titleZh": "节日与庆祝"
+    }
+  ],
+  "entries": [
+    {
+      "id": 1,
+      "unit": "U1",
+      "day": 1,
+      "english": "plate",
+      "chinese": "盘，碟",
+      "syllables": "plate",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "pl",
+        "a",
+        "t",
+        "e"
+      ],
+      "related": [],
+      "audio": "plate-3b56c3.mp3"
+    },
+    {
+      "id": 2,
+      "unit": "U1",
+      "day": 1,
+      "english": "group",
+      "chinese": "群体",
+      "syllables": "group",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "gr",
+        "ou",
+        "p"
+      ],
+      "related": [],
+      "audio": "group-ad936f.mp3"
+    },
+    {
+      "id": 3,
+      "unit": "U1",
+      "day": 1,
+      "english": "food group",
+      "chinese": "食物类别",
+      "syllables": "food-group",
+      "isPhrase": true,
+      "example": "",
+      "phonics": [
+        "f",
+        "oo",
+        "d",
+        " ",
+        "gr",
+        "ou",
+        "p"
+      ],
+      "related": [],
+      "audio": "food-group-a0fd35.mp3"
+    },
+    {
+      "id": 4,
+      "unit": "U1",
+      "day": 1,
+      "english": "candy",
+      "chinese": "糖果",
+      "syllables": "can · dy",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "c",
+        "a",
+        "n",
+        "d",
+        "y"
+      ],
+      "related": [],
+      "audio": "candy-4d1608.mp3"
+    },
+    {
+      "id": 5,
+      "unit": "U1",
+      "day": 1,
+      "english": "chocolate",
+      "chinese": "巧克力，朱古力",
+      "syllables": "cho · co · late",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "ch",
+        "o",
+        "c",
+        "o",
+        "l",
+        "a",
+        "t",
+        "e"
+      ],
+      "related": [],
+      "audio": "chocolate-7499ac.mp3"
+    },
+    {
+      "id": 6,
+      "unit": "U1",
+      "day": 2,
+      "english": "cola",
+      "chinese": "可乐",
+      "syllables": "co · la",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "c",
+        "o",
+        "l",
+        "a"
+      ],
+      "related": [],
+      "audio": "cola-42be22.mp3"
+    },
+    {
+      "id": 7,
+      "unit": "U1",
+      "day": 2,
+      "english": "chips",
+      "chinese": "炸薯条",
+      "syllables": "chips",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "ch",
+        "i",
+        "p",
+        "s"
+      ],
+      "related": [],
+      "audio": "chips-d9705d.mp3"
+    },
+    {
+      "id": 8,
+      "unit": "U1",
+      "day": 2,
+      "english": "soup",
+      "chinese": "汤",
+      "syllables": "soup",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "s",
+        "ou",
+        "p"
+      ],
+      "related": [],
+      "audio": "soup-9014fa.mp3"
+    },
+    {
+      "id": 9,
+      "unit": "U1",
+      "day": 2,
+      "english": "potato",
+      "chinese": "马铃薯，土豆",
+      "syllables": "po · ta · to",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "p",
+        "o",
+        "t",
+        "a",
+        "t",
+        "o"
+      ],
+      "related": [],
+      "audio": "potato-e91c25.mp3"
+    },
+    {
+      "id": 10,
+      "unit": "U1",
+      "day": 2,
+      "english": "choose",
+      "chinese": "挑选，选择",
+      "syllables": "choose",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "ch",
+        "oo",
+        "s",
+        "e"
+      ],
+      "related": [],
+      "audio": "choose-725fed.mp3"
+    },
+    {
+      "id": 11,
+      "unit": "U1",
+      "day": 3,
+      "english": "letter",
+      "chinese": "信，函",
+      "syllables": "let · ter",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "l",
+        "e",
+        "tt",
+        "er"
+      ],
+      "related": [],
+      "audio": "letter-f80105.mp3"
+    },
+    {
+      "id": 12,
+      "unit": "U1",
+      "day": 3,
+      "english": "stomach",
+      "chinese": "胃",
+      "syllables": "sto · mach",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "st",
+        "o",
+        "m",
+        "a",
+        "ch"
+      ],
+      "related": [],
+      "audio": "stomach-d5a0d9.mp3"
+    },
+    {
+      "id": 13,
+      "unit": "U1",
+      "day": 3,
+      "english": "enough",
+      "chinese": "足够",
+      "syllables": "e · nough",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "e",
+        "n",
+        "ou",
+        "gh"
+      ],
+      "related": [],
+      "audio": "enough-6f6465.mp3"
+    },
+    {
+      "id": 14,
+      "unit": "U1",
+      "day": 3,
+      "english": "that's enough",
+      "chinese": "够了",
+      "syllables": "that's-e · nough",
+      "isPhrase": true,
+      "example": "",
+      "phonics": [
+        "th",
+        "a",
+        "t",
+        "'",
+        "s",
+        " ",
+        "e",
+        "n",
+        "ou",
+        "gh"
+      ],
+      "related": [],
+      "audio": "that-s-enough-08a6aa.mp3"
+    },
+    {
+      "id": 15,
+      "unit": "U1",
+      "day": 3,
+      "english": "bad",
+      "chinese": "不好的，糟糕的，坏的",
+      "syllables": "bad",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "b",
+        "a",
+        "d"
+      ],
+      "related": [],
+      "audio": "bad-2f05d4.mp3"
+    },
+    {
+      "id": 16,
+      "unit": "U1",
+      "day": 4,
+      "english": "bread",
+      "chinese": "面包",
+      "syllables": "bread",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "br",
+        "ea",
+        "d"
+      ],
+      "related": [],
+      "audio": "bread-985604.mp3"
+    },
+    {
+      "id": 17,
+      "unit": "U1",
+      "day": 4,
+      "english": "a few",
+      "chinese": "一些，几个",
+      "syllables": "a-few",
+      "isPhrase": true,
+      "example": "",
+      "phonics": [
+        "a",
+        " ",
+        "f",
+        "ew"
+      ],
+      "related": [],
+      "audio": "a-few-90290a.mp3"
+    },
+    {
+      "id": 18,
+      "unit": "U1",
+      "day": 4,
+      "english": "biscuit",
+      "chinese": "饼干",
+      "syllables": "bis · cuit",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "b",
+        "i",
+        "s",
+        "c",
+        "ui",
+        "t"
+      ],
+      "related": [],
+      "audio": "biscuit-660f2d.mp3"
+    },
+    {
+      "id": 19,
+      "unit": "U1",
+      "day": 4,
+      "english": "heavy",
+      "chinese": "沉重的",
+      "syllables": "hea · vy",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "h",
+        "ea",
+        "v",
+        "y"
+      ],
+      "related": [],
+      "audio": "heavy-22d592.mp3"
+    },
+    {
+      "id": 20,
+      "unit": "U1",
+      "day": 4,
+      "english": "sleepy",
+      "chinese": "困倦的，瞌睡的",
+      "syllables": "slee · py",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "sl",
+        "ee",
+        "p",
+        "y"
+      ],
+      "related": [],
+      "audio": "sleepy-e74ca1.mp3"
+    },
+    {
+      "id": 21,
+      "unit": "U1",
+      "day": 5,
+      "english": "always",
+      "chinese": "总是，一直",
+      "syllables": "al · ways",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "a",
+        "l",
+        "w",
+        "ay",
+        "s"
+      ],
+      "related": [],
+      "audio": "always-9cdc6c.mp3"
+    },
+    {
+      "id": 22,
+      "unit": "U1",
+      "day": 5,
+      "english": "change",
+      "chinese": "变化，改变",
+      "syllables": "change",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "ch",
+        "a",
+        "n",
+        "g",
+        "e"
+      ],
+      "related": [],
+      "audio": "change-12ea12.mp3"
+    },
+    {
+      "id": 23,
+      "unit": "U1",
+      "day": 5,
+      "english": "healthy",
+      "chinese": "健康的；有益健康的",
+      "syllables": "heal · thy",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "h",
+        "ea",
+        "l",
+        "th",
+        "y"
+      ],
+      "related": [],
+      "audio": "healthy-87695f.mp3"
+    },
+    {
+      "id": 24,
+      "unit": "U1",
+      "day": 5,
+      "english": "problem",
+      "chinese": "问题，难题；困难",
+      "syllables": "prob · lem",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "pr",
+        "o",
+        "b",
+        "l",
+        "e",
+        "m"
+      ],
+      "related": [],
+      "audio": "problem-47a493.mp3"
+    },
+    {
+      "id": 25,
+      "unit": "U1",
+      "day": 5,
+      "english": "slow",
+      "chinese": "慢下来；缓慢的",
+      "syllables": "slow",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "sl",
+        "ow"
+      ],
+      "related": [],
+      "audio": "slow-5e0cf7.mp3"
+    },
+    {
+      "id": 26,
+      "unit": "U1",
+      "day": 6,
+      "english": "whoa",
+      "chinese": "冷静，慢些",
+      "syllables": "whoa",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "wh",
+        "oa"
+      ],
+      "related": [],
+      "audio": "whoa-ecbc6c.mp3"
+    },
+    {
+      "id": 27,
+      "unit": "U1",
+      "day": 6,
+      "english": "oats",
+      "chinese": "燕麦",
+      "syllables": "oats",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "oa",
+        "t",
+        "s"
+      ],
+      "related": [],
+      "audio": "oats-e39241.mp3"
+    },
+    {
+      "id": 28,
+      "unit": "U1",
+      "day": 6,
+      "english": "nut",
+      "chinese": "坚果；果仁",
+      "syllables": "nut",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "n",
+        "u",
+        "t"
+      ],
+      "related": [],
+      "audio": "nut-7dfd89.mp3"
+    },
+    {
+      "id": 29,
+      "unit": "U1",
+      "day": 6,
+      "english": "bar",
+      "chinese": "块，条，棒，根",
+      "syllables": "bar",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "b",
+        "ar"
+      ],
+      "related": [],
+      "audio": "bar-fcde2b.mp3"
+    },
+    {
+      "id": 30,
+      "unit": "U1",
+      "day": 7,
+      "english": "teaspoon",
+      "chinese": "茶匙；一茶匙之量",
+      "syllables": "tea · spoon",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "t",
+        "ea",
+        "sp",
+        "oo",
+        "n"
+      ],
+      "related": [],
+      "audio": "teaspoon-78c587.mp3"
+    },
+    {
+      "id": 31,
+      "unit": "U1",
+      "day": 7,
+      "english": "sugar",
+      "chinese": "糖",
+      "syllables": "su · gar",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "s",
+        "u",
+        "g",
+        "ar"
+      ],
+      "related": [],
+      "audio": "sugar-cc767f.mp3"
+    },
+    {
+      "id": 32,
+      "unit": "U1",
+      "day": 7,
+      "english": "bottle",
+      "chinese": "瓶子；一瓶之量",
+      "syllables": "bot · tle",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "b",
+        "o",
+        "tt",
+        "le"
+      ],
+      "related": [],
+      "audio": "bottle-7def9c.mp3"
+    },
+    {
+      "id": 33,
+      "unit": "U1",
+      "day": 7,
+      "english": "oil",
+      "chinese": "植物油，动物油",
+      "syllables": "oil",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "oi",
+        "l"
+      ],
+      "related": [],
+      "audio": "oil-ab7902.mp3"
+    },
+    {
+      "id": 34,
+      "unit": "U1",
+      "day": 7,
+      "english": "snack",
+      "chinese": "小吃，点心",
+      "syllables": "snack",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "sn",
+        "a",
+        "ck"
+      ],
+      "related": [],
+      "audio": "snack-ff488a.mp3"
+    },
+    {
+      "id": 35,
+      "unit": "U2",
+      "day": 1,
+      "english": "waste",
+      "chinese": "废料，废弃物",
+      "syllables": "waste",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "w",
+        "a",
+        "st",
+        "e"
+      ],
+      "related": [],
+      "audio": "waste-0bb5e9.mp3"
+    },
+    {
+      "id": 36,
+      "unit": "U2",
+      "day": 1,
+      "english": "plastic",
+      "chinese": "塑料制的；塑料",
+      "syllables": "plas · tic",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "pl",
+        "a",
+        "s",
+        "t",
+        "i",
+        "c"
+      ],
+      "related": [],
+      "audio": "plastic-72f7c8.mp3"
+    },
+    {
+      "id": 37,
+      "unit": "U2",
+      "day": 1,
+      "english": "throw",
+      "chinese": "扔",
+      "syllables": "throw",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "thr",
+        "ow"
+      ],
+      "related": [],
+      "audio": "throw-7b0456.mp3"
+    },
+    {
+      "id": 38,
+      "unit": "U2",
+      "day": 1,
+      "english": "useful",
+      "chinese": "有用的，有益的",
+      "syllables": "use · ful",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "u",
+        "s",
+        "e",
+        "f",
+        "u",
+        "l"
+      ],
+      "related": [],
+      "audio": "useful-a62ed7.mp3"
+    },
+    {
+      "id": 39,
+      "unit": "U2",
+      "day": 1,
+      "english": "Yours",
+      "chinese": "（用于书信结尾）你真挚的",
+      "syllables": "Yours",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "Y",
+        "our",
+        "s"
+      ],
+      "related": [],
+      "audio": "yours-54b26f.mp3"
+    },
+    {
+      "id": 40,
+      "unit": "U2",
+      "day": 2,
+      "english": "recycle",
+      "chinese": "再利用，回收利用",
+      "syllables": "re · cy · cle",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "r",
+        "e",
+        "c",
+        "y",
+        "c",
+        "le"
+      ],
+      "related": [],
+      "audio": "recycle-ef5988.mp3"
+    },
+    {
+      "id": 41,
+      "unit": "U2",
+      "day": 2,
+      "english": "each",
+      "chinese": "每个，各",
+      "syllables": "each",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "ea",
+        "ch"
+      ],
+      "related": [],
+      "audio": "each-bec168.mp3"
+    },
+    {
+      "id": 42,
+      "unit": "U2",
+      "day": 2,
+      "english": "over",
+      "chinese": "大于，高于，超出",
+      "syllables": "o · ver",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "o",
+        "v",
+        "er"
+      ],
+      "related": [],
+      "audio": "over-5fb6a4.mp3"
+    },
+    {
+      "id": 43,
+      "unit": "U2",
+      "day": 2,
+      "english": "metal",
+      "chinese": "金属",
+      "syllables": "me · tal",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "m",
+        "e",
+        "t",
+        "a",
+        "l"
+      ],
+      "related": [],
+      "audio": "metal-03ecab.mp3"
+    },
+    {
+      "id": 44,
+      "unit": "U2",
+      "day": 2,
+      "english": "into",
+      "chinese": "（表示状态的改变）；进入，到……里面",
+      "syllables": "in · to",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "i",
+        "n",
+        "t",
+        "o"
+      ],
+      "related": [],
+      "audio": "into-6b847a.mp3"
+    },
+    {
+      "id": 45,
+      "unit": "U2",
+      "day": 3,
+      "english": "turn into",
+      "chinese": "变成",
+      "syllables": "turn-in · to",
+      "isPhrase": true,
+      "example": "",
+      "phonics": [
+        "t",
+        "ur",
+        "n",
+        " ",
+        "i",
+        "n",
+        "t",
+        "o"
+      ],
+      "related": [],
+      "audio": "turn-into-7c56ca.mp3"
+    },
+    {
+      "id": 46,
+      "unit": "U2",
+      "day": 3,
+      "english": "newspaper",
+      "chinese": "报纸",
+      "syllables": "news · pa · per",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "n",
+        "ew",
+        "s",
+        "p",
+        "a",
+        "p",
+        "er"
+      ],
+      "related": [],
+      "audio": "newspaper-f29c45.mp3"
+    },
+    {
+      "id": 47,
+      "unit": "U2",
+      "day": 3,
+      "english": "flat",
+      "chinese": "平的",
+      "syllables": "flat",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "fl",
+        "a",
+        "t"
+      ],
+      "related": [],
+      "audio": "flat-5dc27a.mp3"
+    },
+    {
+      "id": 48,
+      "unit": "U2",
+      "day": 3,
+      "english": "beginning",
+      "chinese": "开始，开端，起点",
+      "syllables": "be · gin · ning",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "b",
+        "e",
+        "g",
+        "i",
+        "nn",
+        "i",
+        "ng"
+      ],
+      "related": [],
+      "audio": "beginning-409539.mp3"
+    },
+    {
+      "id": 49,
+      "unit": "U2",
+      "day": 3,
+      "english": "off",
+      "chinese": "从（某物）上移开",
+      "syllables": "off",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "o",
+        "ff"
+      ],
+      "related": [],
+      "audio": "off-b4dc66.mp3"
+    },
+    {
+      "id": 50,
+      "unit": "U2",
+      "day": 4,
+      "english": "take off",
+      "chinese": "拿掉；移去",
+      "syllables": "take-off",
+      "isPhrase": true,
+      "example": "",
+      "phonics": [
+        "t",
+        "a",
+        "k",
+        "e",
+        " ",
+        "o",
+        "ff"
+      ],
+      "related": [],
+      "audio": "take-off-9f2bc7.mp3"
+    },
+    {
+      "id": 51,
+      "unit": "U2",
+      "day": 4,
+      "english": "seat",
+      "chinese": "座，座位",
+      "syllables": "seat",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "s",
+        "ea",
+        "t"
+      ],
+      "related": [],
+      "audio": "seat-5d2c13.mp3"
+    },
+    {
+      "id": 52,
+      "unit": "U2",
+      "day": 4,
+      "english": "land",
+      "chinese": "陆地",
+      "syllables": "land",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "l",
+        "a",
+        "n",
+        "d"
+      ],
+      "related": [],
+      "audio": "land-90eae6.mp3"
+    },
+    {
+      "id": 53,
+      "unit": "U2",
+      "day": 4,
+      "english": "shop",
+      "chinese": "商店",
+      "syllables": "shop",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "sh",
+        "o",
+        "p"
+      ],
+      "related": [],
+      "audio": "shop-8d9001.mp3"
+    },
+    {
+      "id": 54,
+      "unit": "U3",
+      "day": 1,
+      "english": "friendship",
+      "chinese": "友谊，朋友关系",
+      "syllables": "friend · ship",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "fr",
+        "ie",
+        "n",
+        "d",
+        "sh",
+        "i",
+        "p"
+      ],
+      "related": [],
+      "audio": "friendship-4b529a.mp3"
+    },
+    {
+      "id": 55,
+      "unit": "U3",
+      "day": 1,
+      "english": "unhappy",
+      "chinese": "伤心的，难过的，不开心的",
+      "syllables": "un · hap · py",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "u",
+        "n",
+        "h",
+        "a",
+        "pp",
+        "y"
+      ],
+      "related": [],
+      "audio": "unhappy-2e95d0.mp3"
+    },
+    {
+      "id": 56,
+      "unit": "U3",
+      "day": 1,
+      "english": "both",
+      "chinese": "两个都",
+      "syllables": "both",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "b",
+        "o",
+        "th"
+      ],
+      "related": [],
+      "audio": "both-ff7772.mp3"
+    },
+    {
+      "id": 57,
+      "unit": "U3",
+      "day": 1,
+      "english": "funny",
+      "chinese": "有趣的",
+      "syllables": "fun · ny",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "f",
+        "u",
+        "nn",
+        "y"
+      ],
+      "related": [],
+      "audio": "funny-b22d1d.mp3"
+    },
+    {
+      "id": 58,
+      "unit": "U3",
+      "day": 1,
+      "english": "musical",
+      "chinese": "擅长音乐的；对音乐感兴趣的",
+      "syllables": "mu · si · cal",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "m",
+        "u",
+        "s",
+        "i",
+        "c",
+        "a",
+        "l"
+      ],
+      "related": [],
+      "audio": "musical-70de0f.mp3"
+    },
+    {
+      "id": 59,
+      "unit": "U3",
+      "day": 2,
+      "english": "er",
+      "chinese": "喂，哦",
+      "syllables": "er",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "er"
+      ],
+      "related": [],
+      "audio": "er-cc7e44.mp3"
+    },
+    {
+      "id": 60,
+      "unit": "U3",
+      "day": 2,
+      "english": "rabbit",
+      "chinese": "兔",
+      "syllables": "rab · bit",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "r",
+        "a",
+        "bb",
+        "i",
+        "t"
+      ],
+      "related": [],
+      "audio": "rabbit-d37d96.mp3"
+    },
+    {
+      "id": 61,
+      "unit": "U3",
+      "day": 2,
+      "english": "key",
+      "chinese": "关键",
+      "syllables": "key",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "k",
+        "ey"
+      ],
+      "related": [],
+      "audio": "key-2c70e1.mp3"
+    },
+    {
+      "id": 62,
+      "unit": "U3",
+      "day": 2,
+      "english": "parent",
+      "chinese": "父，母",
+      "syllables": "pa · rent",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "p",
+        "ar",
+        "e",
+        "n",
+        "t"
+      ],
+      "related": [],
+      "audio": "parent-e47125.mp3"
+    },
+    {
+      "id": 63,
+      "unit": "U3",
+      "day": 3,
+      "english": "tip",
+      "chinese": "窍门，忠告，建议",
+      "syllables": "tip",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "t",
+        "i",
+        "p"
+      ],
+      "related": [],
+      "audio": "tip-973801.mp3"
+    },
+    {
+      "id": 64,
+      "unit": "U3",
+      "day": 3,
+      "english": "similar",
+      "chinese": "相似的",
+      "syllables": "si · mi · lar",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "s",
+        "i",
+        "m",
+        "i",
+        "l",
+        "ar"
+      ],
+      "related": [],
+      "audio": "similar-00a9e0.mp3"
+    },
+    {
+      "id": 65,
+      "unit": "U3",
+      "day": 3,
+      "english": "plan",
+      "chinese": "计划",
+      "syllables": "plan",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "pl",
+        "a",
+        "n"
+      ],
+      "related": [],
+      "audio": "plan-64879f.mp3"
+    },
+    {
+      "id": 66,
+      "unit": "U3",
+      "day": 3,
+      "english": "openly",
+      "chinese": "坦诚地",
+      "syllables": "o · pen · ly",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "o",
+        "p",
+        "e",
+        "n",
+        "l",
+        "y"
+      ],
+      "related": [],
+      "audio": "openly-c51953.mp3"
+    },
+    {
+      "id": 67,
+      "unit": "U4",
+      "day": 1,
+      "english": "goal",
+      "chinese": "目标",
+      "syllables": "goal",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "g",
+        "oa",
+        "l"
+      ],
+      "related": [],
+      "audio": "goal-030452.mp3"
+    },
+    {
+      "id": 68,
+      "unit": "U4",
+      "day": 1,
+      "english": "drink",
+      "chinese": "喝",
+      "syllables": "drink",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "dr",
+        "i",
+        "n",
+        "k"
+      ],
+      "related": [],
+      "audio": "drink-218ae6.mp3"
+    },
+    {
+      "id": 69,
+      "unit": "U4",
+      "day": 1,
+      "english": "healthily",
+      "chinese": "健康地",
+      "syllables": "heal · thi · ly",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "h",
+        "ea",
+        "l",
+        "th",
+        "i",
+        "l",
+        "y"
+      ],
+      "related": [],
+      "audio": "healthily-705dc2.mp3"
+    },
+    {
+      "id": 70,
+      "unit": "U4",
+      "day": 1,
+      "english": "exercise",
+      "chinese": "运动，锻炼",
+      "syllables": "e · xer · cise",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "e",
+        "x",
+        "er",
+        "c",
+        "i",
+        "s",
+        "e"
+      ],
+      "related": [],
+      "audio": "exercise-f55101.mp3"
+    },
+    {
+      "id": 71,
+      "unit": "U4",
+      "day": 1,
+      "english": "survey",
+      "chinese": "调查",
+      "syllables": "sur · vey",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "s",
+        "ur",
+        "v",
+        "ey"
+      ],
+      "related": [],
+      "audio": "survey-811f2a.mp3"
+    },
+    {
+      "id": 72,
+      "unit": "U4",
+      "day": 2,
+      "english": "top",
+      "chinese": "最高的",
+      "syllables": "top",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "t",
+        "o",
+        "p"
+      ],
+      "related": [],
+      "audio": "top-287203.mp3"
+    },
+    {
+      "id": 73,
+      "unit": "U4",
+      "day": 2,
+      "english": "test",
+      "chinese": "测验，测试",
+      "syllables": "test",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "t",
+        "e",
+        "st"
+      ],
+      "related": [],
+      "audio": "test-9f86d0.mp3"
+    },
+    {
+      "id": 74,
+      "unit": "U4",
+      "day": 2,
+      "english": "October",
+      "chinese": "十月",
+      "syllables": "Oc · to · ber",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "O",
+        "c",
+        "t",
+        "o",
+        "b",
+        "er"
+      ],
+      "related": [],
+      "audio": "october-fdd791.mp3"
+    },
+    {
+      "id": 75,
+      "unit": "U4",
+      "day": 2,
+      "english": "complete",
+      "chinese": "使完整",
+      "syllables": "com · plete",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "c",
+        "o",
+        "m",
+        "pl",
+        "e",
+        "t",
+        "e"
+      ],
+      "related": [],
+      "audio": "complete-eebbf6.mp3"
+    },
+    {
+      "id": 76,
+      "unit": "U4",
+      "day": 2,
+      "english": "sentence",
+      "chinese": "句子",
+      "syllables": "sen · tence",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "s",
+        "e",
+        "n",
+        "t",
+        "e",
+        "n",
+        "c",
+        "e"
+      ],
+      "related": [],
+      "audio": "sentence-821119.mp3"
+    },
+    {
+      "id": 77,
+      "unit": "U4",
+      "day": 3,
+      "english": "November",
+      "chinese": "十一月",
+      "syllables": "No · vem · ber",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "N",
+        "o",
+        "v",
+        "e",
+        "m",
+        "b",
+        "er"
+      ],
+      "related": [],
+      "audio": "november-9de6fe.mp3"
+    },
+    {
+      "id": 78,
+      "unit": "U4",
+      "day": 3,
+      "english": "match",
+      "chinese": "体育比赛，竞赛",
+      "syllables": "match",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "m",
+        "a",
+        "tch"
+      ],
+      "related": [],
+      "audio": "match-4945a7.mp3"
+    },
+    {
+      "id": 79,
+      "unit": "U4",
+      "day": 3,
+      "english": "late",
+      "chinese": "迟到的",
+      "syllables": "late",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "l",
+        "a",
+        "t",
+        "e"
+      ],
+      "related": [],
+      "audio": "late-089001.mp3"
+    },
+    {
+      "id": 80,
+      "unit": "U4",
+      "day": 3,
+      "english": "be late for school",
+      "chinese": "上学迟到",
+      "syllables": "be-late-for-school",
+      "isPhrase": true,
+      "example": "",
+      "phonics": [
+        "b",
+        "e",
+        " ",
+        "l",
+        "a",
+        "t",
+        "e",
+        " ",
+        "f",
+        "or",
+        " ",
+        "sch",
+        "oo",
+        "l"
+      ],
+      "related": [],
+      "audio": "be-late-for-school-b3acf4.mp3"
+    },
+    {
+      "id": 81,
+      "unit": "U4",
+      "day": 3,
+      "english": "before",
+      "chinese": "在……以前",
+      "syllables": "be · fore",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "b",
+        "e",
+        "f",
+        "ore"
+      ],
+      "related": [],
+      "audio": "before-6db7d8.mp3"
+    },
+    {
+      "id": 82,
+      "unit": "U4",
+      "day": 4,
+      "english": "sell",
+      "chinese": "卖，出售",
+      "syllables": "sell",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "s",
+        "e",
+        "ll"
+      ],
+      "related": [],
+      "audio": "sell-c0f21d.mp3"
+    },
+    {
+      "id": 83,
+      "unit": "U4",
+      "day": 4,
+      "english": "buy",
+      "chinese": "买，购买",
+      "syllables": "buy",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "b",
+        "uy"
+      ],
+      "related": [],
+      "audio": "buy-e8197b.mp3"
+    },
+    {
+      "id": 84,
+      "unit": "U4",
+      "day": 4,
+      "english": "medicine",
+      "chinese": "药，药物",
+      "syllables": "me · di · cine",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "m",
+        "e",
+        "d",
+        "i",
+        "c",
+        "i",
+        "n",
+        "e"
+      ],
+      "related": [],
+      "audio": "medicine-a82ce8.mp3"
+    },
+    {
+      "id": 85,
+      "unit": "U4",
+      "day": 4,
+      "english": "hurry",
+      "chinese": "赶紧，匆忙（地走）",
+      "syllables": "hur · ry",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "h",
+        "u",
+        "rr",
+        "y"
+      ],
+      "related": [],
+      "audio": "hurry-f6002c.mp3"
+    },
+    {
+      "id": 86,
+      "unit": "U4",
+      "day": 4,
+      "english": "classroom",
+      "chinese": "教室，课堂",
+      "syllables": "class · room",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "cl",
+        "a",
+        "ss",
+        "r",
+        "oo",
+        "m"
+      ],
+      "related": [],
+      "audio": "classroom-83d82a.mp3"
+    },
+    {
+      "id": 87,
+      "unit": "U4",
+      "day": 5,
+      "english": "afraid",
+      "chinese": "害怕的，恐惧的",
+      "syllables": "a · fraid",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "a",
+        "fr",
+        "ai",
+        "d"
+      ],
+      "related": [],
+      "audio": "afraid-180366.mp3"
+    },
+    {
+      "id": 88,
+      "unit": "U4",
+      "day": 5,
+      "english": "set",
+      "chinese": "创造（纪录）",
+      "syllables": "set",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "s",
+        "e",
+        "t"
+      ],
+      "related": [],
+      "audio": "set-6ee0eb.mp3"
+    },
+    {
+      "id": 89,
+      "unit": "U4",
+      "day": 5,
+      "english": "record",
+      "chinese": "（尤指体育运动的）纪录",
+      "syllables": "re · cord",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "r",
+        "e",
+        "c",
+        "or",
+        "d"
+      ],
+      "related": [],
+      "audio": "record-70ce87.mp3"
+    },
+    {
+      "id": 90,
+      "unit": "U4",
+      "day": 5,
+      "english": "metre",
+      "chinese": "米",
+      "syllables": "me · tre",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "m",
+        "e",
+        "tr",
+        "e"
+      ],
+      "related": [],
+      "audio": "metre-b35ce4.mp3"
+    },
+    {
+      "id": 91,
+      "unit": "U5",
+      "day": 1,
+      "english": "future",
+      "chinese": "将来，未来",
+      "syllables": "fu · ture",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "f",
+        "u",
+        "t",
+        "ure"
+      ],
+      "related": [],
+      "audio": "future-ebb3de.mp3"
+    },
+    {
+      "id": 92,
+      "unit": "U5",
+      "day": 1,
+      "english": "moon",
+      "chinese": "月亮，月球",
+      "syllables": "moon",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "m",
+        "oo",
+        "n"
+      ],
+      "related": [],
+      "audio": "moon-9e78b4.mp3"
+    },
+    {
+      "id": 93,
+      "unit": "U5",
+      "day": 1,
+      "english": "drive",
+      "chinese": "开车，驾驶",
+      "syllables": "drive",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "dr",
+        "i",
+        "v",
+        "e"
+      ],
+      "related": [],
+      "audio": "drive-706252.mp3"
+    },
+    {
+      "id": 94,
+      "unit": "U5",
+      "day": 1,
+      "english": "pet",
+      "chinese": "宠物",
+      "syllables": "pet",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "p",
+        "e",
+        "t"
+      ],
+      "related": [],
+      "audio": "pet-bbba57.mp3"
+    },
+    {
+      "id": 95,
+      "unit": "U5",
+      "day": 1,
+      "english": "space",
+      "chinese": "太空",
+      "syllables": "space",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "sp",
+        "a",
+        "c",
+        "e"
+      ],
+      "related": [],
+      "audio": "space-3f49db.mp3"
+    },
+    {
+      "id": 96,
+      "unit": "U5",
+      "day": 2,
+      "english": "danger",
+      "chinese": "危险",
+      "syllables": "dan · ger",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "d",
+        "a",
+        "n",
+        "g",
+        "er"
+      ],
+      "related": [],
+      "audio": "danger-123fd6.mp3"
+    },
+    {
+      "id": 97,
+      "unit": "U5",
+      "day": 2,
+      "english": "glass",
+      "chinese": "玻璃",
+      "syllables": "glass",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "gl",
+        "a",
+        "ss"
+      ],
+      "related": [],
+      "audio": "glass-132a1a.mp3"
+    },
+    {
+      "id": 98,
+      "unit": "U5",
+      "day": 2,
+      "english": "celebrate",
+      "chinese": "庆祝",
+      "syllables": "ce · le · brate",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "c",
+        "e",
+        "l",
+        "e",
+        "br",
+        "a",
+        "t",
+        "e"
+      ],
+      "related": [],
+      "audio": "celebrate-9c457a.mp3"
+    },
+    {
+      "id": 99,
+      "unit": "U5",
+      "day": 2,
+      "english": "hundred",
+      "chinese": "一百",
+      "syllables": "hun · dred",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "h",
+        "u",
+        "n",
+        "dr",
+        "e",
+        "d"
+      ],
+      "related": [],
+      "audio": "hundred-97fe8a.mp3"
+    },
+    {
+      "id": 100,
+      "unit": "U5",
+      "day": 2,
+      "english": "pie",
+      "chinese": "馅饼，派",
+      "syllables": "pie",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "p",
+        "ie"
+      ],
+      "related": [],
+      "audio": "pie-558211.mp3"
+    },
+    {
+      "id": 101,
+      "unit": "U5",
+      "day": 3,
+      "english": "fries",
+      "chinese": "炸薯条",
+      "syllables": "fries",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "fr",
+        "ie",
+        "s"
+      ],
+      "related": [],
+      "audio": "fries-a1fce3.mp3"
+    },
+    {
+      "id": 102,
+      "unit": "U5",
+      "day": 3,
+      "english": "bright",
+      "chinese": "（前途）光明的；明亮的",
+      "syllables": "bright",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "br",
+        "i",
+        "gh",
+        "t"
+      ],
+      "related": [],
+      "audio": "bright-a87b3e.mp3"
+    },
+    {
+      "id": 103,
+      "unit": "U5",
+      "day": 3,
+      "english": "shape",
+      "chinese": "形，形状，外形",
+      "syllables": "shape",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "sh",
+        "a",
+        "p",
+        "e"
+      ],
+      "related": [],
+      "audio": "shape-f58940.mp3"
+    },
+    {
+      "id": 104,
+      "unit": "U5",
+      "day": 3,
+      "english": "pill",
+      "chinese": "药丸，药片",
+      "syllables": "pill",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "p",
+        "i",
+        "ll"
+      ],
+      "related": [],
+      "audio": "pill-e3127a.mp3"
+    },
+    {
+      "id": 105,
+      "unit": "U6",
+      "day": 1,
+      "english": "boat",
+      "chinese": "小船，小舟",
+      "syllables": "boat",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "b",
+        "oa",
+        "t"
+      ],
+      "related": [],
+      "audio": "boat-25cdb4.mp3"
+    },
+    {
+      "id": 106,
+      "unit": "U6",
+      "day": 1,
+      "english": "mooncake",
+      "chinese": "月饼",
+      "syllables": "moon · cake",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "m",
+        "oo",
+        "n",
+        "c",
+        "a",
+        "k",
+        "e"
+      ],
+      "related": [],
+      "audio": "mooncake-2bdf59.mp3"
+    },
+    {
+      "id": 107,
+      "unit": "U6",
+      "day": 1,
+      "english": "September",
+      "chinese": "九月",
+      "syllables": "Sep · tem · ber",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "S",
+        "e",
+        "p",
+        "t",
+        "e",
+        "m",
+        "b",
+        "er"
+      ],
+      "related": [],
+      "audio": "september-cd559e.mp3"
+    },
+    {
+      "id": 108,
+      "unit": "U6",
+      "day": 1,
+      "english": "zookeeper",
+      "chinese": "动物园饲养员",
+      "syllables": "zoo · kee · per",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "z",
+        "oo",
+        "k",
+        "ee",
+        "p",
+        "er"
+      ],
+      "related": [],
+      "audio": "zookeeper-456831.mp3"
+    },
+    {
+      "id": 109,
+      "unit": "U6",
+      "day": 1,
+      "english": "candle",
+      "chinese": "蜡烛",
+      "syllables": "can · dle",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "c",
+        "a",
+        "n",
+        "d",
+        "le"
+      ],
+      "related": [],
+      "audio": "candle-6fa599.mp3"
+    },
+    {
+      "id": 110,
+      "unit": "U6",
+      "day": 2,
+      "english": "merry",
+      "chinese": "快乐的",
+      "syllables": "mer · ry",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "m",
+        "e",
+        "rr",
+        "y"
+      ],
+      "related": [],
+      "audio": "merry-fc261a.mp3"
+    },
+    {
+      "id": 111,
+      "unit": "U6",
+      "day": 2,
+      "english": "Merry Christmas!",
+      "chinese": "圣诞快乐！",
+      "syllables": "Mer · ry-Christ · mas",
+      "isPhrase": true,
+      "example": "",
+      "phonics": [
+        "M",
+        "e",
+        "rr",
+        "y",
+        " ",
+        "Ch",
+        "r",
+        "i",
+        "s",
+        "t",
+        "m",
+        "a",
+        "s",
+        "!"
+      ],
+      "related": [],
+      "audio": "merry-christmas-4df616.mp3"
+    },
+    {
+      "id": 112,
+      "unit": "U6",
+      "day": 2,
+      "english": "celebration",
+      "chinese": "庆祝；庆祝活动",
+      "syllables": "ce · le · bra · tion",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "c",
+        "e",
+        "l",
+        "e",
+        "br",
+        "a",
+        "t",
+        "io",
+        "n"
+      ],
+      "related": [],
+      "audio": "celebration-5c7871.mp3"
+    },
+    {
+      "id": 113,
+      "unit": "U6",
+      "day": 2,
+      "english": "bell",
+      "chinese": "钟；铃",
+      "syllables": "bell",
+      "isPhrase": false,
+      "example": "",
+      "phonics": [
+        "b",
+        "e",
+        "ll"
+      ],
+      "related": [],
+      "audio": "bell-f68374.mp3"
+    }
+  ],
+  "sentences": []
+});
