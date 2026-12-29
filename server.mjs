@@ -27,7 +27,14 @@ for (const meta of bookCatalog.catalog) {
   if (!loadedBook) throw new Error(`Book ${meta.id} failed to register from ${meta.script}`);
   booksById.set(meta.id, loadedBook);
   bookFiles.push(meta.script);
-  if (meta.timingScript) bookFiles.push(meta.timingScript);
+  if (meta.timingScript) {
+    try {
+      await readFile(new URL(meta.timingScript, import.meta.url));
+      bookFiles.push(meta.timingScript);
+    } catch (error) {
+      if (meta.id === defaultBookId || error.code !== 'ENOENT') throw error;
+    }
+  }
   if (meta.audioIndex && meta.audioPack) {
     try {
       const index = JSON.parse(await readFile(new URL(meta.audioIndex, import.meta.url), 'utf8'));

@@ -320,14 +320,14 @@ export async function checkClassroom() {
     const booksResp = await request('/api/books');
     assert.equal(booksResp.content.defaultBookId, 'grade4-upper');
     assert.equal(booksResp.content.books.length, 8);
-    assert.equal(booksResp.content.books.filter((b) => b.status === 'ready').length, 1);
+    assert.equal(booksResp.content.books.filter((b) => b.status === 'ready').length, 2);
     const scopedAudio = await fetch(`${origin}/pronunciation/grade4-upper/run-fast-7a58d7.mp3`);
     assert.equal(scopedAudio.status, 200);
     assert.ok((await scopedAudio.arrayBuffer()).byteLength > 256);
 
-    await request('/api/classes', { payload: { name: '未上线教材班', bookId: 'grade3-upper' }, cookie: alpha, status: 400 });
-    const { content: tempClass } = await request('/api/classes', { payload: { name: '待删除班级', bookId: 'grade4-upper' }, cookie: alpha, status: 201 });
-    assert.equal(tempClass.bookId, 'grade4-upper');
+    await request('/api/classes', { payload: { name: '未上线教材班', bookId: 'grade5-upper' }, cookie: alpha, status: 400 });
+    const { content: tempClass } = await request('/api/classes', { payload: { name: '三年级一班', bookId: 'grade3-upper' }, cookie: alpha, status: 201 });
+    assert.equal(tempClass.bookId, 'grade3-upper');
     await request(`/api/classes/${tempClass.code}`, { method: 'DELETE', cookie: betaSession, status: 404 });
     await request(`/api/classes/${tempClass.code}`, { method: 'DELETE', cookie: alpha });
     assert.equal((await request('/api/classes', { cookie: alpha })).content.classes.length, 1);

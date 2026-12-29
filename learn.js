@@ -942,7 +942,7 @@
         : bank.find((item) => item.unit === practiceUnit && !record.has(activity, item.id, dateKey()));
     if (!entry) {
       content.append(node('p', task ? completed === task.items.length ? '这份作业已完成。' : '这份作业已截止。'
-        : retry ? '找不到这道错题。' : '本单元今天的练习已完成。可以选择其他单元。', 'muted'));
+        : retry ? '找不到这道错题。' : !bank.length ? '本册暂未录入连词成句题库，可先进行词汇与多题型练习。' : '本单元今天的练习已完成。可以选择其他单元。', 'muted'));
       if (task) content.append(actions(button('返回我的作业', () => show('tasks'), true), button('回到今日学习', () => show('today'))));
       else if (retry) content.append(actions(button('回到今日学习', () => show('today'))));
       else content.append(actions(button('再练错题', () => show('mistakes'))));

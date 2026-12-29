@@ -12,7 +12,7 @@
       title: '三年级英语上册',
       edition: '2024 新课标版',
       structure: 'Unit 1–6',
-      status: 'planned',
+      status: 'ready',
       script: 'data/books/grade3-upper.js',
       timingScript: 'data/audio/grade3-upper-timing.js',
       audioPack: 'data/audio/grade3-upper.pack',

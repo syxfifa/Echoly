@@ -271,8 +271,21 @@ const booksContext = {};
 runInNewContext(readFileSync(new URL('../data/books.js', import.meta.url), 'utf8'), booksContext);
 assert.equal(booksContext.ECHOLY_BOOKS.defaultBookId, 'grade4-upper');
 assert.equal(booksContext.ECHOLY_BOOKS.catalog.length, 8);
-assert.equal(booksContext.EcholyBooks.readyBooks().length, 1);
-assert.equal(booksContext.EcholyBooks.resolveBookId('grade3-upper'), 'grade4-upper');
+assert.equal(booksContext.EcholyBooks.readyBooks().length, 2);
+assert.equal(booksContext.EcholyBooks.resolveBookId('grade3-upper'), 'grade3-upper');
+assert.equal(booksContext.EcholyBooks.resolveBookId('grade5-upper'), 'grade4-upper');
+runInNewContext(readFileSync(new URL('../data/books/grade3-upper.js', import.meta.url), 'utf8'), booksContext);
+const g3u = booksContext.EcholyBooks.get('grade3-upper');
+assert.equal(g3u.units.length, 7);
+assert.equal(g3u.entries.length, 208);
+for (const entry of g3u.entries) {
+  for (const word of entry.english.split(/\s+/)) {
+    const cleaned = word.toLowerCase().replace(/^[^a-z0-9']+|[^a-z0-9']+$/g, '');
+    if (!cleaned) continue;
+    const parsed = context.EcholyPhonics.parts(cleaned, 'phonics')[0] || [];
+    assert.ok(parsed.some((part) => part.sound), `Missing phonics for grade3-upper word: ${cleaned}`);
+  }
+}
 const importDir = mkdtempSync(join(tmpdir(), 'echoly-import-'));
 try {
   const sampleCsv = join(importDir, 'sample.csv');
