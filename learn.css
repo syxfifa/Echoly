@@ -113,6 +113,29 @@
 .study-badges { list-style: none; padding: 0; }
 .study-badges li { display: flex; justify-content: space-between; align-items: center; gap: 7px; padding: 9px 0; border-bottom: 1px solid var(--line); }
 .study-badges .badge-earned { font-weight: 650; color: var(--accent); }
+.nav-text-short, .study-more-toggle { display: none; }
+.study-notice { margin-bottom: 15px; padding: 14px 18px; display: grid; gap: 10px; background: var(--apricot); color: var(--ink); }
+.study-notice-copy { font-size: .94rem; font-weight: 600; color: var(--ink); }
+.study-code-hidden { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.study-code-card { padding: 16px; border: 1px dashed var(--line); border-radius: 12px; background: var(--word); display: grid; gap: 10px; }
+.study-code-card h2 { font-size: 1.1rem; }
+.study-code-input { font-weight: 760 !important; font-size: 1.25rem !important; letter-spacing: .14em; font-variant-numeric: tabular-nums; }
+.study-duplicate-tag { padding: 8px 11px; border-radius: 8px; background: var(--apricot); color: var(--ink); font-size: .9rem; font-weight: 650; }
+.study-recovery-details summary { cursor: pointer; font-weight: 650; padding-block: 4px; }
+.study-tasks-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.study-tasks-toolbar [aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.study-task-list { list-style: none; padding: 0; margin: 0; }
+.study-task-item { display: grid; gap: 8px; padding-block: 14px; border-top: 1px dashed var(--line); }
+.study-task-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.study-task-head h2 { font-size: 1.06rem; }
+.study-task-badge {
+  display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px;
+  font-size: .82rem; font-weight: 700; border: 1px solid var(--line); background: var(--wash); color: var(--ink);
+}
+.study-task-badge[data-state="pending"] { background: var(--blue); }
+.study-task-badge[data-state="due-today"] { background: var(--apricot); }
+.study-task-badge[data-state="completed"] { background: var(--mint); }
+.study-task-badge[data-state="expired"] { color: var(--muted); }
 .study-layout .focus { grid-template-columns: minmax(0, 1fr) minmax(0, .83fr); }
 .study-layout .focus .word { white-space: normal; overflow-wrap: anywhere; }
 @media (min-width: 761px) and (max-width: 1000px) {

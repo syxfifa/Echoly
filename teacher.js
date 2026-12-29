@@ -252,6 +252,10 @@
     return section;
   }
 
+  function studentLabel(student) {
+    return student.code ? '学生码 ' + student.code : '档案 ' + student.id.slice(-6);
+  }
+
   function studentDetail(student, host, trigger) {
     const title = make('h2', student.name);
     title.tabIndex = -1;
@@ -267,7 +271,7 @@
     const learned = make('ul', null, 'classroom-words');
     for (const word of student.learned) learned.append(make('li', `${word.english} · ${word.chinese}`));
     host.replaceChildren(actions,
-      make('p', `档案 ${student.id.slice(-6)} · 首答正确率 ${student.correctRate === null ? '—' : student.correctRate + '%'} · 拼写 ${student.spelling} 题 · 连词成句 ${student.sentences} 题`, 'muted'),
+      make('p', `${studentLabel(student)} · 首答正确率 ${student.correctRate === null ? '—' : student.correctRate + '%'} · 拼写 ${student.spelling} 题 · 连词成句 ${student.sentences} 题`, 'muted'),
       make('p', `学习 ${student.minutes} 分钟 · 复习 ${student.reviews} 次 · 打卡 ${student.checkIns} 天 · 积分 ${student.points}`, 'muted'),
       make('h3', '单元进度'), units, make('h3', '已学词汇'),
       student.learned.length ? learned : make('p', '暂无已学词汇。', 'muted'));
@@ -311,7 +315,7 @@
     function draw() {
       const query = search.input.value.trim().toLowerCase();
       const matches = students.filter((student) => (!filter.value || student.todayStatus === filter.value)
-        && student.name.toLowerCase().includes(query));
+        && (student.name.toLowerCase().includes(query) || (student.code || '').toLowerCase().includes(query)));
       body.replaceChildren();
       detail.hidden = true;
       table.hidden = !matches.length;
@@ -319,7 +323,7 @@
       for (const student of matches) {
         const row = body.insertRow();
         const detailButton = button(student.name, () => studentDetail(student, detail, detailButton), 'link');
-        row.insertCell().append(detailButton, make('div', student.id.slice(-6), 'muted study-hint'));
+        row.insertCell().append(detailButton, make('div', studentLabel(student), 'muted study-hint'));
         row.insertCell().textContent = states[student.todayStatus] || '—';
         row.insertCell().textContent = student.due + ' 词';
         row.insertCell().textContent = student.learned.length + ' 词';
@@ -344,7 +348,7 @@
     const list = make('ol', null, 'classroom-ranking');
     for (const student of top) {
       const item = make('li');
-      item.append(make('span', student.name + ' · ' + student.id.slice(-6)),
+      item.append(make('span', student.name + ' · ' + (student.code || student.id.slice(-6))),
         make('strong', student.learned.length + ' 词'));
       list.append(item);
     }
@@ -370,7 +374,7 @@
     const body = table.createTBody();
     for (const student of entries.sort((a, b) => b.sentenceAttempts - a.sentenceAttempts)) {
       const row = body.insertRow();
-      row.insertCell().append(make('span', student.name), make('div', student.id.slice(-6), 'muted study-hint'));
+      row.insertCell().append(make('span', student.name), make('div', studentLabel(student), 'muted study-hint'));
       row.insertCell().textContent = student.sentenceAttempts + ' 题';
       row.insertCell().textContent = student.sentences + ' 题';
       row.insertCell().textContent = student.sentenceAttempts ? Math.round(student.sentenceCorrect / student.sentenceAttempts * 100) + '%' : '—';

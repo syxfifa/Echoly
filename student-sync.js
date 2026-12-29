@@ -4,32 +4,98 @@ function echolyDeviceKey(classCode, name) {
   return 'echoly:device:' + encodeURIComponent(classCode) + ':' + encodeURIComponent(name);
 }
 
-globalThis.restoreEcholyStudent = async function restoreEcholyStudent(store, classCode, name, deviceKey, progress) {
+function echolyStudentCodeKey(classCode, name) {
+  return 'echoly:student-code:' + encodeURIComponent(classCode) + ':' + encodeURIComponent(name);
+}
+
+function echolyDuplicateNameKey(classCode, name) {
+  return 'echoly:duplicate-name:' + encodeURIComponent(classCode) + ':' + encodeURIComponent(name);
+}
+
+function generateEcholyDeviceKey() {
+  return Array.from(crypto.getRandomValues(new Uint8Array(32)), (byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
+function normalizeEcholyStudentCode(value) {
+  return typeof value === 'string' ? value.trim().toUpperCase().replace(/[-\s]/g, '') : '';
+}
+
+function isEcholyStudentCode(value) {
+  return /^[2-9A-HJ-NP-Z]{8}$/.test(normalizeEcholyStudentCode(value));
+}
+
+globalThis.normalizeEcholyStudentCode = normalizeEcholyStudentCode;
+globalThis.isEcholyStudentCode = isEcholyStudentCode;
+globalThis.getEcholyStudentCode = (store, classCode, name) => (name ? store.get(echolyStudentCodeKey(classCode, name)) || '' : '');
+globalThis.hasEcholyDuplicateName = (store, classCode, name) => Boolean(name && store.get(echolyDuplicateNameKey(classCode, name)) === '1');
+
+globalThis.restoreEcholyStudent = async function restoreEcholyStudent(store, classCode, name, recoveryCode, progressOrFactory) {
+  const raw = typeof recoveryCode === 'string' ? recoveryCode.trim() : '';
+  const studentCode = isEcholyStudentCode(raw) ? normalizeEcholyStudentCode(raw) : '';
+  const legacyDeviceKey = !studentCode && /^[0-9a-f]{64}$/i.test(raw) ? raw.toLowerCase() : '';
+  if (!studentCode && !legacyDeviceKey) {
+    throw new Error('请输入 8 位学生码（不含数字 0、1 和字母 I、O），或旧版 64 位续学码。');
+  }
+  if (legacyDeviceKey && !name) {
+    throw new Error('使用旧版 64 位续学码恢复时，请先填写原来的姓名或昵称。');
+  }
+  const existingForInput = name ? store.get(echolyDeviceKey(classCode, name)) : '';
+  const deviceKey = legacyDeviceKey || (/^[0-9a-f]{64}$/.test(existingForInput || '') ? existingForInput : generateEcholyDeviceKey());
   const response = await fetch('api/student/sync', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ classCode, name, deviceKey, events: [], resume: true }),
+    body: JSON.stringify({
+      classCode, name: name || '', deviceKey,
+      ...(studentCode && { studentCode }),
+      events: [], resume: true,
+    }),
   });
-  if (!response.ok) throw new Error(response.status === 404 ? '续学码与当前档案不匹配，请核对昵称和班级。' : '暂时无法恢复，请检查连接。');
-  const { events, goal } = await response.json();
-  const key = echolyDeviceKey(classCode, name);
-  const storedKey = store.get(key);
-  if (storedKey && storedKey !== deviceKey && progress.events().length) {
-    throw new Error('此浏览器已用同名档案学习，请在新的浏览器档案中恢复。');
+  if (!response.ok) {
+    const failure = await response.json().catch(() => ({}));
+    if (response.status === 404) {
+      throw new Error(studentCode
+        ? (failure.error || '学生码无效，请核对班级和学生码后重试。')
+        : '续学码与当前档案不匹配，请核对昵称和班级。');
+    }
+    throw new Error(failure.error || '暂时无法恢复，请检查连接。');
   }
-  store.set(key, deviceKey);
+  const { name: serverName, studentCode: confirmedCode, events = [], goal, duplicateName } = await response.json();
+  const resolvedName = serverName || name;
+  const progress = typeof progressOrFactory === 'function' ? progressOrFactory(resolvedName) : progressOrFactory;
+  const keySlot = echolyDeviceKey(classCode, resolvedName);
+  const codeSlot = echolyStudentCodeKey(classCode, resolvedName);
+  const storedKey = store.get(keySlot);
+  const storedCode = store.get(codeSlot);
+  const effectiveCode = confirmedCode || studentCode;
+  if (progress.events().length) {
+    const codeConflict = Boolean(effectiveCode && storedCode && storedCode !== effectiveCode);
+    const keyConflict = studentCode
+      ? Boolean(!storedCode && storedKey && storedKey !== deviceKey)
+      : Boolean(storedKey && storedKey !== legacyDeviceKey);
+    if (codeConflict || keyConflict) {
+      throw new Error('此浏览器已用同名档案学习，请在新的浏览器档案中恢复。');
+    }
+  }
+  store.set(keySlot, studentCode ? (storedKey || deviceKey) : legacyDeviceKey);
+  if (effectiveCode) store.set(codeSlot, effectiveCode);
+  store.set(echolyDuplicateNameKey(classCode, resolvedName), duplicateName ? '1' : '');
   progress.merge(events);
   progress.mergeGoal(goal);
+  return { name: resolvedName, studentCode: effectiveCode || '', duplicateName: Boolean(duplicateName), progress };
 };
 
-globalThis.createEcholyStudentSync = function createEcholyStudentSync({ store, classCode, name, progress, setStatus, onMerge }) {
+globalThis.createEcholyStudentSync = function createEcholyStudentSync({ store, classCode, name, progress, setStatus, onMerge, onMeta }) {
   const sent = new Set();
   const key = echolyDeviceKey(classCode, name);
+  const codeKey = echolyStudentCodeKey(classCode, name);
+  const duplicateKey = echolyDuplicateNameKey(classCode, name);
   let deviceKey = store.get(key);
   if (!deviceKey) {
-    deviceKey = Array.from(crypto.getRandomValues(new Uint8Array(32)), (byte) => byte.toString(16).padStart(2, '0')).join('');
+    deviceKey = generateEcholyDeviceKey();
     store.set(key, deviceKey);
   }
+  let studentCode = store.get(codeKey) || '';
+  let duplicateName = store.get(duplicateKey) === '1';
   let registered = false;
   let className;
   let running = false;
@@ -56,11 +122,19 @@ globalThis.createEcholyStudentSync = function createEcholyStudentSync({ store, c
         const response = await fetch('api/student/sync', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ classCode, name, deviceKey, events, pull: getEvents, ...(goal && { goal }) }),
+          body: JSON.stringify({
+            classCode, name, deviceKey,
+            ...(studentCode && { studentCode }),
+            events, pull: getEvents,
+            ...(goal && { goal }),
+          }),
           signal: controller.signal,
         });
-        if (response.status === 404) {
-          setStatus('班级链接无效，学习记录仍保存在本机。');
+        if (response.status === 404 || response.status === 409) {
+          const failure = await response.json().catch(() => ({}));
+          setStatus(response.status === 409
+            ? (failure.error || '班级学习档案与当前昵称不匹配。')
+            : `${(failure.error || '班级链接无效').replace(/。$/, '')}，学习记录仍保存在本机。`);
           return;
         }
         if (!response.ok) throw new Error('Could not sync study progress.');
@@ -68,6 +142,18 @@ globalThis.createEcholyStudentSync = function createEcholyStudentSync({ store, c
         rejectedTasks ||= result.rejectedTasks === true;
         className = result.className;
         registered = true;
+        let metaChanged = false;
+        if (result.studentCode && result.studentCode !== studentCode) {
+          studentCode = result.studentCode;
+          store.set(codeKey, studentCode);
+          metaChanged = true;
+        }
+        const nextDuplicate = Boolean(result.duplicateName);
+        if (nextDuplicate !== duplicateName) {
+          duplicateName = nextDuplicate;
+          store.set(duplicateKey, duplicateName ? '1' : '');
+          metaChanged = true;
+        }
         for (const event of events) sent.add(EcholyProgress.eventKey(event));
         const goalChanged = progress.mergeGoal(result.goal);
         sentGoal = result.goal?.changedAt ?? goal?.changedAt;
@@ -75,6 +161,7 @@ globalThis.createEcholyStudentSync = function createEcholyStudentSync({ store, c
           for (const event of result.events) sent.add(EcholyProgress.eventKey(event));
           if (progress.merge(result.events) || goalChanged) onMerge?.();
         }
+        if (metaChanged) onMeta?.({ studentCode, duplicateName });
       }
       delay = 2000;
       if (!stopped) setStatus(rejectedTasks ? '学习进度已同步。有作业记录超出截止日期或不属于此任务。'
@@ -96,5 +183,11 @@ globalThis.createEcholyStudentSync = function createEcholyStudentSync({ store, c
     controller.abort();
   }
 
-  return { flush, stop, deviceKey, registered: () => registered, refresh() { pull = true; return flush(); } };
+  return {
+    flush, stop, deviceKey,
+    studentCode: () => studentCode,
+    duplicateName: () => duplicateName,
+    registered: () => registered,
+    refresh() { pull = true; return flush(); },
+  };
 };

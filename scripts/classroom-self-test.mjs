@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import { mkdtemp, readFile, rm, rmdir, writeFile } from 'node:fs/promises';
+import { webcrypto } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Readable } from 'node:stream';
+import { runInNewContext } from 'node:vm';
 import { createApp } from '../server.mjs';
 import { backup, restore } from './data.mjs';
 
@@ -194,6 +196,55 @@ export async function checkClassroom() {
     await stop();
     await start();
     assert.deepEqual((await request(publicPath)).content.task, task, 'Persist assignments through restart.');
+
+    const clientContext = {
+      crypto: webcrypto,
+      fetch: (url, options) => fetch(origin + '/' + String(url).replace(/^\/+/, ''), options),
+      setTimeout,
+      clearTimeout,
+      AbortController,
+    };
+    runInNewContext(await readFile(new URL('../progress.js', import.meta.url), 'utf8'), clientContext);
+    runInNewContext(await readFile(new URL('../student-sync.js', import.meta.url), 'utf8'), clientContext);
+    assert.equal(clientContext.normalizeEcholyStudentCode(' abcd-2345 '), 'ABCD2345');
+    assert.equal(clientContext.isEcholyStudentCode('abcd-2345'), true);
+    assert.equal(clientContext.isEcholyStudentCode('01IOABCD'), false);
+    const makeStore = () => {
+      const map = new Map();
+      return clientContext.EcholyProgress.storageFor({
+        localStorage: {
+          get length() { return map.size; },
+          key: (index) => [...map.keys()][index] ?? null,
+          getItem: (key) => map.get(key) ?? null,
+          setItem: (key, value) => map.set(key, value),
+        },
+      });
+    };
+    const newDeviceStore = makeStore();
+    const formattedCode = `${first.code.slice(0, 4).toLowerCase()}-${first.code.slice(4).toLowerCase()}`;
+    const restoredClient = await clientContext.restoreEcholyStudent(
+      newDeviceStore, classroom.code, '', formattedCode,
+      (resolvedName) => clientContext.EcholyProgress.open(newDeviceStore, 'grade4-upper', { classCode: classroom.code, name: resolvedName }),
+    );
+    assert.equal(restoredClient.name, first.name);
+    assert.equal(restoredClient.studentCode, first.code);
+    assert.equal(restoredClient.duplicateName, true);
+    assert.equal(restoredClient.progress.hasTask(task.id, task.items[0]), true);
+    assert.equal(clientContext.getEcholyStudentCode(newDeviceStore, classroom.code, restoredClient.name), first.code);
+    assert.equal(clientContext.hasEcholyDuplicateName(newDeviceStore, classroom.code, restoredClient.name), true);
+    let latestStatus = '';
+    const clientSync = clientContext.createEcholyStudentSync({
+      store: newDeviceStore, classCode: classroom.code, name: restoredClient.name, progress: restoredClient.progress,
+      setStatus(text) { latestStatus = text; },
+    });
+    restoredClient.progress.complete('learn', 3, '2026-12-04', 35);
+    await clientSync.flush();
+    clientSync.stop();
+    assert.match(latestStatus, /进度已同步/);
+    alpha = await login('alpha');
+    const afterClientSync = (await request(listing, { cookie: alpha })).content.students;
+    assert.equal(afterClientSync.length, 2, 'Syncing from a restored device must not create a duplicate student.');
+    assert.equal(afterClientSync.find((entry) => entry.id === first.id).learned.length, 3);
   } finally {
     await stop();
     for (const file of [dataPath, backupPath, invalidPath, priorStatePath]) {

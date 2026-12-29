@@ -14,8 +14,11 @@
   }
   const classCode = params.get('class')?.trim().slice(0, 32) || '';
   const invited = /^ec_[A-Za-z0-9_-]{22}$/.test(classCode);
-  const taskId = params.get('task');
-  const initialView = taskId ? 'assignment' : location.hash === '#selection' ? 'manual' : 'today';
+  let currentTaskId = params.get('task') || '';
+  const requestedView = params.get('view');
+  const initialView = currentTaskId ? 'assignment'
+    : requestedView === 'tasks' ? 'tasks'
+      : location.hash === '#selection' ? 'manual' : 'today';
   const profileKey = 'echoly:profile:' + encodeURIComponent(classCode);
   const byId = (id) => document.getElementById(id);
   const main = byId('study');
@@ -23,6 +26,8 @@
   const syncStatus = byId('sync-status');
   const navigation = byId('study-nav');
   const navButtons = [...navigation.querySelectorAll('[data-view]')];
+  const moreToggle = byId('study-more-toggle');
+  const moreLabel = moreToggle?.querySelector('.study-more-label');
   if (classCode) byId('study-catalog').href = 'index.html?' + new URLSearchParams({ class: classCode });
   const sentences = book.sentences.map((entry, index) => ({ ...entry, id: index + 1 }));
   let profile = store.get(profileKey);
@@ -35,13 +40,35 @@
   let updateRecoveryCode;
   let assignment;
   let loadingTask = false;
+  let taskFilter = 'all';
+  let taskList = { loading: false, loaded: false, error: '', className: '', today: '', tasks: [] };
   const personalKey = (name) => 'echoly:personal:' + encodeURIComponent(name);
+
+  function setMobileNavExpanded(expanded) {
+    navigation.dataset.expanded = String(expanded);
+    if (moreToggle) {
+      moreToggle.setAttribute('aria-expanded', String(expanded));
+      if (moreLabel) moreLabel.textContent = expanded ? '收起' : '更多';
+    }
+  }
+
+  function currentStudentCode() {
+    return classroomSync?.studentCode?.() || getEcholyStudentCode(store, classCode, profile);
+  }
+
+  function currentDuplicateName() {
+    return classroomSync?.duplicateName?.() || hasEcholyDuplicateName(store, classCode, profile);
+  }
+
+  function syncActive() {
+    return Boolean(profile && (invited || (!classCode && store.get(personalKey(profile)) === 'on')));
+  }
 
   function startSync() {
     classroomSync?.stop();
     classroomSync = null;
     syncStatus.textContent = profile ? (store.available ? '进度保存在本机。' : '当前浏览器无法保存进度。') : '';
-    if (!profile || (!invited && (classCode || store.get(personalKey(profile)) !== 'on'))) return;
+    if (!syncActive()) return;
     if (!/^https?:$/.test(location.protocol)) {
       syncStatus.textContent = '通过 Echoly 服务打开班级链接即可同步。';
       return;
@@ -52,9 +79,62 @@
         syncStatus.textContent = text;
         updateRecoveryCode?.();
       },
-      onMerge() { if (['today', 'today-report', 'assignment'].includes(activeView)) show(activeView, false); },
+      onMerge() {
+        if (['today', 'today-report', 'assignment', 'tasks'].includes(activeView)) show(activeView, false);
+      },
+      onMeta() {
+        updateRecoveryCode?.();
+        if (activeView === 'today') show('today', false);
+      },
     });
     classroomSync.flush();
+  }
+
+  function loadTaskList(force = false) {
+    if (!invited || taskList.loading || (taskList.loaded && !force)) return;
+    if (!/^https?:$/.test(location.protocol)) {
+      taskList = { ...taskList, loading: false, error: '请通过 Echoly 服务打开班级链接查看作业。' };
+      if (activeView === 'tasks') show('tasks', false);
+      return;
+    }
+    taskList = { ...taskList, loading: true, error: '' };
+    if (activeView === 'tasks') show('tasks', false);
+    fetch(`api/study-tasks/${classCode}`).then(async (result) => {
+      if (!result.ok) {
+        throw new Error(result.status === 404 ? '没有找到这个班级的作业，请向老师核对班级链接。' : '暂时无法读取班级作业。');
+      }
+      const data = await result.json();
+      taskList = {
+        loading: false, loaded: true, error: '',
+        className: data.className || '', today: data.today || dateKey(),
+        tasks: Array.isArray(data.tasks) ? data.tasks : [],
+      };
+      if (currentTaskId && !assignment) {
+        assignment = taskList.tasks.find((item) => item.id === currentTaskId) || null;
+      }
+      if (activeView === 'tasks' || activeView === 'today') show(activeView, false);
+    }).catch((error) => {
+      taskList = { ...taskList, loading: false, error: error.message || '暂时无法读取班级作业。' };
+      if (activeView === 'tasks') show('tasks', false);
+    });
+  }
+
+  function classifyTask(task, today) {
+    const completed = task.items.filter((id) => record.hasTask(task.id, id)).length;
+    const total = task.items.length;
+    const state = completed >= total ? 'completed' : today > task.due ? 'expired' : 'pending';
+    return { completed, total, state };
+  }
+
+  function openTask(task) {
+    currentTaskId = task.id;
+    assignment = task;
+    if (params.has('task')) {
+      const nextParams = new URLSearchParams(location.search);
+      nextParams.set('task', task.id);
+      history.replaceState(null, '', 'learn.html?' + nextParams);
+    }
+    show('assignment');
   }
 
   function node(tag, text, className) {
@@ -100,6 +180,38 @@
     return section;
   }
 
+  function duplicateNotice(includeProfileAction = false) {
+    if (!profile || !currentDuplicateName()) return null;
+    const code = currentStudentCode();
+    const box = node('section', null, 'glass study-notice');
+    box.setAttribute('role', 'status');
+    const text = code
+      ? `班级中有同名同学。请记好你的专属学生码 ${code}，换设备时凭学生码恢复，老师也会按学生码区分你们。`
+      : '班级中有同名同学。同步完成后会生成你的 8 位专属学生码，换设备时请凭学生码恢复。';
+    box.append(node('p', text, 'study-notice-copy'));
+    const controls = [];
+    let copyFeedback;
+    if (code) {
+      const hiddenField = node('input');
+      hiddenField.readOnly = true;
+      hiddenField.value = code;
+      hiddenField.className = 'study-code-hidden';
+      hiddenField.tabIndex = -1;
+      hiddenField.setAttribute('aria-hidden', 'true');
+      copyFeedback = status();
+      box.append(hiddenField);
+      controls.push(button('复制学生码', async () => {
+        copyFeedback.textContent = await copyEcholyField(hiddenField)
+          ? `学生码 ${code} 已复制。`
+          : `请记录学生码：${code}`;
+      }));
+    }
+    if (includeProfileAction) controls.push(button('查看学习档案', () => show('profile')));
+    if (controls.length) box.append(actions(...controls));
+    if (copyFeedback) box.append(copyFeedback);
+    return box;
+  }
+
   function sample(entry) {
     const wrapper = node('div', null, 'word-sample');
     const word = node('p', entry.english, 'word');
@@ -128,100 +240,154 @@
 
   function showProfile() {
     const form = node('form', null, 'study-form');
+    form.noValidate = true;
     const label = node('label', '姓名或昵称', 'study-field');
     const input = node('input');
     input.name = 'name';
     input.maxLength = 24;
-    input.required = true;
     input.value = profile || '';
+    input.placeholder = '例如 王小明';
     label.append(input);
-    const submit = node('button', '进入学习', 'primary');
+    const submit = node('button', profile ? '保存并继续' : '进入学习', 'primary');
     submit.type = 'submit';
     const message = status();
     const controls = actions(submit);
-    if (profile) controls.append(button('返回', () => show('today')));
-    form.append(label, controls, message);
+    if (profile) {
+      controls.append(
+        button('返回学习', () => show('today')),
+        button('切换其他同学', () => {
+          classroomSync?.stop();
+          classroomSync = null;
+          profile = '';
+          record = null;
+          store.set(profileKey, '');
+          syncStatus.textContent = '';
+          show('profile');
+        }),
+      );
+    }
+    form.append(label);
+
     let recovery;
     let personalSync;
+    const codeShowcase = node('div', null, 'study-code-card');
+    codeShowcase.hidden = true;
+
     if (invited || !classCode) {
-      const extra = node('details');
-      extra.append(node('summary', '换设备续学'));
-      extra.open = Boolean(profile && (invited || store.get(personalKey(profile)) === 'on'));
       if (!classCode) {
         const personal = node('label', '', 'study-check');
         personalSync = node('input');
         personalSync.type = 'checkbox';
         personalSync.checked = Boolean(profile && store.get(personalKey(profile)) === 'on');
-        personal.append(personalSync, node('span', '同步个人学习进度'));
-        extra.append(personal);
+        personal.append(personalSync, node('span', '同步个人学习进度（生成 8 位学生码，方便换设备续学）'));
+        form.append(personal);
       }
-      const recoveryLabel = node('label', '原设备的续学码', 'study-field');
+
+      const extra = node('details', null, 'study-recovery-details');
+      extra.append(node('summary', profile ? '用学生码恢复其他设备档案' : '已有学生码？换设备恢复档案'));
+      const recoveryLabel = node('label', '8 位学生码（也兼容旧版 64 位续学码）', 'study-field');
       recovery = node('input');
+      recovery.name = 'studentCode';
       recovery.maxLength = 64;
       recovery.autocomplete = 'off';
+      recovery.autocapitalize = 'characters';
       recovery.spellcheck = false;
+      recovery.placeholder = '例如 K7M4P9X2';
       recoveryLabel.append(recovery);
-      extra.append(node('p', invited ? '使用同一班级链接和原来的昵称，再填入续学码。'
-        : '启用个人同步后可获得续学码，换设备时填入原昵称和续学码。', 'muted study-hint'), recoveryLabel);
-      form.insertBefore(extra, controls);
-      const codeArea = node('div', null, 'study-form');
-      extra.append(codeArea);
+      extra.append(
+        node('p', invited
+          ? '换手机、平板或电脑时，在同一班级链接下输入 8 位学生码即可找回档案（姓名可留空）。'
+          : '在原设备开启个人同步后会生成 8 位学生码，填入学生码即可找回个人进度。', 'muted study-hint'),
+        recoveryLabel,
+      );
+      form.append(extra);
+
       updateRecoveryCode = () => {
-        if (!classroomSync?.registered() || codeArea.children.length) return;
-        const codeLabel = node('label', '本档案的续学码', 'study-field');
-        const code = node('input');
-        code.readOnly = true;
-        code.value = classroomSync.deviceKey;
-        codeLabel.append(code);
-        const copyMessage = status();
-        codeArea.append(codeLabel, button('复制我的续学码', async () => {
-          copyMessage.textContent = await copyEcholyField(code)
-            ? '续学码已复制。'
-            : '续学码已选中。电脑上按 Ctrl+C 或 ⌘C，手机和平板上长按续学码并选择复制。';
-        }), copyMessage);
+        codeShowcase.replaceChildren();
+        const savedCode = currentStudentCode();
+        const duplicate = currentDuplicateName();
+        if (!profile || (!savedCode && !syncActive())) {
+          codeShowcase.hidden = true;
+          return;
+        }
+        codeShowcase.hidden = false;
+        codeShowcase.append(node('h2', '我的学生码'));
+        if (duplicate) {
+          codeShowcase.append(node('p', '班级中有同名同学，请以这组专属学生码区分和恢复你的学习档案。', 'study-duplicate-tag'));
+        }
+        if (savedCode) {
+          const codeLabel = node('label', '专属 8 位学生码（不含 0、1、I、O）', 'study-field');
+          const codeField = node('input');
+          codeField.readOnly = true;
+          codeField.value = savedCode;
+          codeField.className = 'study-code-input';
+          codeLabel.append(codeField);
+          const copyMessage = status();
+          codeShowcase.append(
+            codeLabel,
+            actions(button('复制我的学生码', async () => {
+              copyMessage.textContent = await copyEcholyField(codeField)
+                ? '学生码已复制。换设备时填入即可恢复学习记录。'
+                : '学生码已选中。电脑上按 Ctrl+C 或 ⌘C，手机和平板上长按并选择复制。';
+            })),
+            node('p', '请把这 8 位学生码记在课本扉页或发给家长，换设备时输入即可恢复进度。', 'muted study-hint'),
+            copyMessage,
+          );
+        } else {
+          codeShowcase.append(node('p', '联网同步完成后会自动生成你的 8 位学生码。', 'muted study-hint'));
+        }
       };
       updateRecoveryCode();
     }
+
+    form.append(controls, message);
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
-      const name = input.value.trim();
-      if (!name) {
-        message.textContent = '请输入姓名或昵称。';
-        input.focus();
+      const typedName = input.value.trim();
+      const rawCode = recovery?.value.trim() || '';
+      const byStudentCode = isEcholyStudentCode(rawCode);
+      if (!typedName && !byStudentCode) {
+        message.textContent = rawCode
+          ? '请输入 8 位学生码（不含数字 0、1 和字母 I、O），或先填昵称再输入旧版 64 位续学码。'
+          : '请输入姓名或昵称；若已有 8 位学生码，也可展开下方直接填入学生码恢复。';
+        (rawCode ? recovery : input).focus();
         return;
       }
-      const nextRecord = open(store, book.id, { classCode, name });
-      const code = recovery?.value.trim().toLowerCase();
-      if (code) {
-        if (!/^[0-9a-f]{64}$/.test(code)) {
-          message.textContent = '请输入完整的 64 位续学码。';
-          recovery.focus();
-          return;
-        }
+      let nextName = typedName;
+      let nextRecord = nextName ? open(store, book.id, { classCode, name: nextName }) : null;
+      if (rawCode) {
         submit.disabled = true;
         try {
-          await restoreEcholyStudent(store, classCode, name, code, nextRecord);
+          const restored = await restoreEcholyStudent(store, classCode, typedName, rawCode,
+            (resolvedName) => open(store, book.id, { classCode, name: resolvedName }));
+          nextName = restored.name;
+          nextRecord = restored.progress;
+          input.value = nextName;
         } catch (error) {
           message.textContent = error.message;
           submit.disabled = false;
+          recovery.focus();
           return;
         }
       }
-      if (name !== profile) practiceUnit = null;
-      profile = name;
-      store.set(profileKey, name);
+      if (nextName !== profile) practiceUnit = null;
+      profile = nextName;
+      store.set(profileKey, nextName);
       if (invited || !classCode) store.set('echoly:last-class', classCode);
-      if (personalSync) store.set(personalKey(name), personalSync.checked || code ? 'on' : 'off');
+      if (personalSync) store.set(personalKey(nextName), personalSync.checked || Boolean(rawCode) ? 'on' : 'off');
       record = nextRecord;
-      show(initialView);
+      show(profile && activeView === 'profile' && !rawCode ? 'today' : initialView);
       startSync();
     });
-    main.append(page('开始学习', invited ? '班级邀请 · 四年级英语上册' : classCode ? '班级 ' + classCode : '四年级英语上册'),
-      panel(node('p', invited ? '填写姓名或昵称后即可加入。学习进度会同步给老师。'
-        : '填写姓名或昵称后即可开始。进度保存在当前浏览器。', 'muted'), form));
+
+    const subtitle = invited ? '班级邀请 · 四年级英语上册' : classCode ? '班级 ' + classCode : '四年级英语上册';
+    const intro = invited ? '填写姓名或昵称后即可加入，系统会为你生成好记的 8 位学生码。'
+      : '填写姓名或昵称后即可开始。进度保存在当前浏览器，也可开启个人同步获取 8 位学生码。';
+    main.append(page(profile ? '学习档案' : '开始学习', subtitle), panel(codeShowcase, node('p', intro, 'muted'), form));
   }
 
   function dashboard() {
+    if (invited && !taskList.loaded && !taskList.loading && !taskList.error) loadTaskList();
     const current = getProgress();
     const content = node('div', null, 'dashboard study-layout');
     const focus = node('section', null, 'glass focus');
@@ -243,17 +409,150 @@
     const newWords = node('p', `今日新词 ${current.todayCount} / ${current.dailyGoal}`, 'study-stat number');
     const review = node('p', `待复习 ${current.due.length} 个词`, 'study-stat number');
     const count = node('p', `本册已学 ${current.known.length} / ${book.entries.length}`, 'study-stat number');
-    tasks.append(heading, newWords, review, count, button('查看复习', () => show('review')));
+    const taskControls = [button('查看复习', () => show('review'))];
+    if (invited) {
+      const todayRef = taskList.today || dateKey();
+      const pendingCount = taskList.loaded
+        ? taskList.tasks.filter((item) => classifyTask(item, todayRef).state === 'pending').length
+        : 0;
+      taskControls.push(button(pendingCount ? `我的作业（待完成 ${pendingCount}）` : '我的作业', () => show('tasks')));
+    }
+    tasks.append(heading, newWords, review, count, actions(...taskControls));
 
     const exercises = node('section', null, 'glass activity');
     exercises.append(node('h2', '专项练习'),
       actions(button('多题型练习', () => show('quiz')), button('拼写练习', () => show('spelling')), button('连词成句', () => show('sentence'))),
       node('p', `已完成练习 ${current.practice} 题 · 累计打卡 ${current.checkIns} 天 · 积分 ${current.points}`, 'muted study-hint'),
       actions(button('今日成长报告', () => show('today-report')), button('再练错题', () => show('mistakes'))));
-    if (taskId) exercises.append(actions(button('返回班级作业', () => show('assignment'))));
+    if (currentTaskId) exercises.append(actions(button('继续当前作业', () => show('assignment'))));
     content.append(focus, tasks, exercises);
-    const classLabel = invited ? '班级学习' : classCode && '班级 ' + classCode;
+    const classLabel = taskList.className || (invited ? '班级学习' : classCode && '班级 ' + classCode);
     main.append(page('今日学习', [classLabel, book.title].filter(Boolean).join(' · ')));
+    const notice = duplicateNotice(true);
+    if (notice) main.append(notice);
+    main.append(content);
+  }
+
+  function studyTasksCenter() {
+    const subtitle = [taskList.className || (invited ? '班级学习' : '个人学习'), book.title].filter(Boolean).join(' · ');
+    main.append(page('我的作业', subtitle));
+    if (!invited) {
+      const lastClass = store.get('echoly:last-class');
+      const hasSavedClass = Boolean(lastClass && /^ec_[A-Za-z0-9_-]{22}$/.test(lastClass));
+      const box = panel(node('p', hasSavedClass
+        ? '当前打开的是个人学习页。切换到你加入过的班级后，就能查看老师布置的全部作业。'
+        : '加入老师创建的班级后，待完成、已完成和已截止的作业都会汇总在这里。请先打开老师发送的班级邀请链接。'));
+      const controls = [];
+      if (hasSavedClass) {
+        controls.push(button('进入我的班级作业', () => {
+          location.href = 'learn.html?' + new URLSearchParams({ class: lastClass, view: 'tasks' });
+        }, true));
+      }
+      controls.push(button('回到今日学习', () => show('today'), !hasSavedClass));
+      box.append(actions(...controls));
+      main.append(box);
+      return;
+    }
+
+    if (!taskList.loaded && !taskList.loading && !taskList.error) {
+      loadTaskList();
+      return;
+    }
+
+    const todayRef = taskList.today || dateKey();
+    const enriched = taskList.tasks.map((task) => ({ task, ...classifyTask(task, todayRef) }));
+    const counts = {
+      all: enriched.length,
+      pending: enriched.filter((item) => item.state === 'pending').length,
+      completed: enriched.filter((item) => item.state === 'completed').length,
+      expired: enriched.filter((item) => item.state === 'expired').length,
+    };
+    const filterLabels = {
+      all: `全部 (${counts.all})`,
+      pending: `待完成 (${counts.pending})`,
+      completed: `已完成 (${counts.completed})`,
+      expired: `已截止 (${counts.expired})`,
+    };
+
+    const toolbar = node('div', null, 'study-tasks-toolbar');
+    const filterGroup = node('div', null, 'study-actions');
+    filterGroup.setAttribute('role', 'group');
+    filterGroup.setAttribute('aria-label', '作业状态筛选');
+    for (const [key, text] of Object.entries(filterLabels)) {
+      const chip = button(text, () => {
+        if (taskFilter === key) return;
+        taskFilter = key;
+        show('tasks', false);
+        main.querySelector(`[data-task-filter="${key}"]`)?.focus({ preventScroll: true });
+      });
+      chip.dataset.taskFilter = key;
+      chip.setAttribute('aria-pressed', String(taskFilter === key));
+      filterGroup.append(chip);
+    }
+    const refreshBtn = button(taskList.loading ? '正在刷新…' : '刷新作业', () => loadTaskList(true));
+    refreshBtn.disabled = taskList.loading;
+    toolbar.append(filterGroup, refreshBtn);
+
+    const content = panel(toolbar);
+    if (taskList.loading && !taskList.loaded) {
+      const loadingMsg = status();
+      loadingMsg.textContent = '正在读取班级作业…';
+      content.append(loadingMsg);
+      main.append(content);
+      return;
+    }
+    if (taskList.error) {
+      const errorMsg = status();
+      errorMsg.textContent = taskList.error;
+      content.append(errorMsg, actions(button('重试', () => loadTaskList(true), true)));
+      main.append(content);
+      return;
+    }
+    if (!enriched.length) {
+      content.append(
+        node('p', '老师还没有布置班级作业。可以先完成今日新词或复习任务。', 'muted'),
+        actions(button('去今日学习', () => show('today'), true)),
+      );
+      main.append(content);
+      return;
+    }
+
+    const orderRank = { pending: 0, completed: 1, expired: 2 };
+    const visible = enriched
+      .filter((item) => taskFilter === 'all' || item.state === taskFilter)
+      .sort((left, right) => {
+        if (left.state !== right.state) return orderRank[left.state] - orderRank[right.state];
+        if (left.state === 'pending' && left.task.due !== right.task.due) {
+          return left.task.due.localeCompare(right.task.due);
+        }
+        return 0;
+      });
+
+    if (!visible.length) {
+      const emptyNames = { pending: '待完成', completed: '已完成', expired: '已截止' };
+      content.append(node('p', `当前没有${emptyNames[taskFilter] || ''}的作业。`, 'muted'));
+      main.append(content);
+      return;
+    }
+
+    const list = node('ul', null, 'study-task-list');
+    const stateLabels = { pending: '待完成', completed: '已完成', expired: '已截止' };
+    for (const { task, completed, total, state } of visible) {
+      const item = node('li', null, 'study-task-item');
+      const unitName = book.units.find((unit) => unit.id === task.unit)?.titleZh || task.unit;
+      const modeName = quizModes[task.mode] || task.mode;
+      const head = node('div', null, 'study-task-head');
+      const badgeState = state === 'pending' && task.due === todayRef ? 'due-today' : state;
+      const badge = node('span', badgeState === 'due-today' ? '今日截止' : stateLabels[state], 'study-task-badge');
+      badge.dataset.state = badgeState;
+      head.append(node('h2', `${task.unit} · ${unitName} · ${modeName}`), badge);
+      const meta = node('p', `进度 ${completed} / ${total} 题 · 截止日期 ${task.due}`, 'muted study-hint');
+      const actionText = state === 'pending' ? (completed > 0 ? '继续作业' : '开始作业')
+        : state === 'completed' ? '查看已完成' : '查看详情';
+      item.append(head, meta, actions(button(actionText, () => openTask(task), state === 'pending')));
+      list.append(item);
+    }
+    content.append(list);
     main.append(content);
   }
 
@@ -498,26 +797,34 @@
   }
 
   function studyAssignment() {
-    if (assignment) return practice('quiz', { task: assignment });
+    if (assignment && assignment.id === currentTaskId) return practice('quiz', { task: assignment });
+    assignment = null;
     const message = status();
     message.textContent = '正在读取班级作业…';
     message.dataset.taskLoading = '';
-    main.append(page('班级作业'), panel(message));
-    if (!invited || !/^et_[A-Za-z0-9_-]{22}$/.test(taskId)) {
-      message.textContent = '这个作业链接不完整，请向老师核对。';
+    const box = panel(message);
+    main.append(page('班级作业'), box);
+    if (!invited || !/^et_[A-Za-z0-9_-]{22}$/.test(currentTaskId)) {
+      message.textContent = invited ? '请选择一份班级作业开始练习。' : '这个作业链接不完整，请向老师核对。';
+      box.append(actions(button(invited ? '打开我的作业' : '回到今日学习', () => show(invited ? 'tasks' : 'today'), true)));
       return;
     }
     if (loadingTask) return;
     loadingTask = true;
-    fetch(`api/study-tasks/${classCode}/${taskId}`).then(async (result) => {
-      if (!result.ok) throw new Error(result.status === 404 ? '没有找到这份作业，请向老师核对链接。' : '暂时无法读取作业。');
-      assignment = (await result.json()).task;
-      if (activeView === 'assignment') show('assignment', false);
+    const targetTaskId = currentTaskId;
+    fetch(`api/study-tasks/${classCode}/${targetTaskId}`).then(async (result) => {
+      if (!result.ok) throw new Error(result.status === 404 ? '没有找到这份作业，请向老师核对链接或查看作业列表。' : '暂时无法读取作业。');
+      const payload = await result.json();
+      if (payload.today && !taskList.today) taskList.today = payload.today;
+      if (targetTaskId === currentTaskId) {
+        assignment = payload.task;
+        if (activeView === 'assignment') show('assignment', false);
+      }
     }).catch((error) => {
       const visible = main.querySelector('[data-task-loading]');
       if (activeView === 'assignment' && visible) {
         visible.textContent = error.message;
-        visible.after(actions(button('重试', () => show('assignment'))));
+        visible.after(actions(button('重试', () => show('assignment'), true), button('查看我的作业', () => show('tasks'))));
       }
     }).finally(() => { loadingTask = false; });
   }
@@ -577,14 +884,16 @@
     const bank = spelling || quiz ? book.entries : sentences;
     const completed = task ? task.items.filter((id) => record.hasTask(task.id, id)).length : 0;
     if (task) content.append(node('p', `已完成 ${completed} / ${task.items.length} 题`, 'study-stat'));
-    const expired = task && dateKey() > task.due;
+    const todayRef = task ? (taskList.today || dateKey()) : dateKey();
+    const expired = task && todayRef > task.due;
     const entry = task ? bank.find((item) => !expired && task.items.includes(item.id) && !record.hasTask(task.id, item.id))
       : retry ? bank.find((item) => item.id === retry.id)
         : bank.find((item) => item.unit === practiceUnit && !record.has(activity, item.id, dateKey()));
     if (!entry) {
       content.append(node('p', task ? completed === task.items.length ? '这份作业已完成。' : '这份作业已截止。'
         : retry ? '找不到这道错题。' : '本单元今天的练习已完成。可以选择其他单元。', 'muted'));
-      if (task || retry) content.append(actions(button('回到今日学习', () => show('today'))));
+      if (task) content.append(actions(button('返回我的作业', () => show('tasks'), true), button('回到今日学习', () => show('today'))));
+      else if (retry) content.append(actions(button('回到今日学习', () => show('today'))));
       else content.append(actions(button('再练错题', () => show('mistakes'))));
       return;
     }
@@ -592,7 +901,7 @@
     const next = button('下一题', () => show(task ? 'assignment' : retry ? 'mistakes' : kind), true);
     next.hidden = true;
     function check(answer, silent = false) {
-      const day = dateKey();
+      const day = task ? (taskList.today || dateKey()) : dateKey();
       if (task && day > task.due) {
         response.textContent = '这份作业已截止，当前答案不再计入作业。';
         return false;
@@ -620,7 +929,9 @@
       const matching = bank.filter((item) => item.unit === entry.unit);
       EcholyQuiz.render(content, { mode, entry, entries: matching, units: book.units,
         node, button, actions, speechControls, check });
-      content.append(actions(next, ...(!task && !retry ? [button('再练错题', () => show('mistakes'))] : [])), response, syncStatus);
+      const extraControls = task ? [button('返回我的作业', () => show('tasks'))]
+        : !retry ? [button('再练错题', () => show('mistakes'))] : [];
+      content.append(actions(next, ...extraControls), response, syncStatus);
       return;
     }
     if (spelling) {
@@ -693,18 +1004,25 @@
     EcholySpeech.stop();
     main.replaceChildren();
     activeView = view;
+    setMobileNavExpanded(false);
     const needsProfile = !profile || view === 'profile';
     navigation.hidden = needsProfile;
     profileButton.hidden = needsProfile;
     profileButton.textContent = profile || '学习档案';
-    profileButton.setAttribute('aria-label', profile ? '切换学习档案，当前为 ' + profile : '学习档案');
+    profileButton.setAttribute('aria-label', profile ? '学习档案，当前为 ' + profile : '学习档案');
+    const navView = view === 'assignment' ? 'tasks' : view;
     for (const control of navButtons) {
-      if (control.dataset.view === view) control.setAttribute('aria-current', 'page');
+      if (control.dataset.view === navView) control.setAttribute('aria-current', 'page');
       else control.removeAttribute('aria-current');
+    }
+    if (moreToggle) {
+      const currentControl = navButtons.find((control) => control.dataset.view === navView);
+      moreToggle.dataset.hasCurrent = String(Boolean(currentControl?.hasAttribute('data-secondary-nav')));
     }
     byId('today').textContent = new Intl.DateTimeFormat('zh-CN', { month: 'long', day: 'numeric', weekday: 'short' }).format(new Date());
     if (needsProfile) showProfile();
     else if (view === 'today') dashboard();
+    else if (view === 'tasks') studyTasksCenter();
     else if (view === 'assignment') studyAssignment();
     else if (view === 'mistakes') mistakes();
     else if (view === 'new' || view === 'review' || view === 'manual') followAlong(view);
@@ -723,14 +1041,26 @@
     else practice(view);
     if (!needsProfile && !main.contains(syncStatus)) main.append(syncStatus);
     if (!store.available) main.append(node('p', '浏览器暂时无法保存学习进度，请保留当前页面。', 'muted study-status'));
-    if (focus) main.querySelector('h1').focus();
+    if (focus) main.querySelector('h1')?.focus();
   }
 
   for (const control of navButtons) control.addEventListener('click', () => show(control.dataset.view));
+  moreToggle?.addEventListener('click', () => setMobileNavExpanded(navigation.dataset.expanded !== 'true'));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && navigation.dataset.expanded === 'true') {
+      setMobileNavExpanded(false);
+      moreToggle?.focus();
+    }
+  });
   profileButton.addEventListener('click', () => show('profile'));
   addEventListener('storage', () => { if (profile && activeView === 'today') show('today', false); });
   addEventListener('online', () => classroomSync?.flush());
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) classroomSync?.refresh(); });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+      classroomSync?.refresh();
+      if (invited && activeView === 'tasks') loadTaskList(true);
+    }
+  });
   addEventListener('storage', () => classroomSync?.flush());
   addEventListener('pagehide', () => {
     EcholySpeech.stop();
