@@ -562,6 +562,108 @@ wh:w y:aɪ
 w:w or:ɝ d:d
 y:j u:ʌ|mm:m y:i
 z:z e:i|br:bɹ a:ə
+a:æ c:k t:t
+a:æ n:ŋ|gr:ɡɹ y:i
+b:b a:eɪ k:k e:
+b:b ee:i
+b:b e:ɛ|tt:t er:ɚ
+b:b oy:ɔɪ
+br:bɹ u:ʌ sh:ʃ
+cl:kl e:ɛ|v:v er:ɚ
+c:k oo:ʊ k:k
+c:k ou:ɔ gh:f
+c:k u:ʌ l:l|t:tʃ ure:ɚ
+d:d a:æ n:n|c:s er:ɚ
+d:d e:ɪ|s:z i:aɪ g: n:n
+d:d i:ɪ g:ɡ
+d:d o:ɑ c:k|t:t or:ɚ
+d:d o:ɑ t:t
+dr:dɹ a:ɑ|m:m a:ə
+dr:dɹ e:ɛ ss:s
+dr:dɹ e:ɛ ss:s|m:m a:eɪ|k:k er:ɚ
+ear:ɝ th:θ
+e:ɪ x:ks|c:s i:aɪ|t:t e:ɪ d:d
+f:f air:ɛɹ
+f:f ar:ɑɹ|m:m er:ɚ
+f:f ee:i|l:l i:ɪ ng:ŋ
+f:f e:ɛ s:s|t:t i:ə|v:v a:ə l:l
+f:f ie:i l:l d:d
+f:f ire:aɪɚ|m:m a:ə n:n
+g:ɡ i:ɪ f:f t:t
+h:h i:ɪ t:t
+h:h o:oʊ m:m e:|t:t ow:aʊ n:n
+h:h or:ɔɹ n:n
+h: our:aʊɚ
+h:h u:ju g:dʒ e:
+j:dʒ u:ʌ st:st
+k:k ee:i|p:p er:ɚ
+l:l au:æ gh:f
+l:l ea:i f:f
+l:l i:aɪ f:f e:
+l:l o:ʌ v:v e:|l:l y:i
+m:m a:æ|g:dʒ i:ɪ c:k
+m:m o:ɑ|d:d e:ə l:l
+m:m ore:ɔɹ
+m:m ou:aʊ n:n|t:t ai:ə n:n
+m:m r:ɪstɚ
+n:n e:ɛ x:ks t:t
+n:n i:aɪ gh: t:t
+n:n o:oʊ t:t e:
+n:n ur:ɝ s:s e:
+o:ɔ|ff:f i:ə|c:s er:ɚ
+o:ɔ f:f t:|e:ə n:n
+o:ɑ|p:p e:ə|r:ɹ a:ə
+ow:aʊ l:l
+p:p ai:eɪ n:n|t:t er:ɚ
+p:p a:eɪ|p:p er:ɚ
+p:p ar:ɑɹ|t:t y:i
+p:p o:ə|l:l i:i c:s e:
+p:p o:oʊ st:st|m:m a:ə n:n
+p:p u:ʌ|zz:z le:əl
+r:ɹ ai:eɪ n:n|dr:dɹ o:ɑ p:p
+r:ɹ o:oʊ b:b e:
+r:ɹ oo:u t:t
+s:s a:æ d:d
+s:s a:eɪ f:f e:
+s:s a:eɪ m:m e:
+sc:sk are:ɛɹ d:d
+sc:sk ar:ɑɹ f:f
+sc:s i:aɪ|e:ə n:n|t:t i:ɪ st:st
+s:s ee:i d:d
+sh:ʃ i:aɪ n:n e:
+sh:ʃ ir:ɝ t:t
+sh:ʃ or:ɔɹ t:t s:s
+sh:ʃ ou:ʊ l: d:d
+sh:ʃ ou:aʊ t:t
+sk:sk ir:ɝ t:t
+sl:sl ee:i p:p
+sl:sl ow:oʊ|l:l y:i
+s:s ou:aʊ n:n d:d
+sp:sp e:ɛ|c:ʃ ia:ə l:l
+st:st a:eɪ|t:ʃ io:ə n:n
+st:st e:ɛ m:m
+str:stɹ ee:i t:t
+st:st u:u|d:d e:ə n:n t:t
+s:s u:ʌ n:n|fl:fl ow:aʊ|er:ɚ
+sw:sw ea:ɛ|t:t er:ɚ
+t:ti
+t:t a:æ|l:l e:ə n:n t:t
+t:t a:æ x:ks|i:i
+th:θ i:ɪ n:n
+tr:tɹ i:ɪ p:p
+tr:tɹ ou:aʊ|s:z er:ɚ s:z
+tr:tɹ ue:u
+u:ʌ n:ŋ|c:k le:əl
+u:ju|n:n i:ə|f:f or:ɔɹ m:m
+u:ju s:z e:
+v:v o:oʊ t:t e:
+wh:w a:eɪ l:l e:
+w:w i:ɪ ll:l
+w:w i:ɪ n:n
+w:w or:ɝ|k:k er:ɚ
+w:w orr:ɝ|ie:i d:d
+wr:ɹ i:aɪ|t:t er:ɚ
+wr:ɹ o:ɔ ng:ŋ
 `;
   const words = new Map(rows.trim().split('\n').map((row) => {
     const syllables = row.split('|').map((syllable) => syllable.trim().split(/ +/).map((part) => part.split(':')));

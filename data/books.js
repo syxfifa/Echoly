@@ -55,7 +55,7 @@
       title: '四年级英语下册',
       edition: '2024 新课标版',
       structure: 'Unit 1–6',
-      status: 'planned',
+      status: 'ready',
       script: 'data/books/grade4-lower.js',
       timingScript: 'data/audio/grade4-lower-timing.js',
       audioPack: 'data/audio/grade4-lower.pack',
