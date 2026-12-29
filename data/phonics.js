@@ -772,6 +772,110 @@ w:w a:eɪ st:st e:
 wh:w oa:oʊ
 y:j our:ɔɹ s:z
 z:z oo:u|k:k ee:i|p:p er:ɚ
+a:ə d:d|v:v e:ɛ n:n|t:tʃ ure:ɚ
+a:ə|g:ɡ o:oʊ
+a:ɑ|h:h a:ɑ
+air:ɛɹ
+a:eɪ n:n|c:ʃ ie:ə n:n t:t
+a:ə|n:n o:ʌ|th:ð er:ɚ
+b:b ea:i t:t
+b:b e:ɪ|c:k o:ʌ m:m e:
+br:bɹ ea:eɪ k:k
+br:bɹ i:ɪ|t:t i:ɪ sh:ʃ
+b:b ui:ɪ l:l|d:d i:ɪ ng:ŋ
+c:k a:æ m:m p:p
+c:k are:ɛɹ|f:f u:ə l:l|l:l y:i
+c:k a:eɪ v:v e:
+c:s e:ɛ n:n|tr:tɹ a:ə l:l
+ch:tʃ ee:i s:z e:
+ch:tʃ oi:ɔɪ c:s e:
+cl:kl i:aɪ m:m b:
+c:k oi:ɔɪ n:n
+c:k ou:ʊ l: d:d
+c:k ou:ʌ|s:z i:ə n:n
+d:d au:ɔ gh:|t:t er:ɚ
+d:d e:ɪ|t:t e:ɛ c:k|t:t i:ɪ v:v e:
+d:d i:ɪ|ff:f i:ə|c:k u:ə l:l|t:t y:i
+e:ɪ x:ks|p:p e:ɛ n:n|s:s i:ɪ v:v e:
+f:f all:ɔl
+f:f a:æ n:n|t:t a:ə|s:s y:i
+f:f e:ɛ|br:bɹ u:u|a:ɛ|r:ɹ y:i
+f:f i:ɪ c:k|t:ʃ io:ə n:n
+f:f i:ɪ l:l m:m
+fr:fɹ ie:ɛ n:n d:d|l:l y:i
+f:f u:ʊ ll:l
+g:ɡ ui:ɪ|t:t ar:ɑɹ
+h:h a:æ m:m|b:b ur:ɝ|g:ɡ er:ɚ
+h:h ear:ɑɹ t:t
+h:h e:ɪ|r:ɹ o:oʊ
+h:h i:ɪ ll:l
+h:h i:ɪ s:s|t:t o:ə|r:ɹ y:i
+h:h o:oʊ l:l e:
+h:h o:ɑ|l:l i:ə|d:d ay:eɪ
+h:h or:ɔɹ s:s e:
+h:h or:ɔɹ s:s e:|b:b a:æ ck:k
+i:aɪ c:s e:|b:b o:ɑ x:ks
+i:aɪ|d:di
+i:ɪ t:t s:s
+j:dʒ ew:u|e:ə l:l
+j:dʒ our:ɝ|n:n ey:i
+j:dʒ u:u n:n e:
+k:k i:ɪ ll:l
+l:l a:æ|dd:d er:ɚ
+l:l a:æ m:m p:p
+l:l i:aɪ|br:bɹ a:ɛ|r:ɹ i:i|a:ə n:n
+l:l u:ʌ n:n ch:tʃ|t:t i:aɪ m:m e:
+m:m ar:ɑɹ ch:tʃ
+m:m ea:i n:n
+m:m e:ɛ|ss:s a:ɪ g:dʒ e:
+m:m i:ɪ l:l|l:j io:ə n:n
+m:m i:ɪ|rr:ɹ or:ɚ
+m:m o:oʊ st:st
+m:m y:ɪ s:s|t:t er:ɚ|y:i
+n:n a:eɪ|t:ʃ io:ə n:n
+n:n a:eɪ|t:tʃ ure:ɚ
+n:n or:ɔɹ th:θ
+p:p ai:eɪ n:n|t:t i:ɪ ng:ŋ
+p:p air:ɛɹ
+p:p ay:eɪ
+p:p i:ɪ|ll:l ow:oʊ
+pl:pl ay:eɪ|f:f u:ə l:l
+pl:pl ay:eɪ|gr:ɡɹ ou:aʊ n:n d:d
+p:p o:oʊ|e:ə m:m
+p:p o:ɑ t:t
+pr:pɹ i:ɪ|s:z o:ə n:n
+pr:pɹ o:ə|t:t e:ɛ c:k t:t
+p:p u:ʊ ll:l
+qu:kw i:ɪ ck:k|l:l y:i
+r:ɹ ea:ɪ|ll:l y:i
+r:ɹ i:aɪ d:d e:
+r:ɹ i:ɪ|v:v er:ɚ
+s:s a:eɪ v:v e:
+s:s e:ɛ|c:k o:ə n:n d:d
+s:s e:i|cr:kɹ e:ə t:t
+sh:ʃ i:aɪ|n:n y:i
+s:s i:aɪ d:d e:
+s:s i:ɪ l:l k:k
+sk:sk i:i|er:ɚ
+s:s o:ɑ l:l v:v e:
+s:s o:ʌ m:m e:|one:wʌn
+sp:sp ee:i d:d
+st:st ea:i l:l
+st:st ee:i l:l
+str:stɹ a:eɪ n:n g:dʒ e:
+s:s ur:ɚ|pr:pɹ i:aɪ s:z e:
+t:t ea:i|h:h ou:aʊ s:s e:
+th:θ ir:ɝ d:d
+th:θ ou:aʊ|s:z a:ə n:n d:d
+t:t i:aɪ|t:t le:əl
+tr:tɹ ai:eɪ|n:n i:ɪ ng:ŋ
+u:ju|k:k u:ə|l:l e:eɪ|l:l e:i
+v:v oi:ɔɪ c:s e:
+v:v o:ɑ|l:l u:ə n:n|t:t eer:ɪɹ
+w:w e:ɛ st:st
+w:w i:ɪ|nn:n er:ɚ
+w:w ou:ʊ l: d:d
+y:j e:ɛ s:s|t:t er:ɚ|d:d ay:eɪ
 `;
   const words = new Map(rows.trim().split('\n').map((row) => {
     const syllables = row.split('|').map((syllable) => syllable.trim().split(/ +/).map((part) => part.split(':')));

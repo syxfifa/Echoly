@@ -320,7 +320,7 @@ export async function checkClassroom() {
     const booksResp = await request('/api/books');
     assert.equal(booksResp.content.defaultBookId, 'grade4-upper');
     assert.equal(booksResp.content.books.length, 8);
-    assert.equal(booksResp.content.books.filter((b) => b.status === 'ready').length, 5);
+    assert.equal(booksResp.content.books.filter((b) => b.status === 'ready').length, 6);
     const scopedAudio = await fetch(`${origin}/pronunciation/grade4-upper/run-fast-7a58d7.mp3`);
     assert.equal(scopedAudio.status, 200);
     assert.ok((await scopedAudio.arrayBuffer()).byteLength > 256);
@@ -329,6 +329,7 @@ export async function checkClassroom() {
     assert.equal((await fetch(`${origin}/pronunciation/grade3-lower/break-phonics-1.mp3`)).status, 404);
     assert.equal((await fetch(`${origin}/pronunciation/grade4-lower/break-phonics-1.mp3`)).status, 404);
     assert.equal((await fetch(`${origin}/pronunciation/grade5-upper/break-phonics-1.mp3`)).status, 404);
+    assert.equal((await fetch(`${origin}/pronunciation/grade5-lower/break-phonics-1.mp3`)).status, 404);
     assert.equal((await fetch(`${origin}/pronunciation/grade3-upper/slow-run-fast-7a58d7.mp3`)).status, 404);
     assert.equal((await fetch(`${origin}/pronunciation/grade3-upper/point-sound-77.mp3`)).status, 200);
 
