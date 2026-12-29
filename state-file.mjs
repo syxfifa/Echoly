@@ -32,6 +32,7 @@ export function parseState(text) {
     || !Array.isArray(data.classes) || !data.classes.every((item) =>
       object(item) && typeof item.code === 'string' && /^ec_[A-Za-z0-9_-]{22}$/.test(item.code)
       && typeof item.name === 'string' && typeof item.owner === 'string'
+      && (item.archived === undefined || typeof item.archived === 'boolean')
       && Array.isArray(item.students) && item.students.every(student)
       && (item.tasks === undefined || (Array.isArray(item.tasks) && item.tasks.every(task))))
     || (data.personal !== undefined && (!Array.isArray(data.personal) || !data.personal.every(student)))) {

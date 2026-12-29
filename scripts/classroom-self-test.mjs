@@ -19,7 +19,7 @@ export async function checkClassroom() {
   let server;
   let origin;
   async function start() {
-    server = await createApp({ teachers, dataPath, now });
+    server = await createApp({ teachers, dataPath, now, publicUrl: 'https://study.example.com/' });
     await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
     origin = 'http://127.0.0.1:' + server.address().port;
   }
@@ -27,11 +27,15 @@ export async function checkClassroom() {
     if (!server?.listening) return;
     await new Promise((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
   }
-  async function request(path, { payload, cookie, status = 200 } = {}) {
+  async function request(path, { payload, method, cookie, status = 200 } = {}) {
     const headers = {};
-    if (payload) headers['Content-Type'] = 'application/json';
+    if (payload !== undefined) headers['Content-Type'] = 'application/json';
     if (cookie) headers.Cookie = cookie;
-    const response = await fetch(origin + path, { method: payload ? 'POST' : 'GET', headers, body: JSON.stringify(payload) });
+    const response = await fetch(origin + path, {
+      method: method || (payload !== undefined ? 'POST' : 'GET'),
+      headers,
+      body: payload !== undefined ? JSON.stringify(payload) : undefined,
+    });
     const content = await response.json();
     assert.equal(response.status, status, `${path}: ${JSON.stringify(content)}`);
     return { content, cookie: response.headers.get('set-cookie')?.split(';')[0] };
@@ -245,6 +249,54 @@ export async function checkClassroom() {
     const afterClientSync = (await request(listing, { cookie: alpha })).content.students;
     assert.equal(afterClientSync.length, 2, 'Syncing from a restored device must not create a duplicate student.');
     assert.equal(afterClientSync.find((entry) => entry.id === first.id).learned.length, 3);
+
+    const sessionInfo = (await request('/api/teacher/session', { cookie: alpha })).content;
+    assert.equal(sessionInfo.publicUrl, 'https://study.example.com');
+    const classList = (await request('/api/classes', { cookie: alpha })).content;
+    assert.equal(classList.publicUrl, 'https://study.example.com');
+
+    const betaSession = await login('beta');
+    await request(`/api/classes/${classroom.code}`, { method: 'PATCH', payload: { name: '越权改名' }, cookie: betaSession, status: 404 });
+    const renamedClass = (await request(`/api/classes/${classroom.code}`, {
+      method: 'PATCH', payload: { name: '四年级实验班', archived: true }, cookie: alpha,
+    })).content;
+    assert.equal(renamedClass.name, '四年级实验班');
+    assert.equal(renamedClass.archived, true);
+    assert.deepEqual((await request('/api/classes/compare', { cookie: alpha })).content.classes, []);
+    await request(`/api/classes/${classroom.code}`, { method: 'PATCH', payload: { archived: false }, cookie: alpha });
+    assert.equal((await request('/api/classes/compare', { cookie: alpha })).content.classes.length, 1);
+
+    await request(`/api/classes/${classroom.code}/students/${first.id}`, {
+      method: 'PATCH', payload: { name: '越权学生' }, cookie: betaSession, status: 404,
+    });
+    const renamedStudent = (await request(`/api/classes/${classroom.code}/students/${first.id}`, {
+      method: 'PATCH', payload: { name: '王小明（1号）' }, cookie: alpha,
+    })).content.student;
+    assert.equal(renamedStudent.name, '王小明（1号）');
+    const syncAfterRename = (await request('/api/student/sync', {
+      payload: { ...guest, deviceKey: 'e'.repeat(64), studentCode: first.code, events: [] },
+    })).content;
+    assert.equal(syncAfterRename.name, '王小明（1号）');
+
+    await request(`/api/classes/${classroom.code}/tasks/${task.id}`, {
+      method: 'PATCH', payload: { due: '2026-12-01' }, cookie: alpha, status: 400,
+    });
+    const updatedTask = (await request(`/api/classes/${classroom.code}/tasks/${task.id}`, {
+      method: 'PATCH', payload: { due: '2026-12-10' }, cookie: alpha,
+    })).content.task;
+    assert.equal(updatedTask.due, '2026-12-10');
+    await request(`/api/classes/${classroom.code}/tasks/${task.id}`, { method: 'DELETE', cookie: alpha });
+    assert.equal((await request(`/api/study-tasks/${classroom.code}`)).content.tasks.length, 0);
+    await request(publicPath, { status: 404 });
+
+    const secondStudent = afterClientSync.find((entry) => entry.id !== first.id);
+    await request(`/api/classes/${classroom.code}/students/${secondStudent.id}`, { method: 'DELETE', cookie: alpha });
+    assert.equal((await request(listing, { cookie: alpha })).content.students.length, 1);
+
+    const { content: tempClass } = await request('/api/classes', { payload: { name: '待删除班级' }, cookie: alpha, status: 201 });
+    await request(`/api/classes/${tempClass.code}`, { method: 'DELETE', cookie: betaSession, status: 404 });
+    await request(`/api/classes/${tempClass.code}`, { method: 'DELETE', cookie: alpha });
+    assert.equal((await request('/api/classes', { cookie: alpha })).content.classes.length, 1);
   } finally {
     await stop();
     for (const file of [dataPath, backupPath, invalidPath, priorStatePath]) {

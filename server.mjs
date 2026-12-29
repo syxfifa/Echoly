@@ -177,8 +177,28 @@ function studentReport(student, today) {
   };
 }
 
-export async function createApp({ teachers = {}, dataPath, tls, secureCookies = false, now = () => new Date() } = {}) {
+function normalizePublicUrl(value) {
+  if (!value) return '';
+  if (typeof value !== 'string') throw new Error('ECHOLY_PUBLIC_URL must be an http or https URL.');
+  const trimmed = value.trim();
+  if (!trimmed) return '';
+  let parsed;
+  try {
+    parsed = new URL(trimmed);
+  } catch {
+    throw new Error('ECHOLY_PUBLIC_URL must be a valid http or https URL.');
+  }
+  if (!['http:', 'https:'].includes(parsed.protocol)) {
+    throw new Error('ECHOLY_PUBLIC_URL must use http or https.');
+  }
+  parsed.search = '';
+  parsed.hash = '';
+  return parsed.href.replace(/\/$/, '');
+}
+
+export async function createApp({ teachers = {}, dataPath, tls, secureCookies = false, publicUrl = '', now = () => new Date() } = {}) {
   if (!teachers || Array.isArray(teachers) || typeof teachers !== 'object') throw new Error('Teacher configuration must be an object.');
+  const normalizedPublicUrl = normalizePublicUrl(publicUrl);
   const data = await createStore(dataPath);
   const salt = randomBytes(16);
   const accounts = new Map();
@@ -282,7 +302,7 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
         student = { id: token(12), identity, name, code: uniqueStudentCode(state), updatedAt: now().toISOString(), events: {} };
         classroom.students.push(student);
       }
-      if (student.name !== name) throw new RequestError(409, '班级学习档案与当前昵称不匹配。');
+      if (!studentCode && student.name !== name) throw new RequestError(409, '班级学习档案与当前昵称不匹配。');
       if (!student.code) student.code = uniqueStudentCode(state);
       let changed = false;
       let rejectedTasks = false;
@@ -322,7 +342,7 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
 
   async function api(request, response, path) {
     const method = request.method;
-    if (method === 'POST' && request.headers['sec-fetch-site'] === 'cross-site') {
+    if (['POST', 'PATCH', 'PUT', 'DELETE'].includes(method) && request.headers['sec-fetch-site'] === 'cross-site') {
       throw new RequestError(403, '请从 Echoly 页面提交请求。');
     }
     if (path === '/api/teacher/login' && method === 'POST') return login(request, response);
@@ -344,7 +364,9 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
     const authenticated = session(request);
     if (!authenticated) throw new RequestError(401, '请先登录教师账号。');
     const { id, username } = authenticated;
-    if (path === '/api/teacher/session' && method === 'GET') return json(response, 200, { username });
+    if (path === '/api/teacher/session' && method === 'GET') {
+      return json(response, 200, { username, ...(normalizedPublicUrl && { publicUrl: normalizedPublicUrl }) });
+    }
     if (path === '/api/teacher/logout' && method === 'POST') {
       sessions.delete(id);
       return json(response, 200, {}, { 'Set-Cookie': cookie(request, '', 0) });
@@ -352,10 +374,13 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
 
     const owned = data.read().classes.filter((item) => item.owner === username);
     if (path === '/api/classes' && method === 'GET') {
-      return json(response, 200, { classes: owned.map(({ code, name }) => ({ code, name })) });
+      return json(response, 200, {
+        classes: owned.map(({ code, name, archived }) => ({ code, name, archived: Boolean(archived) })),
+        ...(normalizedPublicUrl && { publicUrl: normalizedPublicUrl }),
+      });
     }
     if (path === '/api/classes/compare' && method === 'GET') {
-      return json(response, 200, { classes: owned.map((item) => {
+      return json(response, 200, { classes: owned.filter((item) => !item.archived).map((item) => {
         const count = item.students.length;
         const learned = item.students.reduce((total, student) => total
           + Object.values(student.events).filter((event) => event.kind === 'learn').length, 0);
@@ -372,7 +397,105 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
         }
         classes.push({ code, owner: username, name, students: [] });
       });
-      return json(response, 201, { code, name });
+      return json(response, 201, { code, name, archived: false });
+    }
+    const classItemRoute = path.match(/^\/api\/classes\/(ec_[A-Za-z0-9_-]{22})$/);
+    if (classItemRoute && (method === 'PATCH' || method === 'DELETE')) {
+      const targetCode = classItemRoute[1];
+      if (method === 'DELETE') {
+        await data.change(({ classes }) => {
+          const index = classes.findIndex((item) => item.code === targetCode && item.owner === username);
+          if (index === -1) throw new RequestError(404, '没有找到可管理的班级。');
+          classes.splice(index, 1);
+        });
+        return json(response, 200, { deleted: true, code: targetCode });
+      }
+      const input = await body(request);
+      if (input.name === undefined && input.archived === undefined) {
+        throw new RequestError(400, '请提供要更新的班级名称或归档状态。');
+      }
+      let nextName;
+      if (input.name !== undefined) {
+        nextName = clean(input.name, 40);
+        if (!nextName) throw new RequestError(400, '请输入班级名称，最多 40 个字符。');
+      }
+      if (input.archived !== undefined && typeof input.archived !== 'boolean') {
+        throw new RequestError(400, '归档状态格式无效。');
+      }
+      const updated = await data.change(({ classes }) => {
+        const classroom = classes.find((item) => item.code === targetCode && item.owner === username);
+        if (!classroom) throw new RequestError(404, '没有找到可管理的班级。');
+        if (nextName !== undefined) {
+          if (classes.some((item) => item !== classroom && item.owner === username && item.name === nextName)) {
+            throw new RequestError(409, '你已经有同名的班级了。');
+          }
+          classroom.name = nextName;
+        }
+        if (input.archived !== undefined) {
+          if (input.archived) classroom.archived = true;
+          else delete classroom.archived;
+        }
+        return { code: classroom.code, name: classroom.name, archived: Boolean(classroom.archived) };
+      });
+      return json(response, 200, updated);
+    }
+    const taskItemRoute = path.match(/^\/api\/classes\/(ec_[A-Za-z0-9_-]{22})\/tasks\/(et_[A-Za-z0-9_-]{22})$/);
+    if (taskItemRoute && (method === 'PATCH' || method === 'DELETE')) {
+      const [, targetCode, targetTaskId] = taskItemRoute;
+      if (method === 'DELETE') {
+        await data.change(({ classes }) => {
+          const classroom = classes.find((item) => item.code === targetCode && item.owner === username);
+          if (!classroom) throw new RequestError(404, '没有找到可管理的班级。');
+          const index = (classroom.tasks ?? []).findIndex((item) => item.id === targetTaskId);
+          if (index === -1) throw new RequestError(404, '没有找到这份班级作业。');
+          classroom.tasks.splice(index, 1);
+        });
+        return json(response, 200, { deleted: true, id: targetTaskId });
+      }
+      const { due } = await body(request);
+      const deadline = typeof due === 'string' && /^20\d{2}-\d{2}-\d{2}$/.test(due) ? new Date(due + 'T00:00:00Z') : null;
+      if (!deadline || !Number.isFinite(deadline.getTime()) || deadline.toISOString().slice(0, 10) !== due) {
+        throw new RequestError(400, '请输入有效的截止日期。');
+      }
+      const updated = await data.change(({ classes }) => {
+        const classroom = classes.find((item) => item.code === targetCode && item.owner === username);
+        if (!classroom) throw new RequestError(404, '没有找到可管理的班级。');
+        const task = (classroom.tasks ?? []).find((item) => item.id === targetTaskId);
+        if (!task) throw new RequestError(404, '没有找到这份班级作业。');
+        if (due < task.created) throw new RequestError(400, '截止日期不能早于作业发布日期。');
+        task.due = due;
+        const completed = classroom.students.filter((student) => task.items.every((item) =>
+          Object.hasOwn(student.events, eventKey({ kind: 'assignment', id: item, task: task.id })))).length;
+        return { ...task, total: classroom.students.length, completed };
+      });
+      return json(response, 200, { task: updated });
+    }
+    const studentItemRoute = path.match(/^\/api\/classes\/(ec_[A-Za-z0-9_-]{22})\/students\/([A-Za-z0-9_-]{1,64})$/);
+    if (studentItemRoute && (method === 'PATCH' || method === 'DELETE')) {
+      const [, targetCode, targetStudentId] = studentItemRoute;
+      if (method === 'DELETE') {
+        await data.change(({ classes }) => {
+          const classroom = classes.find((item) => item.code === targetCode && item.owner === username);
+          if (!classroom) throw new RequestError(404, '没有找到可管理的班级。');
+          const index = classroom.students.findIndex((item) => item.id === targetStudentId);
+          if (index === -1) throw new RequestError(404, '没有找到该学生档案。');
+          classroom.students.splice(index, 1);
+        });
+        return json(response, 200, { deleted: true, id: targetStudentId });
+      }
+      const nextName = clean((await body(request)).name, 24);
+      if (!nextName) throw new RequestError(400, '请输入学生姓名或昵称，最多 24 个字符。');
+      const today = dateKey(now());
+      const updated = await data.change(({ classes }) => {
+        const classroom = classes.find((item) => item.code === targetCode && item.owner === username);
+        if (!classroom) throw new RequestError(404, '没有找到可管理的班级。');
+        const student = classroom.students.find((item) => item.id === targetStudentId);
+        if (!student) throw new RequestError(404, '没有找到该学生档案。');
+        student.name = nextName;
+        student.updatedAt = now().toISOString();
+        return studentReport(student, today);
+      });
+      return json(response, 200, { student: updated });
     }
     const taskRoute = path.match(/^\/api\/classes\/(ec_[A-Za-z0-9_-]{22})\/tasks$/);
     if (taskRoute && (method === 'GET' || method === 'POST')) {
@@ -408,7 +531,7 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
       if (!classroom) throw new RequestError(404, '没有找到可查看的班级。');
       const today = dateKey(now());
       const students = classroom.students.map((entry) => studentReport(entry, today));
-      return json(response, 200, { students });
+      return json(response, 200, { students, syncedAt: now().toISOString() });
     }
     throw new RequestError(404, '找不到请求的页面。');
   }
@@ -449,7 +572,11 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
   const teachers = JSON.parse(accountJson.replace(/^\uFEFF/, ''));
   const tls = automaticTls ? {} : (certFile ? { cert: await readFile(certFile), key: await readFile(keyFile) } : undefined);
   const dataPath = resolve(process.env.ECHOLY_DATA || '.echoly/state.json');
-  const server = await createApp({ teachers, dataPath, tls, secureCookies: process.env.ECHOLY_SECURE_COOKIES === 'true' });
+  const server = await createApp({
+    teachers, dataPath, tls,
+    secureCookies: process.env.ECHOLY_SECURE_COOKIES === 'true',
+    publicUrl: process.env.ECHOLY_PUBLIC_URL || '',
+  });
   const listen = () => server.listen(port, host, () => console.log(`Echoly ${version} listening at ${tls ? 'https' : 'http'}://${host}:${server.address().port}`));
   const redirect = webroot ? createAcmeServer({ domain, webroot, ready: () => server.listening }) : undefined;
   redirect?.listen(Number(process.env.ECHOLY_ACME_HTTP_PORT || 8081), host);

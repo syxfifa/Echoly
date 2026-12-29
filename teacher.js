@@ -4,9 +4,57 @@
   const main = document.getElementById('classroom');
   const rail = document.getElementById('class-list');
   const signOut = document.getElementById('sign-out');
+  const publicUrlKey = 'echoly:teacher-public-url';
+  const autoRefreshKey = 'echoly:teacher-auto-refresh';
   let classes = [];
   let selected;
+  let serverPublicUrl = '';
   let revision = 0;
+  let autoRefreshTimer;
+  const viewState = { search: '', filter: '', studentId: '' };
+
+  function readStored(key) {
+    try {
+      return localStorage.getItem(key) || '';
+    } catch {
+      return '';
+    }
+  }
+
+  function writeStored(key, value) {
+    try {
+      if (value) localStorage.setItem(key, value);
+      else localStorage.removeItem(key);
+    } catch {}
+  }
+
+  function autoRefreshEnabled() {
+    return readStored(autoRefreshKey) !== 'off';
+  }
+
+  function isPrivateHost(hostname) {
+    const host = String(hostname || '').toLowerCase().replace(/^\[|\]$/g, '');
+    if (!host || host === 'localhost' || host === '::1' || host === '0.0.0.0' || host.endsWith('.local') || host.endsWith('.lan')) return true;
+    if (/^127\./.test(host) || /^10\./.test(host) || /^192\.168\./.test(host)) return true;
+    const match172 = host.match(/^172\.(\d+)\./);
+    if (match172 && Number(match172[1]) >= 16 && Number(match172[1]) <= 31) return true;
+    return !host.includes('.');
+  }
+
+  function studentLink(query) {
+    const custom = readStored(publicUrlKey) || serverPublicUrl;
+    const base = custom ? (custom.endsWith('/') ? custom : custom + '/') : location.href;
+    const url = new URL('learn.html', base);
+    for (const [key, value] of Object.entries(query)) url.searchParams.set(key, value);
+    return url;
+  }
+
+  function formatSyncTime(iso) {
+    const date = iso ? new Date(iso) : new Date();
+    return Number.isNaN(date.getTime())
+      ? ''
+      : new Intl.DateTimeFormat('zh-CN', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(date);
+  }
 
   function make(tag, text, className) {
     const element = document.createElement(tag);
@@ -33,19 +81,40 @@
     const input = make('input');
     input.name = name;
     input.type = type;
-    input.maxLength = limit;
+    if (limit) input.maxLength = limit;
     input.required = true;
     wrapper.append(input);
     return { wrapper, input };
   }
 
-  async function request(path, payload) {
+  function confirmAction({ title, message, confirmLabel = '确认' }) {
+    return new Promise((resolve) => {
+      const dialog = make('dialog', null, 'classroom-dialog');
+      const heading = make('h2', title);
+      const copy = make('p', message, 'muted');
+      const cancel = button('取消', () => dialog.close('cancel'));
+      const confirm = button(confirmLabel, () => dialog.close('confirm'), 'primary classroom-danger-primary');
+      const controls = make('div', null, 'study-actions');
+      controls.append(confirm, cancel);
+      dialog.append(heading, copy, controls);
+      dialog.addEventListener('close', () => {
+        const accepted = dialog.returnValue === 'confirm';
+        dialog.remove();
+        resolve(accepted);
+      });
+      document.body.append(dialog);
+      dialog.showModal();
+    });
+  }
+
+  async function request(path, payload, method = payload ? 'POST' : 'GET') {
     if (!/^https?:$/.test(location.protocol)) throw new Error('请启动 Echoly 服务，再通过浏览器的 HTTP 或 HTTPS 地址打开教师端。');
-    const response = await fetch('api/' + path, payload ? {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    } : undefined);
+    const options = { method };
+    if (payload !== undefined && payload !== null) {
+      options.headers = { 'Content-Type': 'application/json' };
+      options.body = JSON.stringify(payload);
+    }
+    const response = await fetch('api/' + path, options);
     if (!response.headers.get('content-type')?.includes('application/json')) {
       throw new Error('此地址未提供教师服务，请从 Echoly 服务打开。');
     }
@@ -58,8 +127,27 @@
     return data;
   }
 
+  function stopAutoRefresh() {
+    clearInterval(autoRefreshTimer);
+    autoRefreshTimer = null;
+  }
+
+  function startAutoRefresh() {
+    stopAutoRefresh();
+    if (!autoRefreshEnabled()) return;
+    autoRefreshTimer = setInterval(() => {
+      if (document.hidden || !selected) return;
+      if (document.querySelector('dialog[open]')) return;
+      if (main.querySelector('details[open]')) return;
+      const activeTag = document.activeElement?.tagName;
+      if (activeTag === 'INPUT' || activeTag === 'SELECT' || activeTag === 'TEXTAREA') return;
+      render(selected, { silent: true });
+    }, 30000);
+  }
+
   function login(message) {
     revision += 1;
+    stopAutoRefresh();
     classes = [];
     selected = null;
     rail.hidden = true;
@@ -93,11 +181,21 @@
     main.replaceChildren(title, panel);
   }
 
+  function orderedClasses() {
+    return [...classes].sort((a, b) => Number(Boolean(a.archived)) - Number(Boolean(b.archived)));
+  }
+
   function drawRail() {
     rail.hidden = false;
     signOut.hidden = false;
-    const links = classes.map((item) => {
-      const link = button(item.name, () => render(item), 'nav-button');
+    const links = orderedClasses().map((item) => {
+      const label = item.archived ? `${item.name}（已归档）` : item.name;
+      const link = button(label, () => {
+        viewState.search = '';
+        viewState.filter = '';
+        viewState.studentId = '';
+        render(item);
+      }, 'nav-button');
       if (selected?.code === item.code) link.setAttribute('aria-current', 'page');
       return link;
     });
@@ -107,6 +205,7 @@
 
   function createClass() {
     revision += 1;
+    stopAutoRefresh();
     selected = null;
     drawRail();
     const name = field('班级名称', 'name', 'text', 40);
@@ -137,21 +236,136 @@
   }
 
   function inviteLink(item) {
-    const link = new URL('learn.html', location.href);
-    link.searchParams.set('class', item.code);
-    const { wrapper, input } = field('学生加入链接', 'invite');
+    const link = studentLink({ class: item.code });
+    const isPrivate = isPrivateHost(link.hostname);
+    const { wrapper, input } = field('学生加入链接', 'invite', 'text', 512);
     input.readOnly = true;
     input.value = link.href;
     const message = status();
     const copy = button('复制链接', async () => {
-      message.textContent = await copyEcholyField(input)
-        ? '链接已复制。'
-        : '链接已选中。电脑上按 Ctrl+C 或 ⌘C，手机上长按链接并选择复制。';
+      const copied = await copyEcholyField(input);
+      if (!copied) {
+        message.textContent = '链接已选中。电脑上按 Ctrl+C 或 ⌘C，手机上长按链接并选择复制。';
+        return;
+      }
+      message.textContent = isPrivate
+        ? '链接已复制，但当前为本机或内网地址，校外学生可能无法访问。建议先设置公网访问地址。'
+        : '链接已复制。';
     });
     const section = make('section', null, 'glass classroom-panel');
     const toolbar = make('div', null, 'classroom-toolbar');
     toolbar.append(wrapper, copy);
-    section.append(toolbar, message);
+    section.append(toolbar);
+    if (isPrivate) {
+      section.append(make('p', '当前链接使用的是本机或内网地址，校外或家里的学生可能无法打开。请使用公网域名登录，或在下方设置固定公网地址。', 'classroom-warning'));
+    }
+    section.append(message);
+
+    const customSetting = make('details', null, 'classroom-public-url');
+    customSetting.append(make('summary', readStored(publicUrlKey) ? '已设置自定义公网访问地址' : '设置学生公网访问地址'));
+    const urlForm = make('form', null, 'study-form');
+    const urlField = field('公网访问地址（含 http:// 或 https://）', 'public-url', 'url', 256);
+    urlField.input.required = false;
+    urlField.input.placeholder = '例如 https://study.example.com';
+    urlField.input.value = readStored(publicUrlKey) || serverPublicUrl;
+    const saveUrl = make('button', '保存地址', 'primary');
+    saveUrl.type = 'submit';
+    const resetUrl = button('恢复默认', () => {
+      writeStored(publicUrlKey, '');
+      render(item, { silent: true });
+    });
+    const urlFeedback = status();
+    const urlActions = make('div', null, 'study-actions');
+    urlActions.append(saveUrl, resetUrl);
+    urlForm.append(urlField.wrapper, urlActions, urlFeedback);
+    urlForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const raw = urlField.input.value.trim();
+      if (!raw) {
+        writeStored(publicUrlKey, '');
+        render(item, { silent: true });
+        return;
+      }
+      try {
+        const parsed = new URL(raw);
+        if (!['http:', 'https:'].includes(parsed.protocol)) throw new Error();
+        parsed.search = '';
+        parsed.hash = '';
+        writeStored(publicUrlKey, parsed.href.replace(/\/$/, ''));
+        render(item, { silent: true });
+      } catch {
+        urlFeedback.textContent = '请输入以 http:// 或 https:// 开头的完整公网地址。';
+        urlField.input.focus();
+      }
+    });
+    customSetting.append(urlForm);
+    section.append(customSetting);
+    return section;
+  }
+
+  function manageClassPanel(item) {
+    const section = make('section', null, 'glass classroom-panel');
+    const details = make('details', null, 'classroom-manage');
+    details.append(make('summary', '管理班级（改名 / 归档 / 删除）'));
+
+    const renameForm = make('form', null, 'study-form');
+    const nameField = field('修改班级名称', 'class-name', 'text', 40);
+    nameField.input.value = item.name;
+    const saveName = make('button', '保存名称', 'primary');
+    saveName.type = 'submit';
+    const feedback = status();
+    const actionsRow = make('div', null, 'study-actions');
+    const archiveButton = button(item.archived ? '取消归档' : '归档班级', async () => {
+      archiveButton.disabled = true;
+      try {
+        const updated = await request(`classes/${item.code}`, { archived: !item.archived }, 'PATCH');
+        Object.assign(item, updated);
+        render(item, { silent: true });
+      } catch (error) {
+        if (error.status === 401) return login(error.message);
+        feedback.textContent = error.message || '暂时无法更新班级状态。';
+        archiveButton.disabled = false;
+      }
+    });
+    const deleteButton = button('删除班级', async () => {
+      const ok = await confirmAction({
+        title: '确认删除班级',
+        message: `删除「${item.name}」后，该班级的学生记录和作业将一并移除且无法恢复。`,
+        confirmLabel: '确认删除',
+      });
+      if (!ok) return;
+      deleteButton.disabled = true;
+      try {
+        await request(`classes/${item.code}`, null, 'DELETE');
+        classes = classes.filter((entry) => entry.code !== item.code);
+        const next = orderedClasses()[0];
+        if (next) render(next);
+        else createClass();
+      } catch (error) {
+        if (error.status === 401) return login(error.message);
+        feedback.textContent = error.message || '暂时无法删除班级。';
+        deleteButton.disabled = false;
+      }
+    }, 'quiet classroom-danger');
+
+    actionsRow.append(saveName, archiveButton, deleteButton);
+    renameForm.append(nameField.wrapper, actionsRow, feedback);
+    renameForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      saveName.disabled = true;
+      try {
+        const updated = await request(`classes/${item.code}`, { name: nameField.input.value }, 'PATCH');
+        Object.assign(item, updated);
+        render(item, { silent: true });
+      } catch (error) {
+        if (error.status === 401) return login(error.message);
+        feedback.textContent = error.message || '暂时无法修改班级名称。';
+        saveName.disabled = false;
+      }
+    });
+
+    details.append(renameForm);
+    section.append(details);
     return section;
   }
 
@@ -173,10 +387,10 @@
     mode.setAttribute('aria-label', '题型');
     for (const [name, value] of Object.entries(quizModes)) mode.add(new Option(value, name));
     typeLabel.append(mode);
-    const due = field('截止日期', 'due', 'date');
+    const due = field('截止日期', 'due', 'date', 0);
     due.input.min = received.today;
     due.input.value = received.today;
-    const count = field('题数', 'count', 'number');
+    const count = field('题数', 'count', 'number', 0);
     count.input.min = '1';
     count.input.value = '5';
     function setLimit() {
@@ -198,16 +412,72 @@
       for (const task of tasks) {
         const row = make('section', null, 'classroom-assignment');
         const unitName = units.find((entry) => entry.id === task.unit)?.titleZh || task.unit;
-        const { wrapper, input } = field('学生作业链接', 'task-link');
+        const taskUrl = studentLink({ class: item.code, task: task.id });
+        const privateLink = isPrivateHost(taskUrl.hostname);
+        const { wrapper, input } = field('学生作业链接', 'task-link', 'text', 512);
         input.readOnly = true;
-        input.value = new URL('learn.html?' + new URLSearchParams({ class: item.code, task: task.id }), location.href).href;
+        input.value = taskUrl.href;
         const feedback = status();
         const copy = button('复制作业链接', async () => {
-          feedback.textContent = await copyEcholyField(input) ? '作业链接已复制。' : '链接已选中，请手动复制。';
+          const copied = await copyEcholyField(input);
+          if (!copied) {
+            feedback.textContent = '链接已选中，请手动复制。';
+            return;
+          }
+          feedback.textContent = privateLink
+            ? '作业链接已复制，但当前为内网地址，校外学生可能无法访问。'
+            : '作业链接已复制。';
         });
-        row.append(make('h3', `${unitName} · ${quizModes[task.mode]}`),
+        const withdraw = button('撤回作业', async () => {
+          const ok = await confirmAction({
+            title: '确认撤回作业',
+            message: `确定撤回「${unitName} · ${quizModes[task.mode]}」吗？撤回后学生端将不再显示这份作业。`,
+            confirmLabel: '确认撤回',
+          });
+          if (!ok) return;
+          withdraw.disabled = true;
+          try {
+            await request(`classes/${item.code}/tasks/${task.id}`, null, 'DELETE');
+            received.tasks = received.tasks.filter((entry) => entry.id !== task.id);
+            draw(received.tasks);
+          } catch (error) {
+            if (error.status === 401) return login(error.message);
+            feedback.textContent = error.message || '暂时无法撤回作业。';
+            withdraw.disabled = false;
+          }
+        }, 'quiet classroom-danger');
+
+        const editDue = make('details');
+        editDue.append(make('summary', '修改截止日期'));
+        const dueForm = make('form', null, 'study-form');
+        const nextDue = field('新截止日期', 'due', 'date', 0);
+        nextDue.input.min = task.created;
+        nextDue.input.value = task.due;
+        const saveDue = make('button', '保存截止日期', 'primary');
+        saveDue.type = 'submit';
+        dueForm.append(nextDue.wrapper, saveDue);
+        dueForm.addEventListener('submit', async (event) => {
+          event.preventDefault();
+          saveDue.disabled = true;
+          try {
+            const { task: updated } = await request(`classes/${item.code}/tasks/${task.id}`, { due: nextDue.input.value }, 'PATCH');
+            received.tasks = received.tasks.map((entry) => entry.id === task.id ? updated : entry);
+            draw(received.tasks);
+          } catch (error) {
+            if (error.status === 401) return login(error.message);
+            feedback.textContent = error.message || '暂时无法修改截止日期。';
+            saveDue.disabled = false;
+          }
+        });
+        editDue.append(dueForm);
+
+        const controls = make('div', null, 'study-actions');
+        controls.append(copy, withdraw);
+        row.append(
+          make('h3', `${unitName} · ${quizModes[task.mode]}`),
           make('p', `${task.items.length} 题 · 截止 ${task.due} · 已完成 ${task.completed} / ${task.total} 人`, 'study-hint'),
-          wrapper, copy, feedback);
+          wrapper, controls, editDue, feedback,
+        );
         list.append(row);
       }
     }
@@ -217,10 +487,11 @@
       publish.disabled = true;
       try {
         const { task } = await request(`classes/${item.code}/tasks`, { unit: unit.value, mode: mode.value, count: Number(count.input.value), due: due.input.value });
-        draw([{ ...task, total: received.students, completed: 0 }, ...received.tasks]);
         received.tasks = [{ ...task, total: received.students, completed: 0 }, ...received.tasks];
+        draw(received.tasks);
         message.textContent = '作业已发布。';
       } catch (error) {
+        if (error.status === 401) return login(error.message);
         message.textContent = error.message;
       } finally { publish.disabled = false; }
     });
@@ -256,14 +527,59 @@
     return student.code ? '学生码 ' + student.code : '档案 ' + student.id.slice(-6);
   }
 
-  function studentDetail(student, host, trigger) {
+  function studentDetail(student, host, trigger, item, shouldFocus = true) {
+    viewState.studentId = student.id;
     const title = make('h2', student.name);
     title.tabIndex = -1;
     const actions = make('div', null, 'study-actions');
     actions.append(title, button('关闭详情', () => {
+      viewState.studentId = '';
       host.hidden = true;
-      trigger.focus();
+      trigger?.focus();
     }));
+    const manage = make('details', null, 'classroom-student-manage');
+    manage.append(make('summary', '管理学生档案（改名 / 移出班级）'));
+    const renameForm = make('form', null, 'study-form');
+    const nameField = field('学生姓名或昵称', 'student-name', 'text', 24);
+    nameField.input.value = student.name;
+    const saveBtn = make('button', '保存姓名', 'primary');
+    saveBtn.type = 'submit';
+    const feedback = status();
+    const removeBtn = button('移出班级', async () => {
+      const ok = await confirmAction({
+        title: '确认移出学生',
+        message: `确定将「${student.name}」（${studentLabel(student)}）移出班级吗？移除后该学生在此班级的学习记录将被删除。`,
+        confirmLabel: '确认移出',
+      });
+      if (!ok) return;
+      removeBtn.disabled = true;
+      try {
+        await request(`classes/${item.code}/students/${student.id}`, null, 'DELETE');
+        viewState.studentId = '';
+        render(item, { silent: true });
+      } catch (error) {
+        if (error.status === 401) return login(error.message);
+        feedback.textContent = error.message || '暂时无法移出学生。';
+        removeBtn.disabled = false;
+      }
+    }, 'quiet classroom-danger');
+    const manageActions = make('div', null, 'study-actions');
+    manageActions.append(saveBtn, removeBtn);
+    renameForm.append(nameField.wrapper, manageActions, feedback);
+    renameForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      saveBtn.disabled = true;
+      try {
+        await request(`classes/${item.code}/students/${student.id}`, { name: nameField.input.value }, 'PATCH');
+        render(item, { silent: true });
+      } catch (error) {
+        if (error.status === 401) return login(error.message);
+        feedback.textContent = error.message || '暂时无法修改学生姓名。';
+        saveBtn.disabled = false;
+      }
+    });
+    manage.append(renameForm);
+
     const units = make('ul', null, 'classroom-units');
     for (const unit of student.units) {
       units.append(make('li', `${unit.id} · ${unit.name}，已学 ${unit.learned} / ${unit.total} 词`));
@@ -273,13 +589,14 @@
     host.replaceChildren(actions,
       make('p', `${studentLabel(student)} · 首答正确率 ${student.correctRate === null ? '—' : student.correctRate + '%'} · 拼写 ${student.spelling} 题 · 连词成句 ${student.sentences} 题`, 'muted'),
       make('p', `学习 ${student.minutes} 分钟 · 复习 ${student.reviews} 次 · 打卡 ${student.checkIns} 天 · 积分 ${student.points}`, 'muted'),
+      manage,
       make('h3', '单元进度'), units, make('h3', '已学词汇'),
       student.learned.length ? learned : make('p', '暂无已学词汇。', 'muted'));
     host.hidden = false;
-    title.focus();
+    if (shouldFocus) title.focus();
   }
 
-  function roster(students) {
+  function roster(students, item) {
     const section = make('section', null, 'glass classroom-panel');
     const heading = make('h2', '今日学习情况');
     section.append(heading);
@@ -292,11 +609,13 @@
     for (const [state, label] of Object.entries(states)) {
       totals.append(metric(label, students.filter((student) => student.todayStatus === state).length + ' 人'));
     }
-    const search = field('搜索学生', 'student-search', 'search');
+    const search = field('搜索学生或学生码', 'student-search', 'search');
     search.input.required = false;
+    search.input.value = viewState.search;
     const filterLabel = make('label', '今日状态', 'study-field');
     const filter = make('select');
     for (const [value, label] of [['', '全部学生'], ...Object.entries(states)]) filter.add(new Option(label, value));
+    filter.value = viewState.filter;
     filterLabel.append(filter);
     const controls = make('div', null, 'study-choice');
     controls.append(search.wrapper, filterLabel);
@@ -312,7 +631,9 @@
       head.append(th);
     }
     const body = table.createTBody();
-    function draw() {
+    function draw(restoreOpen = false) {
+      viewState.search = search.input.value;
+      viewState.filter = filter.value;
       const query = search.input.value.trim().toLowerCase();
       const matches = students.filter((student) => (!filter.value || student.todayStatus === filter.value)
         && (student.name.toLowerCase().includes(query) || (student.code || '').toLowerCase().includes(query)));
@@ -320,18 +641,25 @@
       detail.hidden = true;
       table.hidden = !matches.length;
       count.textContent = matches.length ? `显示 ${matches.length} / ${students.length} 人` : '没有符合条件的学生。';
+      let reopenedTrigger;
+      let reopenedStudent;
       for (const student of matches) {
         const row = body.insertRow();
-        const detailButton = button(student.name, () => studentDetail(student, detail, detailButton), 'link');
+        const detailButton = button(student.name, () => studentDetail(student, detail, detailButton, item, true), 'link');
+        if (restoreOpen && viewState.studentId === student.id) {
+          reopenedTrigger = detailButton;
+          reopenedStudent = student;
+        }
         row.insertCell().append(detailButton, make('div', studentLabel(student), 'muted study-hint'));
         row.insertCell().textContent = states[student.todayStatus] || '—';
         row.insertCell().textContent = student.due + ' 词';
         row.insertCell().textContent = student.learned.length + ' 词';
       }
+      if (reopenedStudent) studentDetail(reopenedStudent, detail, reopenedTrigger, item, false);
     }
-    search.input.addEventListener('input', draw);
-    filter.addEventListener('change', draw);
-    draw();
+    search.input.addEventListener('input', () => draw(false));
+    filter.addEventListener('change', () => draw(false));
+    draw(true);
     section.append(totals, controls, count, table, detail);
     return section;
   }
@@ -385,6 +713,7 @@
 
   async function compareClasses() {
     const ownRevision = ++revision;
+    stopAutoRefresh();
     selected = null;
     drawRail();
     const selectedButton = [...rail.children].find((control) => control.textContent === '班级对比');
@@ -421,43 +750,74 @@
     }
   }
 
-  async function render(item) {
+  async function render(item, { silent = false } = {}) {
     const ownRevision = ++revision;
     selected = item;
     drawRail();
     const title = make('div', null, 'classroom-header');
+    const titleWrap = make('div', null, 'classroom-title-wrap');
     const label = make('h1', item.name);
     label.tabIndex = -1;
+    titleWrap.append(label);
+    if (item.archived) titleWrap.append(make('span', '已归档', 'classroom-archived-badge'));
+    const syncMeta = make('p', '正在读取学习记录…', 'muted classroom-sync-time');
+    syncMeta.setAttribute('role', 'status');
+    titleWrap.append(syncMeta);
+
+    const headerActions = make('div', null, 'study-actions classroom-header-actions');
+    const autoLabel = make('label', '', 'study-check classroom-auto-refresh');
+    const autoCheck = make('input');
+    autoCheck.type = 'checkbox';
+    autoCheck.checked = autoRefreshEnabled();
+    autoCheck.addEventListener('change', () => {
+      writeStored(autoRefreshKey, autoCheck.checked ? 'on' : 'off');
+      if (autoCheck.checked) startAutoRefresh();
+      else stopAutoRefresh();
+    });
+    autoLabel.append(autoCheck, make('span', '每 30 秒自动刷新'));
     const refresh = button('刷新数据', () => render(item));
     refresh.disabled = true;
-    title.append(label, refresh);
+    headerActions.append(autoLabel, refresh);
+    title.append(titleWrap, headerActions);
+
     const message = status();
     const invitation = inviteLink(item);
-    message.textContent = '正在读取学习记录…';
-    main.replaceChildren(title, invitation, message);
-    label.focus({ preventScroll: true });
+    const manage = manageClassPanel(item);
+    if (!silent) {
+      main.replaceChildren(title, invitation, manage, message);
+      label.focus({ preventScroll: true });
+    }
     try {
-      const [{ students }, assignments] = await Promise.all([
+      const [{ students, syncedAt }, assignments] = await Promise.all([
         request(`classes/${item.code}/students`), request(`classes/${item.code}/tasks`),
       ]);
       if (ownRevision !== revision) return;
       message.textContent = '';
-      const daily = roster(students);
-      if (students.length) invitation.before(daily);
-      else main.append(daily);
-      main.append(assignmentPanel(item, { ...assignments, students: students.length }), overview(students), ranking(students), sentenceReport(students));
+      syncMeta.textContent = `上次更新 ${formatSyncTime(syncedAt)}`;
+      const daily = roster(students, item);
+      const nodes = [title];
+      if (students.length) nodes.push(daily, invitation);
+      else nodes.push(invitation, daily);
+      nodes.push(manage, assignmentPanel(item, { ...assignments, students: students.length }), overview(students), ranking(students), sentenceReport(students));
+      main.replaceChildren(...nodes);
+      startAutoRefresh();
     } catch (error) {
       if (ownRevision !== revision) return;
       if (error.status === 401) return login(error.message);
+      syncMeta.textContent = '同步失败';
       message.textContent = error.message || '暂时无法读取学习记录。';
+      if (silent) main.append(message);
     } finally {
       refresh.disabled = false;
     }
   }
 
   async function loadClasses() {
-    ({ classes } = await request('classes'));
-    if (classes.length) render(classes[0]);
+    const payload = await request('classes');
+    classes = payload.classes || [];
+    serverPublicUrl = payload.publicUrl || '';
+    const first = orderedClasses()[0];
+    if (first) render(first);
     else createClass();
   }
 
@@ -473,6 +833,11 @@
       main.append(message);
     } finally {
       signOut.disabled = false;
+    }
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && selected && autoRefreshEnabled() && !document.querySelector('dialog[open]') && !main.querySelector('details[open]')) {
+      render(selected, { silent: true });
     }
   });
   loadClasses().catch((error) => login(error.status === 401 ? '' : error.message));

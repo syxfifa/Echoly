@@ -1242,6 +1242,17 @@ html .study-tasks-toolbar [aria-pressed="true"] {
   background: var(--accent);
 }
 
+html .classroom-danger {
+  color: #8c2f23;
+  border-color: #c98c82;
+}
+
+html .classroom-danger-primary {
+  border-color: #7d2519;
+  color: #fff;
+  background: #9c3324;
+}
+
 @media (min-width: 1001px) {
   html[data-palette="journal"] .study-nav {
     grid-template-columns: repeat(2, minmax(0, 1fr));
