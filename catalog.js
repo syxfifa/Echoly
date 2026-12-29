@@ -1,24 +1,38 @@
 'use strict';
 
-const book = globalThis.ECHOLY_GRADE4_UPPER;
 const byId = (id) => document.getElementById(id);
+const shelf = byId('book-shelf');
 const units = byId('units');
 const results = byId('results');
 const dayFilter = byId('day-filter');
 const search = byId('catalog-search');
 const detail = byId('detail-content');
 const modeButtons = [...document.querySelectorAll('[data-mode]')];
-const classCode = new URLSearchParams(location.search).get('class')?.trim().slice(0, 32) || '';
-if (classCode) byId('catalog-start').href = 'learn.html?' + new URLSearchParams({ class: classCode });
+const urlParams = new URLSearchParams(location.search);
+const classCode = urlParams.get('class')?.trim().slice(0, 32) || '';
+const requestedBook = urlParams.get('book')?.trim() || '';
+let currentBookId = EcholyBooks.resolveBookId(requestedBook || (!classCode ? EcholyBooks.rememberedBook() : ''));
+let book = EcholyBooks.get(currentBookId) || globalThis.ECHOLY_GRADE4_UPPER;
 const selectionStore = EcholyProgress.storageFor(window);
-let selection = EcholyProgress.readSelection(selectionStore, classCode);
+const selectionKeyScope = () => (classCode ? classCode : currentBookId !== EcholyBooks.defaultBookId ? 'book:' + currentBookId : '');
+let selection = EcholyProgress.readSelection(selectionStore, selectionKeyScope());
 const chosen = new Set(selection.ids);
 let visibleEntries = [];
 const practiceSelected = byId('practice-selected');
-practiceSelected.href = byId('catalog-start').href + '#selection';
+
+function updateEntryLinks() {
+  const query = new URLSearchParams();
+  if (classCode) query.set('class', classCode);
+  if (currentBookId !== EcholyBooks.defaultBookId) query.set('book', currentBookId);
+  const href = 'learn.html' + (query.toString() ? '?' + query : '');
+  byId('catalog-start').href = href;
+  practiceSelected.href = href + '#selection';
+}
+updateEntryLinks();
+
 function saveSelection(reset = false) {
   selection = { ...selection, ids: [...chosen], done: reset ? [] : selection.done };
-  EcholyProgress.saveSelection(selectionStore, classCode, selection);
+  EcholyProgress.saveSelection(selectionStore, selectionKeyScope(), selection);
 }
 function selectionStatus() {
   const checkbox = byId('select-results');
@@ -198,12 +212,82 @@ function setUnit(next) {
   renderResults();
 }
 
-for (const item of book.units) {
-  const control = button('', 'nav-button', () => setUnit(item));
-  control.value = item.id;
-  control.append(element('span', item.id, 'unit-code'), element('span', item.titleZh));
-  units.append(control);
+function buildUnits() {
+  units.replaceChildren();
+  for (const item of book.units) {
+    const control = button('', 'nav-button', () => setUnit(item));
+    control.value = item.id;
+    control.append(element('span', item.id, 'unit-code'), element('span', item.titleZh));
+    units.append(control);
+  }
 }
+
+function renderShelf() {
+  if (!shelf) return;
+  const heading = element('div', '', 'catalog-shelf-head');
+  heading.append(
+    element('span', EcholyBooks.series, 'catalog-shelf-title'),
+    element('span', `已上线 ${EcholyBooks.readyBooks().length} / ${EcholyBooks.list().length} 册`, 'muted catalog-shelf-count'),
+  );
+  const list = element('div', '', 'catalog-shelf-list');
+  const note = element('p', '', 'muted catalog-shelf-note');
+  note.setAttribute('role', 'status');
+  for (const meta of EcholyBooks.list()) {
+    const isReady = meta.status === 'ready';
+    const isActive = meta.id === currentBookId;
+    const chip = button('', 'catalog-book-chip', async () => {
+      if (!isReady) {
+        note.textContent = `${meta.title}（${meta.edition} · ${meta.structure}）待录入真实教材词表后开放。`;
+        return;
+      }
+      if (meta.id === currentBookId) {
+        note.textContent = '';
+        return;
+      }
+      note.textContent = `正在切换至 ${meta.title}…`;
+      try {
+        await applyBook(meta.id, true);
+        note.textContent = '';
+      } catch {
+        note.textContent = `暂时无法加载 ${meta.title}。`;
+      }
+    });
+    chip.setAttribute('aria-pressed', String(isActive));
+    chip.dataset.status = meta.status;
+    chip.append(
+      element('strong', meta.shortTitle),
+      element('small', isReady ? meta.edition : '待录入'),
+    );
+    list.append(chip);
+  }
+  shelf.replaceChildren(heading, list, note);
+}
+
+async function applyBook(bookId, updateUrl = false) {
+  const resolved = EcholyBooks.resolveBookId(bookId);
+  const loaded = await EcholyBooks.load(resolved);
+  currentBookId = resolved;
+  book = loaded;
+  EcholyBooks.rememberBook(resolved);
+  EcholySpeech.useBook(book);
+  if (updateUrl) {
+    const nextUrl = new URL(location.href);
+    if (resolved === EcholyBooks.defaultBookId) nextUrl.searchParams.delete('book');
+    else nextUrl.searchParams.set('book', resolved);
+    history.replaceState(null, '', nextUrl);
+  }
+  selection = EcholyProgress.readSelection(selectionStore, selectionKeyScope());
+  chosen.clear();
+  for (const id of selection.ids) chosen.add(id);
+  updateEntryLinks();
+  byId('book-title').textContent = book.title;
+  byId('book-summary').textContent = `${book.units.length} 个单元 · ${book.entries.length} 条词汇 · ${book.sentences.length} 条句子`;
+  byId('source').textContent = `教材词包源自《${book.source}》`;
+  buildUnits();
+  renderShelf();
+  setUnit(book.units[0]);
+}
+
 for (const control of modeButtons) {
   control.addEventListener('click', () => {
     mode = control.dataset.mode;
@@ -212,13 +296,12 @@ for (const control of modeButtons) {
     renderResults();
   });
 }
-byId('book-summary').textContent = `${book.units.length} 个单元 · ${book.entries.length} 条词汇 · ${book.sentences.length} 条句子`;
-byId('source').textContent = `教材词包源自《${book.source}》`;
 dayFilter.addEventListener('change', renderResults);
 search.addEventListener('input', renderResults);
 document.querySelector('.catalog-back').addEventListener('click', (event) => {
   event.preventDefault();
   (results.querySelector('[aria-pressed="true"]') ?? search).focus();
 });
-setUnit(unit);
-if (!suggested.hidden && selection.autoDate !== EcholyProgress.dateKey()) suggested.click();
+applyBook(currentBookId, false).then(() => {
+  if (!suggested.hidden && selection.autoDate !== EcholyProgress.dateKey()) suggested.click();
+});

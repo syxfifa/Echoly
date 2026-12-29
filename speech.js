@@ -1,8 +1,14 @@
 'use strict';
 
 (() => {
-  const book = globalThis.ECHOLY_GRADE4_UPPER;
-  const clips = new Map([...book.entries, ...book.sentences].map((entry) => [entry.english, entry.audio]));
+  let activeBook = globalThis.EcholyBooks?.get() || globalThis.ECHOLY_GRADE4_UPPER;
+  let clips = new Map();
+  function useBook(nextBook) {
+    if (!nextBook) return;
+    activeBook = nextBook;
+    clips = new Map([...(nextBook.entries || []), ...(nextBook.sentences || [])].map((entry) => [entry.english, entry.audio]));
+  }
+  useBook(activeBook);
   const failure = '当前无法播放发音。请检查设备音量，或联网后重试。';
   let active;
 
@@ -86,9 +92,11 @@
     status.textContent = '正在加载示范发音…';
     playback.timer = setTimeout(fallback, 8000);
     document.body.append(audio);
-    audio.src = `pronunciation/${encodeURIComponent(clip)}`;
+    const bookPrefix = activeBook?.id && activeBook.id !== 'grade4-upper'
+      ? `${encodeURIComponent(activeBook.id)}/` : '';
+    audio.src = `pronunciation/${bookPrefix}${encodeURIComponent(clip)}`;
     audio.play().catch(fallback);
   }
 
-  globalThis.EcholySpeech = { stop, play };
+  globalThis.EcholySpeech = { stop, play, useBook };
 })();

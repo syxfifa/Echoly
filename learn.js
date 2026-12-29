@@ -1,7 +1,6 @@
 'use strict';
 
 (() => {
-  const book = globalThis.ECHOLY_GRADE4_UPPER;
   const { dateKey, normalize, open, storageFor, quizModes, readSelection, saveSelection } = EcholyProgress;
   const store = storageFor(window);
   const params = new URLSearchParams(location.search);
@@ -19,6 +18,10 @@
   const initialView = currentTaskId ? 'assignment'
     : requestedView === 'tasks' ? 'tasks'
       : location.hash === '#selection' ? 'manual' : 'today';
+  const requestedBook = params.get('book')?.trim() || '';
+  let bookId = EcholyBooks.resolveBookId(requestedBook || (!invited ? EcholyBooks.rememberedBook() : ''));
+  let book = EcholyBooks.get(bookId) || globalThis.ECHOLY_GRADE4_UPPER;
+  EcholySpeech.useBook(book);
   const profileKey = 'echoly:profile:' + encodeURIComponent(classCode);
   const byId = (id) => document.getElementById(id);
   const main = byId('study');
@@ -28,8 +31,14 @@
   const navButtons = [...navigation.querySelectorAll('[data-view]')];
   const moreToggle = byId('study-more-toggle');
   const moreLabel = moreToggle?.querySelector('.study-more-label');
-  if (classCode) byId('study-catalog').href = 'index.html?' + new URLSearchParams({ class: classCode });
-  const sentences = book.sentences.map((entry, index) => ({ ...entry, id: index + 1 }));
+  function updateCatalogLink() {
+    const query = new URLSearchParams();
+    if (classCode) query.set('class', classCode);
+    if (book.id !== EcholyBooks.defaultBookId) query.set('book', book.id);
+    byId('study-catalog').href = 'index.html' + (query.toString() ? '?' + query : '');
+  }
+  updateCatalogLink();
+  let sentences = book.sentences.map((entry, index) => ({ ...entry, id: index + 1 }));
   let profile = store.get(profileKey);
   let record = profile ? open(store, book.id, { classCode, name: profile }) : null;
   let practiceUnit;
@@ -44,6 +53,20 @@
   let planSaved = false;
   let taskList = { loading: false, loaded: false, error: '', className: '', today: '', tasks: [] };
   const personalKey = (name) => 'echoly:personal:' + encodeURIComponent(name);
+  const selectionScope = () => (classCode ? classCode : book.id !== EcholyBooks.defaultBookId ? 'book:' + book.id : '');
+
+  async function switchBook(nextBookId) {
+    const resolved = EcholyBooks.resolveBookId(nextBookId);
+    if (resolved === book.id && EcholyBooks.get(resolved)) return;
+    const loaded = await EcholyBooks.load(resolved, { withTiming: true });
+    bookId = resolved;
+    book = loaded;
+    sentences = book.sentences.map((entry, index) => ({ ...entry, id: index + 1 }));
+    EcholySpeech.useBook(book);
+    if (!invited) EcholyBooks.rememberBook(book.id);
+    updateCatalogLink();
+    if (profile) record = open(store, book.id, { classCode, name: profile });
+  }
 
   function setMobileNavExpanded(expanded) {
     navigation.dataset.expanded = String(expanded);
@@ -54,11 +77,11 @@
   }
 
   function currentStudentCode() {
-    return classroomSync?.studentCode?.() || getEcholyStudentCode(store, classCode, profile);
+    return classroomSync?.studentCode?.() || getEcholyStudentCode(store, classCode, profile, book.id);
   }
 
   function currentDuplicateName() {
-    return classroomSync?.duplicateName?.() || hasEcholyDuplicateName(store, classCode, profile);
+    return classroomSync?.duplicateName?.() || hasEcholyDuplicateName(store, classCode, profile, book.id);
   }
 
   function syncActive() {
@@ -75,7 +98,7 @@
       return;
     }
     classroomSync = createEcholyStudentSync({
-      store, classCode, name: profile, progress: record,
+      store, classCode, bookId: book.id, name: profile, progress: record,
       setStatus(text) {
         syncStatus.textContent = text;
         updateRecoveryCode?.();
@@ -374,7 +397,8 @@
         submit.disabled = true;
         try {
           const restored = await restoreEcholyStudent(store, classCode, typedName, rawCode,
-            (resolvedName) => open(store, book.id, { classCode, name: resolvedName }));
+            (resolvedName, resolvedBookId) => open(store, resolvedBookId || book.id, { classCode, name: resolvedName }), book.id);
+          if (restored.bookId && restored.bookId !== book.id) await switchBook(restored.bookId);
           nextName = restored.name;
           nextRecord = restored.progress;
           input.value = nextName;
@@ -395,7 +419,7 @@
       startSync();
     });
 
-    const subtitle = invited ? '班级邀请 · 四年级英语上册' : classCode ? '班级 ' + classCode : '四年级英语上册';
+    const subtitle = invited ? `班级邀请 · ${book.title}` : classCode ? '班级 ' + classCode : book.title;
     const intro = invited ? '填写姓名或昵称后即可加入，系统会为你生成好记的 8 位学生码。'
       : '填写姓名或昵称后即可开始。进度保存在当前浏览器，也可开启个人同步获取 8 位学生码。';
     main.append(page(profile ? '学习档案' : '开始学习', subtitle), panel(codeShowcase, node('p', intro, 'muted'), form));
@@ -671,7 +695,7 @@
     const current = getProgress();
     const isReview = kind === 'review';
     const manual = kind === 'manual';
-    const selection = manual ? readSelection(store, classCode) : null;
+    const selection = manual ? readSelection(store, selectionScope()) : null;
     const entry = isReview ? current.due[0] : manual
       ? book.entries.find((item) => selection.ids.includes(item.id) && !selection.done.includes(item.id)) : current.next;
     const title = isReview ? '复习旧词' : manual ? '自选词跟读' : '自然拼读学新词';
@@ -720,7 +744,7 @@
         if (manual) {
           selection.done.push(entry.id);
           selection.last = { id: entry.id, unit: entry.unit, day: entry.day, date: today };
-          saveSelection(store, classCode, selection);
+          saveSelection(store, selectionScope(), selection);
           if (!latest.known.some((item) => item.id === entry.id)) record.complete('learn', entry.id, today, elapsed(start));
           else if (latest.due.some((item) => item.id === entry.id)) record.complete('review', entry.id, today, elapsed(start), true);
         } else record.complete(kind === 'new' ? 'learn' : kind, entry.id, today, elapsed(start), correct);
@@ -1066,7 +1090,7 @@
       const today = dateKey();
       const wordIds = new Set(record.events().filter((event) => event.kind === 'learn' && event.day === today).map((event) => event.id));
       const report = tools.report(getProgress(), view === 'today-report', profile, book.entries.filter((entry) => wordIds.has(entry.id)),
-        (text, message) => EcholySpeech.play(text, message));
+        (text, message) => EcholySpeech.play(text, message), book.title);
       if (view === 'today-report') report.at(-1).append(actions(button('再练错题', () => show('mistakes'))));
       main.append(...report);
     } else if (view === 'rewards') main.append(...tools.rewards(getProgress()));
@@ -1099,6 +1123,20 @@
     disposeRecorder?.();
   });
   addEventListener('pageshow', (event) => { if (event.persisted) show(activeView, false); });
-  show(initialView, false);
-  startSync();
+  async function boot() {
+    if (invited && /^https?:$/.test(location.protocol)) {
+      try {
+        const res = await fetch(`api/study-tasks/${encodeURIComponent(classCode)}`);
+        if (res.ok) {
+          const info = await res.json();
+          if (info.bookId) await switchBook(info.bookId);
+        }
+      } catch {}
+    } else if (bookId !== EcholyBooks.defaultBookId) {
+      try { await switchBook(bookId); } catch {}
+    }
+    show(initialView, false);
+    startSync();
+  }
+  boot();
 })();

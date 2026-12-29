@@ -7,6 +7,26 @@
 .catalog-selection input, .catalog-selectable input { accent-color: var(--accent); width: 20px; height: 20px; vertical-align: middle; }
 .catalog-selectable { display: grid; grid-template-columns: 28px minmax(0, 1fr); align-items: center; }
 .catalog-heading { margin-bottom: 16px; }
+.catalog-shelf { padding: 14px 16px; margin-bottom: 16px; display: grid; gap: 10px; }
+.catalog-shelf-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.catalog-shelf-title { font-weight: 700; font-size: .95rem; }
+.catalog-shelf-count { font-size: .82rem; }
+.catalog-shelf-list { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
+.catalog-book-chip {
+  display: grid; gap: 2px; justify-items: center; text-align: center;
+  min-height: 48px; padding: 7px 6px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--solid); color: var(--ink);
+  cursor: pointer; font: inherit; transition: border-color .15s, background .15s;
+}
+.catalog-book-chip strong { font-size: .92rem; line-height: 1.2; }
+.catalog-book-chip small { font-size: .72rem; color: var(--muted); line-height: 1.2; }
+.catalog-book-chip[aria-pressed="true"] {
+  background: var(--accent); color: #fff; border-color: var(--accent);
+}
+.catalog-book-chip[aria-pressed="true"] small { color: rgba(255, 255, 255, .86); }
+.catalog-book-chip[data-status="planned"] { opacity: .66; border-style: dashed; }
+.catalog-shelf-note { font-size: .84rem; min-height: 1.2em; margin: 0; }
+.catalog-shelf-note:empty { display: none; }
 .catalog-units button { align-items: center; }
 .catalog-units [aria-current="true"] {
   color: var(--ink); background: var(--surface); border-color: var(--rim); font-weight: 650;
@@ -49,10 +69,14 @@
 .catalog-audio-status { margin-top: 8px; font-size: .82rem; }
 .catalog-back { display: none; }
 @media (max-width: 1100px) {
+  .catalog-shelf-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .catalog-units .nav-button { gap: 5px; padding-inline: 8px; }
   .catalog-layout { grid-template-columns: minmax(0, 1.17fr) minmax(0, 1fr); gap: 12px; }
 }
 @media (max-width: 760px) {
+  .catalog-shelf { padding: 12px; }
+  .catalog-shelf-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .catalog-book-chip { padding: 6px 4px; min-height: 46px; }
   .catalog-layout { grid-template-columns: minmax(0, 1fr); }
   .catalog-detail { position: static; }
   .catalog-back { display: inline-flex; }

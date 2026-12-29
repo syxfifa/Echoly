@@ -1237,10 +1237,15 @@ html[data-palette="chalk"] main .study-sync {
 }
 
 html .study-tasks-toolbar [aria-pressed="true"],
-html .classroom-tabs [aria-pressed="true"] {
+html .classroom-tabs [aria-pressed="true"],
+html .catalog-book-chip[aria-pressed="true"] {
   border-color: var(--accent);
   color: var(--on-accent);
   background: var(--accent);
+}
+html .catalog-book-chip[aria-pressed="true"] small {
+  color: var(--on-accent);
+  opacity: .85;
 }
 
 html .classroom-danger {

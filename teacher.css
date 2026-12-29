@@ -4,6 +4,11 @@
 .classroom-header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: start; margin-bottom: 14px; }
 .classroom-header h1 { overflow-wrap: anywhere; }
 .classroom-title-wrap { display: grid; gap: 4px; min-width: 0; }
+.classroom-title-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.classroom-book-badge {
+  display: inline-flex; width: max-content; padding: 2px 8px; border-radius: 999px;
+  font-size: .78rem; font-weight: 650; background: var(--wash); color: var(--ink); border: 1px solid var(--line);
+}
 .classroom-sync-time { font-size: .85rem; }
 .classroom-archived-badge {
   justify-self: start; padding: 2px 10px; border-radius: 999px; font-size: .8rem; font-weight: 700;

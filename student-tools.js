@@ -74,7 +74,7 @@ globalThis.makeEcholyStudentTools = function makeEcholyStudentTools({ node, butt
     ];
   }
 
-  function report(score, todayOnly, profile, words, pronounce) {
+  function report(score, todayOnly, profile, words, pronounce, bookTitle = '四年级英语上册') {
     const current = score.recent.at(-1);
     const newGoal = Math.min(score.dailyGoal, score.totalWords - score.known.length + current.learned);
     const reviewGoal = current.reviews + score.due.length;
@@ -181,7 +181,7 @@ globalThis.makeEcholyStudentTools = function makeEcholyStudentTools({ node, butt
         weeklyShare,
       );
     }
-    const heading = page(title, todayOnly ? current.day : '四年级英语上册');
+    const heading = page(title, todayOnly ? current.day : bookTitle);
     if (!todayOnly) return [heading, content];
     const rating = node('p', '', 'report-rating');
     for (let i = 0; i < 3; i += 1) {

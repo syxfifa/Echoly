@@ -1,9 +1,9 @@
 'use strict';
 
-const cacheName = 'echoly-shell-1.15.0';
+const cacheName = 'echoly-shell-1.16.0';
 const assets = [
   'index.html', 'learn.html', 'teacher.html', 'catalog.css', 'learn.css', 'teacher.css', 'playful.css', 'theme.js', 'design/preview.css',
-  'data/grade4-upper.js', 'data/phonics.js', 'catalog.js', 'learn.js', 'teacher.js', 'speech.js', 'recorder.js', 'progress.js',
+  'data/books.js', 'data/grade4-upper.js', 'data/phonics.js', 'catalog.js', 'learn.js', 'teacher.js', 'speech.js', 'recorder.js', 'progress.js',
   'data/pronunciation-timing.js',
   'student-sync.js', 'practice.js', 'student-tools.js', 'clipboard.js', 'pwa.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
 ];
@@ -25,9 +25,16 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== scope.origin) return;
   if (url.pathname === scope.pathname) url.pathname += 'index.html';
-  if (!cached.has(url.pathname)) return;
+  const dynamicBookAsset = /\/data\/(?:books\/[a-z0-9-]+\.js|audio\/[a-z0-9-]+-timing\.js)$/.test(url.pathname);
+  if (!cached.has(url.pathname) && !dynamicBookAsset) return;
   url.search = '';
-  event.respondWith(fetch(request).catch(async () => {
+  event.respondWith(fetch(request).then(async (response) => {
+    if (dynamicBookAsset && response.ok) {
+      const cache = await caches.open(cacheName);
+      cache.put(url.href, response.clone()).catch(() => {});
+    }
+    return response;
+  }).catch(async () => {
     const cache = await caches.open(cacheName);
     return await cache.match(url.href) ?? Response.error();
   }));

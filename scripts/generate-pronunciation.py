@@ -51,13 +51,27 @@ def write_pack(pack_path, index_path, index, pack):
     )
 
 
-def load_lessons(root):
+def load_book_meta(root, book_id):
     return json.loads(subprocess.check_output([
         "node", "-e", """
-        require('./data/grade4-upper.js');
+        require('./data/books.js');
+        const meta = EcholyBooks.getMeta(process.argv[1]);
+        if (!meta) throw new Error('Unknown book: ' + process.argv[1]);
+        process.stdout.write(JSON.stringify(meta));
+        """, book_id,
+    ], cwd=root))
+
+
+def load_lessons(root, book_id="grade4-upper"):
+    meta = load_book_meta(root, book_id)
+    return json.loads(subprocess.check_output([
+        "node", "-e", """
+        require('./data/books.js');
+        require('./' + process.argv[1]);
         require('./data/phonics.js');
         const { parts, clip, sequence, interval, splitRate, wholeRate, isLongPhrase } = EcholyPhonics;
-        const book = ECHOLY_GRADE4_UPPER;
+        const book = EcholyBooks.get(process.argv[2]);
+        if (!book) throw new Error('Book not loaded: ' + process.argv[2]);
         const lessons = book.entries.map(({ id, english, audio }) => ({
           audio, long: isLongPhrase(english),
           sequences: ['phonics', 'syllables'].map(mode => [
@@ -66,7 +80,7 @@ def load_lessons(root):
           ]),
         }));
         process.stdout.write(JSON.stringify([book, lessons, { interval, splitRate, wholeRate }]));
-        """,
+        """, meta["script"], book_id,
     ], cwd=root))
 
 
@@ -133,24 +147,29 @@ def aligned_sequences(lessons, timing, clips, ffmpeg):
     return timestamps
 
 
-def save_clips(clips, timestamps, pack_path, index_path):
+def save_clips(clips, timestamps, pack_path, index_path, timing_path=None):
+    pack_path.parent.mkdir(parents=True, exist_ok=True)
+    index_path.parent.mkdir(parents=True, exist_ok=True)
     index, pack = {}, bytearray()
     for name, audio in clips.items():
         index[name] = [len(pack), len(audio)]
         pack.extend(audio)
     write_pack(pack_path, index_path, index, pack)
-    timing_path = index_path.with_name("pronunciation-timing.js")
-    timing_path.write_text(
-        "'use strict';\n\nglobalThis.ECHOLY_SPLIT_TIMINGS = {\n" +
+    target_timing = timing_path or index_path.with_name("pronunciation-timing.js")
+    target_timing.parent.mkdir(parents=True, exist_ok=True)
+    target_timing.write_text(
+        "'use strict';\n\nObject.assign(globalThis.ECHOLY_SPLIT_TIMINGS ??= {}, {\n" +
         ",\n".join(f"  {json.dumps(name)}: {json.dumps(ends)}" for name, ends in timestamps.items()) +
-        "\n};\n", encoding="utf-8", newline="\n",
+        "\n});\n", encoding="utf-8", newline="\n",
     )
     print(f"Bundled {len(index)} clips ({len(pack)} bytes)")
 
 
-def import_original(root, archive, pack_path, index_path):
+def import_original(root, archive, pack_path, index_path, book_id="grade4-upper"):
+    meta = load_book_meta(root, book_id)
     book = json.loads(subprocess.check_output([
-        "node", "-e", "require('./data/grade4-upper.js'); process.stdout.write(JSON.stringify(ECHOLY_GRADE4_UPPER))",
+        "node", "-e", "require('./data/books.js'); require('./' + process.argv[1]); process.stdout.write(JSON.stringify(EcholyBooks.get(process.argv[2])))",
+        meta["script"], book_id,
     ], cwd=root))
     originals = {entry["audio"] for entry in book["entries"] + book["sentences"]}
     old_index = json.loads(index_path.read_text(encoding="utf-8"))
@@ -185,20 +204,23 @@ def import_original(root, archive, pack_path, index_path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model", nargs="?", type=Path, help="Piper ONNX voice with its adjacent JSON config")
+    parser.add_argument("--book", default="grade4-upper", help="Book ID registered in data/books.js (default: grade4-upper)")
     parser.add_argument("--original-pack", type=Path, help="Replace the whole-item recordings using a local ZIP with audio/ entries")
     parser.add_argument("--segments-only", action="store_true", help="Keep the existing whole-item clips")
     parser.add_argument("--align-sequences", action="store_true", help="Rebuild split tracks using the current individual and whole-item clips")
     parser.add_argument("--ffmpeg", default="ffmpeg", help="Path to the FFmpeg executable used for pitch-preserving slowdown")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
-    pack_path = root / "data/pronunciation.pack"
-    index_path = root / "data/pronunciation.json"
+    meta = load_book_meta(root, args.book)
+    pack_path = root / meta["audioPack"]
+    index_path = root / meta["audioIndex"]
+    timing_path = root / meta["timingScript"]
     if args.original_pack:
         if args.model or args.segments_only or args.align_sequences:
             parser.error("--original-pack cannot be combined with synthesis options")
-        import_original(root, args.original_pack, pack_path, index_path)
+        import_original(root, args.original_pack, pack_path, index_path, args.book)
         return
-    book, lessons, timing = load_lessons(root)
+    book, lessons, timing = load_lessons(root, args.book)
     if args.align_sequences:
         if args.model or args.segments_only:
             parser.error("--align-sequences cannot be combined with synthesis options")
@@ -206,7 +228,7 @@ def main():
         old_index = json.loads(index_path.read_text(encoding="utf-8"))
         clips = {name: old_pack[offset:offset + length] for name, (offset, length) in old_index.items()}
         timestamps = aligned_sequences(lessons, timing, clips, args.ffmpeg)
-        save_clips(clips, timestamps, pack_path, index_path)
+        save_clips(clips, timestamps, pack_path, index_path, timing_path)
         return
     if not args.model:
         parser.error("Supply a Piper model or --original-pack")
@@ -244,7 +266,7 @@ def main():
                 pcm = render(voice, prompt, config if raw else hint_config)
                 clips[clip] = encode(pcm + bytes(2 * round(0.3 * sr)), sr)
     timestamps = aligned_sequences(lessons, timing, clips, args.ffmpeg)
-    save_clips(clips, timestamps, pack_path, index_path)
+    save_clips(clips, timestamps, pack_path, index_path, timing_path)
 
 
 if __name__ == "__main__":

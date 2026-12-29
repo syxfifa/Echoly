@@ -1,15 +1,20 @@
 'use strict';
 
-function echolyDeviceKey(classCode, name) {
-  return 'echoly:device:' + encodeURIComponent(classCode) + ':' + encodeURIComponent(name);
+function echolyScope(classCode, bookId) {
+  if (classCode) return encodeURIComponent(classCode);
+  return bookId && bookId !== 'grade4-upper' ? 'book:' + encodeURIComponent(bookId) : '';
 }
 
-function echolyStudentCodeKey(classCode, name) {
-  return 'echoly:student-code:' + encodeURIComponent(classCode) + ':' + encodeURIComponent(name);
+function echolyDeviceKey(classCode, name, bookId) {
+  return 'echoly:device:' + echolyScope(classCode, bookId) + ':' + encodeURIComponent(name);
 }
 
-function echolyDuplicateNameKey(classCode, name) {
-  return 'echoly:duplicate-name:' + encodeURIComponent(classCode) + ':' + encodeURIComponent(name);
+function echolyStudentCodeKey(classCode, name, bookId) {
+  return 'echoly:student-code:' + echolyScope(classCode, bookId) + ':' + encodeURIComponent(name);
+}
+
+function echolyDuplicateNameKey(classCode, name, bookId) {
+  return 'echoly:duplicate-name:' + echolyScope(classCode, bookId) + ':' + encodeURIComponent(name);
 }
 
 function generateEcholyDeviceKey() {
@@ -26,10 +31,10 @@ function isEcholyStudentCode(value) {
 
 globalThis.normalizeEcholyStudentCode = normalizeEcholyStudentCode;
 globalThis.isEcholyStudentCode = isEcholyStudentCode;
-globalThis.getEcholyStudentCode = (store, classCode, name) => (name ? store.get(echolyStudentCodeKey(classCode, name)) || '' : '');
-globalThis.hasEcholyDuplicateName = (store, classCode, name) => Boolean(name && store.get(echolyDuplicateNameKey(classCode, name)) === '1');
+globalThis.getEcholyStudentCode = (store, classCode, name, bookId) => (name ? store.get(echolyStudentCodeKey(classCode, name, bookId)) || '' : '');
+globalThis.hasEcholyDuplicateName = (store, classCode, name, bookId) => Boolean(name && store.get(echolyDuplicateNameKey(classCode, name, bookId)) === '1');
 
-globalThis.restoreEcholyStudent = async function restoreEcholyStudent(store, classCode, name, recoveryCode, progressOrFactory) {
+globalThis.restoreEcholyStudent = async function restoreEcholyStudent(store, classCode, name, recoveryCode, progressOrFactory, bookId = 'grade4-upper') {
   const raw = typeof recoveryCode === 'string' ? recoveryCode.trim() : '';
   const studentCode = isEcholyStudentCode(raw) ? normalizeEcholyStudentCode(raw) : '';
   const legacyDeviceKey = !studentCode && /^[0-9a-f]{64}$/i.test(raw) ? raw.toLowerCase() : '';
@@ -39,13 +44,13 @@ globalThis.restoreEcholyStudent = async function restoreEcholyStudent(store, cla
   if (legacyDeviceKey && !name) {
     throw new Error('使用旧版 64 位续学码恢复时，请先填写原来的姓名或昵称。');
   }
-  const existingForInput = name ? store.get(echolyDeviceKey(classCode, name)) : '';
+  const existingForInput = name ? store.get(echolyDeviceKey(classCode, name, bookId)) : '';
   const deviceKey = legacyDeviceKey || (/^[0-9a-f]{64}$/.test(existingForInput || '') ? existingForInput : generateEcholyDeviceKey());
   const response = await fetch('api/student/sync', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      classCode, name: name || '', deviceKey,
+      classCode, name: name || '', deviceKey, bookId,
       ...(studentCode && { studentCode }),
       events: [], resume: true,
     }),
@@ -59,11 +64,12 @@ globalThis.restoreEcholyStudent = async function restoreEcholyStudent(store, cla
     }
     throw new Error(failure.error || '暂时无法恢复，请检查连接。');
   }
-  const { name: serverName, studentCode: confirmedCode, events = [], goal, duplicateName } = await response.json();
+  const { name: serverName, studentCode: confirmedCode, bookId: serverBookId, events = [], goal, duplicateName } = await response.json();
+  const resolvedBookId = serverBookId || bookId;
   const resolvedName = serverName || name;
-  const progress = typeof progressOrFactory === 'function' ? progressOrFactory(resolvedName) : progressOrFactory;
-  const keySlot = echolyDeviceKey(classCode, resolvedName);
-  const codeSlot = echolyStudentCodeKey(classCode, resolvedName);
+  const progress = typeof progressOrFactory === 'function' ? progressOrFactory(resolvedName, resolvedBookId) : progressOrFactory;
+  const keySlot = echolyDeviceKey(classCode, resolvedName, resolvedBookId);
+  const codeSlot = echolyStudentCodeKey(classCode, resolvedName, resolvedBookId);
   const storedKey = store.get(keySlot);
   const storedCode = store.get(codeSlot);
   const effectiveCode = confirmedCode || studentCode;
@@ -78,17 +84,17 @@ globalThis.restoreEcholyStudent = async function restoreEcholyStudent(store, cla
   }
   store.set(keySlot, studentCode ? (storedKey || deviceKey) : legacyDeviceKey);
   if (effectiveCode) store.set(codeSlot, effectiveCode);
-  store.set(echolyDuplicateNameKey(classCode, resolvedName), duplicateName ? '1' : '');
+  store.set(echolyDuplicateNameKey(classCode, resolvedName, resolvedBookId), duplicateName ? '1' : '');
   progress.merge(events);
   progress.mergeGoal(goal);
-  return { name: resolvedName, studentCode: effectiveCode || '', duplicateName: Boolean(duplicateName), progress };
+  return { name: resolvedName, bookId: resolvedBookId, studentCode: effectiveCode || '', duplicateName: Boolean(duplicateName), progress };
 };
 
-globalThis.createEcholyStudentSync = function createEcholyStudentSync({ store, classCode, name, progress, setStatus, onMerge, onMeta }) {
+globalThis.createEcholyStudentSync = function createEcholyStudentSync({ store, classCode, bookId = 'grade4-upper', name, progress, setStatus, onMerge, onMeta }) {
   const sent = new Set();
-  const key = echolyDeviceKey(classCode, name);
-  const codeKey = echolyStudentCodeKey(classCode, name);
-  const duplicateKey = echolyDuplicateNameKey(classCode, name);
+  const key = echolyDeviceKey(classCode, name, bookId);
+  const codeKey = echolyStudentCodeKey(classCode, name, bookId);
+  const duplicateKey = echolyDuplicateNameKey(classCode, name, bookId);
   let deviceKey = store.get(key);
   if (!deviceKey) {
     deviceKey = generateEcholyDeviceKey();
@@ -123,7 +129,7 @@ globalThis.createEcholyStudentSync = function createEcholyStudentSync({ store, c
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            classCode, name, deviceKey,
+            classCode, bookId, name, deviceKey,
             ...(studentCode && { studentCode }),
             events, pull: getEvents,
             ...(goal && { goal }),

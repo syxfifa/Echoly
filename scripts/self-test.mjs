@@ -3,6 +3,10 @@ import { readFileSync } from 'node:fs';
 import { Script, runInNewContext } from 'node:vm';
 import { checkClassroom } from './classroom-self-test.mjs';
 import { checkAutoHttps } from './auto-https-self-test.mjs';
+import { importBook } from './import-book.mjs';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 function parseVersion(version) {
   assert.match(version, /^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$/,
@@ -259,8 +263,36 @@ assert.equal(context.scoreEcholyRecording(voiced, 8000, 'run fast').stars, 3);
 const worker = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
 new Script(worker, { filename: 'sw.js' });
 assert.ok(worker.includes(`echoly-shell-${versionLine}`));
+assert.match(worker, /data\/books\.js/);
 assert.match(worker, /theme\.js/);
 assert.match(worker, /playful\.css/);
+
+const booksContext = {};
+runInNewContext(readFileSync(new URL('../data/books.js', import.meta.url), 'utf8'), booksContext);
+assert.equal(booksContext.ECHOLY_BOOKS.defaultBookId, 'grade4-upper');
+assert.equal(booksContext.ECHOLY_BOOKS.catalog.length, 8);
+assert.equal(booksContext.EcholyBooks.readyBooks().length, 1);
+assert.equal(booksContext.EcholyBooks.resolveBookId('grade3-upper'), 'grade4-upper');
+const importDir = mkdtempSync(join(tmpdir(), 'echoly-import-'));
+try {
+  const sampleCsv = join(importDir, 'sample.csv');
+  const sampleOut = join(importDir, 'grade4-lower.js');
+  writeFileSync(sampleCsv, [
+    'unit,unitTitle,unitTitleZh,day,kind,english,chinese,syllables,keyword',
+    'U1,Sample Unit,示例单元,1,word,run,跑,run,',
+    'U1,Sample Unit,示例单元,1,phrase,run fast,跑得快,run-fast,',
+    'U1,Sample Unit,示例单元,1,sentence,I can run fast.,我能跑得快。,,run fast',
+  ].join('\n'), 'utf8');
+  const imported = await importBook({ bookId: 'grade4-lower', inputPath: sampleCsv, outPath: sampleOut, source: '测试样本' });
+  assert.equal(imported.units, 1);
+  assert.equal(imported.entries, 2);
+  assert.equal(imported.sentences, 1);
+  assert.deepEqual(imported.missingPhonics, []);
+  runInNewContext(readFileSync(sampleOut, 'utf8'), booksContext);
+  assert.equal(booksContext.EcholyBooks.get('grade4-upper'), null);
+} finally {
+  rmSync(importDir, { recursive: true, force: true });
+}
 const manifest = JSON.parse(readFileSync(new URL('../manifest.webmanifest', import.meta.url), 'utf8'));
 for (const icon of manifest.icons) assert.equal(readFileSync(new URL('../' + icon.src, import.meta.url))[0], 0x89);
 const compose = readFileSync(new URL('../compose.yaml', import.meta.url), 'utf8');

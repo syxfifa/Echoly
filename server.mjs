@@ -9,15 +9,39 @@ import { emptyState, readState, replaceState } from './state-file.mjs';
 import { createAcmeServer, validateAcmeDomain, watchCertificate } from './auto-https.mjs';
 
 const version = (await readFile(new URL('VERSION', import.meta.url), 'utf8')).trim();
-const pronunciation = JSON.parse(await readFile(new URL('data/pronunciation.json', import.meta.url), 'utf8'));
-const pronunciationData = await readFile(new URL('data/pronunciation.pack', import.meta.url));
 
 const context = {};
-for (const file of ['data/grade4-upper.js', 'progress.js']) {
+for (const file of ['data/books.js', 'progress.js']) {
   runInNewContext(await readFile(new URL(file, import.meta.url), 'utf8'), context);
 }
-const book = context.ECHOLY_GRADE4_UPPER;
+const bookCatalog = context.ECHOLY_BOOKS;
+const defaultBookId = bookCatalog.defaultBookId;
+const booksById = new Map();
+const audioPacks = new Map();
+const bookFiles = [];
+
+for (const meta of bookCatalog.catalog) {
+  if (meta.status !== 'ready') continue;
+  runInNewContext(await readFile(new URL(meta.script, import.meta.url), 'utf8'), context);
+  const loadedBook = context.EcholyBooks.get(meta.id);
+  if (!loadedBook) throw new Error(`Book ${meta.id} failed to register from ${meta.script}`);
+  booksById.set(meta.id, loadedBook);
+  bookFiles.push(meta.script);
+  if (meta.timingScript) bookFiles.push(meta.timingScript);
+  if (meta.audioIndex && meta.audioPack) {
+    try {
+      const index = JSON.parse(await readFile(new URL(meta.audioIndex, import.meta.url), 'utf8'));
+      const pack = await readFile(new URL(meta.audioPack, import.meta.url));
+      audioPacks.set(meta.id, { index, pack });
+    } catch (error) {
+      if (meta.id === defaultBookId || error.code !== 'ENOENT') throw error;
+    }
+  }
+}
+const defaultBook = booksById.get(defaultBookId);
 const { dateKey, summarize, eventKey, quizModes, dailyPlan } = context.EcholyProgress;
+const bookForId = (bookId) => booksById.get(bookId) ?? defaultBook;
+const classBookId = (classroom) => (classroom?.bookId && booksById.has(classroom.bookId) ? classroom.bookId : defaultBookId);
 const fileTypes = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -30,15 +54,30 @@ const files = new Set([
   'index.html', 'learn.html', 'teacher.html', 'catalog.css', 'learn.css', 'teacher.css', 'playful.css', 'theme.js',
   'catalog.js', 'learn.js', 'teacher.js', 'progress.js', 'speech.js', 'recorder.js', 'student-sync.js',
   'practice.js', 'student-tools.js', 'clipboard.js', 'pwa.js', 'sw.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
-  'data/grade4-upper.js', 'data/phonics.js', 'data/pronunciation-timing.js', 'design/preview.css',
+  'data/books.js', 'data/phonics.js', 'design/preview.css',
+  ...bookFiles,
 ]);
 
-function servePronunciation(request, response, filename) {
-  if (!['GET', 'HEAD'].includes(request.method) || !Object.hasOwn(pronunciation, filename)) {
+function servePronunciation(request, response, rawPath) {
+  if (!['GET', 'HEAD'].includes(request.method)) {
+    throw new RequestError(404, '找不到请求的发音。');
+  }
+  let targetBookId = defaultBookId;
+  let filename = rawPath;
+  const slash = rawPath.indexOf('/');
+  if (slash !== -1) {
+    targetBookId = rawPath.slice(0, slash);
+    filename = rawPath.slice(slash + 1);
+  }
+  let packEntry = audioPacks.get(targetBookId);
+  if (!packEntry || !Object.hasOwn(packEntry.index, filename)) {
+    packEntry = audioPacks.get(defaultBookId);
+  }
+  if (!packEntry || !Object.hasOwn(packEntry.index, filename)) {
     throw new RequestError(404, '找不到请求的发音。');
   }
 
-  const [offset, length] = pronunciation[filename];
+  const [offset, length] = packEntry.index[filename];
   const headers = { 'Content-Type': 'audio/mpeg', 'Accept-Ranges': 'bytes', 'Cache-Control': 'no-cache' };
   let start = 0;
   let end = length - 1;
@@ -60,7 +99,7 @@ function servePronunciation(request, response, filename) {
   }
   headers['Content-Length'] = end - start + 1;
   response.writeHead(request.headers.range ? 206 : 200, headers);
-  response.end(request.method === 'HEAD' ? undefined : pronunciationData.subarray(offset + start, offset + end + 1));
+  response.end(request.method === 'HEAD' ? undefined : packEntry.pack.subarray(offset + start, offset + end + 1));
 }
 const kinds = new Set(['learn', 'review', 'spelling', 'sentence', 'attempt-spelling', 'attempt-sentence', 'assignment']);
 for (const mode of Object.keys(quizModes)) {
@@ -121,9 +160,9 @@ async function body(request) {
   throw new RequestError(400, '请求数据格式错误。');
 }
 
-function validEvent(event) {
+function validEvent(event, targetBook = defaultBook) {
   if (!event || !kinds.has(event.kind) || !Number.isSafeInteger(event.id) || event.id < 1) return false;
-  const maximum = event.kind.endsWith('sentence') ? book.sentences.length : book.entries.length;
+  const maximum = event.kind.endsWith('sentence') ? targetBook.sentences.length : targetBook.entries.length;
   if (event.id > maximum || typeof event.day !== 'string' || !/^20\d{2}-\d{2}-\d{2}$/.test(event.day)) return false;
   const date = new Date(event.day + 'T00:00:00Z');
   if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== event.day) return false;
@@ -158,11 +197,11 @@ async function createStore(dataPath) {
   return { read: () => current, change };
 }
 
-function studentReport(student, today) {
-  const score = summarize(book.entries, Object.values(student.events), today, student.goal?.count);
-  const unitTotals = book.units.map(({ id, titleZh }) => ({
+function studentReport(student, today, targetBook = defaultBook) {
+  const score = summarize(targetBook.entries, Object.values(student.events), today, student.goal?.count);
+  const unitTotals = targetBook.units.map(({ id, titleZh }) => ({
     id, name: titleZh,
-    total: book.entries.filter((entry) => entry.unit === id).length,
+    total: targetBook.entries.filter((entry) => entry.unit === id).length,
     learned: score.known.filter((entry) => entry.unit === id).length,
   }));
   return {
@@ -178,7 +217,7 @@ function studentReport(student, today) {
   };
 }
 
-function classMistakes(classroom) {
+function classMistakes(classroom, targetBook = defaultBook) {
   const byId = new Map();
   for (const student of classroom.students) {
     for (const event of Object.values(student.events)) {
@@ -189,7 +228,7 @@ function classMistakes(classroom) {
       byId.set(event.id, stats);
     }
   }
-  const entryMap = new Map(book.entries.map((entry) => [entry.id, entry]));
+  const entryMap = new Map(targetBook.entries.map((entry) => [entry.id, entry]));
   return [...byId.entries()]
     .filter(([, stats]) => stats.wrong > 0)
     .map(([id, stats]) => {
@@ -300,13 +339,17 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
     const input = await body(request);
     const name = clean(input.name, 24);
     const { classCode, deviceKey, events, goal } = input;
+    const requestedBookId = typeof input.bookId === 'string' && input.bookId.trim() ? input.bookId.trim() : defaultBookId;
+    if (!booksById.has(requestedBookId)) {
+      throw new RequestError(400, '所选教材暂未上线。');
+    }
     const studentCode = typeof input.studentCode === 'string' ? normalizeStudentCode(input.studentCode) : '';
     const resumingByCode = input.resume === true && Boolean(studentCode);
     if ((!name && !resumingByCode) || (input.studentCode !== undefined && typeof input.studentCode !== 'string')
       || (studentCode && !studentCodePattern.test(studentCode))
       || typeof classCode !== 'string' || (classCode !== '' && !classPattern.test(classCode))
       || typeof deviceKey !== 'string' || !/^[0-9a-f]{64}$/.test(deviceKey)
-      || !Array.isArray(events) || events.length > 150 || !events.every(validEvent)) {
+      || !Array.isArray(events) || events.length > 150) {
       throw new RequestError(400, '班级或学习记录格式无效。');
     }
     if (goal !== undefined && (!goal || !Number.isInteger(goal.count) || goal.count < 1 || goal.count > 20 ||
@@ -314,21 +357,25 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
       throw new RequestError(400, '学习目标格式无效。');
     }
     const identity = digest(deviceKey);
+    const studentBookId = (entry) => entry.bookId || defaultBookId;
     const containerFor = (state) => classCode
       ? state.classes.find((item) => item.code === classCode)
-      : { name: '个人档案', students: state.personal };
-    const duplicateName = (classroom, student) => classroom.students.some((entry) => entry !== student && entry.name === student.name);
+      : { name: '个人档案', bookId: requestedBookId, students: state.personal };
+    const duplicateName = (classroom, student) => classroom.students.some((entry) =>
+      entry !== student && entry.name === student.name && (classCode || studentBookId(entry) === studentBookId(student)));
     if (input.resume === true) {
       const result = await data.change((state) => {
         const classroom = containerFor(state);
         if (!classroom) throw new RequestError(404, '班级链接无效。');
+        const resolvedBookId = classCode ? classBookId(classroom) : requestedBookId;
         const student = studentCode
           ? classroom.students.find((entry) => entry.code === studentCode)
-          : classroom.students.find((entry) => entry.identity === identity && entry.name === name);
+          : classroom.students.find((entry) => entry.identity === identity && entry.name === name && (classCode || studentBookId(entry) === resolvedBookId));
         if (!student) throw new RequestError(404, studentCode ? '学生码无效，请核对后重试。' : '续学码或昵称不匹配。');
         if (!student.code) student.code = uniqueStudentCode(state);
+        const actualBookId = classCode ? resolvedBookId : studentBookId(student);
         return {
-          className: classroom.name, name: student.name, studentCode: student.code,
+          className: classroom.name, bookId: actualBookId, name: student.name, studentCode: student.code,
           events: Object.values(student.events), ...(student.goal && { goal: student.goal }),
           duplicateName: duplicateName(classroom, student),
         };
@@ -338,15 +385,23 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
     const result = await data.change((state) => {
       const classroom = containerFor(state);
       if (!classroom) throw new RequestError(404, '班级链接无效。');
+      const resolvedBookId = classCode ? classBookId(classroom) : requestedBookId;
+      const targetBook = bookForId(resolvedBookId);
+      if (!events.every((event) => validEvent(event, targetBook))) {
+        throw new RequestError(400, '班级或学习记录格式无效。');
+      }
       let student;
       if (studentCode) {
         student = classroom.students.find((entry) => entry.code === studentCode);
         if (!student) throw new RequestError(404, '学生码无效，请核对后重试。');
       } else {
-        student = classroom.students.find((entry) => entry.identity === identity);
+        student = classroom.students.find((entry) => entry.identity === identity && (classCode || studentBookId(entry) === resolvedBookId));
       }
       if (!student) {
-        student = { id: token(12), identity, name, code: uniqueStudentCode(state), updatedAt: now().toISOString(), events: {} };
+        student = {
+          id: token(12), identity, name, code: uniqueStudentCode(state), updatedAt: now().toISOString(), events: {},
+          ...(!classCode && resolvedBookId !== defaultBookId ? { bookId: resolvedBookId } : {}),
+        };
         classroom.students.push(student);
       }
       if (!studentCode && student.name !== name) throw new RequestError(409, '班级学习档案与当前昵称不匹配。');
@@ -378,7 +433,8 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
       if (changed) student.updatedAt = now().toISOString();
       const confirmed = input.pull === true ? Object.values(student.events) : events.map((event) => student.events[eventKey(event)]).filter(Boolean);
       return {
-        className: classroom.name, name: student.name, studentCode: student.code,
+        className: classroom.name, bookId: classCode ? resolvedBookId : studentBookId(student),
+        name: student.name, studentCode: student.code,
         events: confirmed, ...(student.goal && { goal: student.goal }),
         ...(duplicateName(classroom, student) && { duplicateName: true }),
         ...(rejectedTasks && { rejectedTasks }),
@@ -392,20 +448,32 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
     if (['POST', 'PATCH', 'PUT', 'DELETE'].includes(method) && request.headers['sec-fetch-site'] === 'cross-site') {
       throw new RequestError(403, '请从 Echoly 页面提交请求。');
     }
+    if (path === '/api/books' && method === 'GET') {
+      return json(response, 200, {
+        defaultBookId,
+        series: bookCatalog.series,
+        books: bookCatalog.catalog.map(({ id, grade, term, shortTitle, title, edition, structure, status }) => ({
+          id, grade, term, shortTitle, title, edition, structure, status,
+        })),
+      });
+    }
     if (path === '/api/teacher/login' && method === 'POST') return login(request, response);
     if (path === '/api/student/sync' && method === 'POST') return sync(request, response);
     const studyTaskList = path.match(/^\/api\/study-tasks\/(ec_[A-Za-z0-9_-]{22})$/);
     if (studyTaskList && method === 'GET') {
       const classroom = data.read().classes.find(({ code }) => code === studyTaskList[1]);
       if (!classroom) throw new RequestError(404, '没有找到这个班级的作业。');
-      return json(response, 200, { className: classroom.name, today: dateKey(now()), tasks: classroom.tasks ?? [] });
+      return json(response, 200, {
+        className: classroom.name, bookId: classBookId(classroom),
+        today: dateKey(now()), tasks: classroom.tasks ?? [],
+      });
     }
     const studyTask = path.match(/^\/api\/study-tasks\/(ec_[A-Za-z0-9_-]{22})\/(et_[A-Za-z0-9_-]{22})$/);
     if (studyTask && method === 'GET') {
       const classroom = data.read().classes.find(({ code }) => code === studyTask[1]);
       const task = classroom?.tasks?.find(({ id }) => id === studyTask[2]);
       if (!task) throw new RequestError(404, '没有找到这份班级作业。');
-      return json(response, 200, { task, today: dateKey(now()) });
+      return json(response, 200, { task, bookId: classBookId(classroom), today: dateKey(now()) });
     }
 
     const authenticated = session(request);
@@ -422,7 +490,9 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
     const owned = data.read().classes.filter((item) => item.owner === username);
     if (path === '/api/classes' && method === 'GET') {
       return json(response, 200, {
-        classes: owned.map(({ code, name, archived }) => ({ code, name, archived: Boolean(archived) })),
+        classes: owned.map((item) => ({
+          code: item.code, name: item.name, bookId: classBookId(item), archived: Boolean(item.archived),
+        })),
         ...(normalizedPublicUrl && { publicUrl: normalizedPublicUrl }),
       });
     }
@@ -431,20 +501,28 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
         const count = item.students.length;
         const learned = item.students.reduce((total, student) => total
           + Object.values(student.events).filter((event) => event.kind === 'learn').length, 0);
-        return { name: item.name, count, average: count ? Math.round(learned / count * 10) / 10 : null };
+        return { name: item.name, bookId: classBookId(item), count, average: count ? Math.round(learned / count * 10) / 10 : null };
       }) });
     }
     if (path === '/api/classes' && method === 'POST') {
-      const name = clean((await body(request)).name, 40);
+      const input = await body(request);
+      const name = clean(input.name, 40);
       if (!name) throw new RequestError(400, '请输入班级名称，最多 40 个字符。');
+      const requestedBookId = input.bookId === undefined ? defaultBookId : clean(input.bookId, 32);
+      if (!booksById.has(requestedBookId)) {
+        throw new RequestError(400, '请选择已上线的教材版本。');
+      }
       const code = 'ec_' + token(16);
       await data.change(({ classes }) => {
         if (classes.some((item) => item.owner === username && item.name === name)) {
           throw new RequestError(409, '你已经创建了这个班级。');
         }
-        classes.push({ code, owner: username, name, students: [] });
+        classes.push({
+          code, owner: username, name, students: [],
+          ...(requestedBookId !== defaultBookId ? { bookId: requestedBookId } : {}),
+        });
       });
-      return json(response, 201, { code, name, archived: false });
+      return json(response, 201, { code, name, bookId: requestedBookId, archived: false });
     }
     const classItemRoute = path.match(/^\/api\/classes\/(ec_[A-Za-z0-9_-]{22})$/);
     if (classItemRoute && (method === 'PATCH' || method === 'DELETE')) {
@@ -482,7 +560,7 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
           if (input.archived) classroom.archived = true;
           else delete classroom.archived;
         }
-        return { code: classroom.code, name: classroom.name, archived: Boolean(classroom.archived) };
+        return { code: classroom.code, name: classroom.name, bookId: classBookId(classroom), archived: Boolean(classroom.archived) };
       });
       return json(response, 200, updated);
     }
@@ -538,7 +616,7 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
         if (!student) throw new RequestError(404, '没有找到该学生档案。');
         student.name = nextName;
         student.updatedAt = now().toISOString();
-        return studentReport(student, today);
+        return studentReport(student, today, bookForId(classBookId(classroom)));
       });
       return json(response, 200, { student: updated });
     }
@@ -546,13 +624,15 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
     if (taskRoute && (method === 'GET' || method === 'POST')) {
       const classroom = owned.find(({ code }) => code === taskRoute[1]);
       if (!classroom) throw new RequestError(404, '没有找到可查看的班级。');
+      const targetBookId = classBookId(classroom);
+      const targetBook = bookForId(targetBookId);
       const today = dateKey(now());
       if (method === 'GET') {
         const tasks = (classroom.tasks ?? []).map((task) => taskSummary(classroom, task));
-        return json(response, 200, { today, tasks });
+        return json(response, 200, { today, bookId: targetBookId, tasks });
       }
       const { unit, mode, due, count, items: customItems, note, shuffle } = await body(request);
-      const unitEntries = book.entries.filter((item) => item.unit === unit);
+      const unitEntries = targetBook.entries.filter((item) => item.unit === unit);
       const validIds = new Set(unitEntries.map((item) => item.id));
       const deadline = typeof due === 'string' && /^20\d{2}-\d{2}-\d{2}$/.test(due) ? new Date(due + 'T00:00:00Z') : null;
       if (note !== undefined && (typeof note !== 'string' || note.trim().length > 120)) {
@@ -594,9 +674,11 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
     if (match && method === 'GET') {
       const classroom = owned.find((item) => item.code === match[1]);
       if (!classroom) throw new RequestError(404, '没有找到可查看的班级。');
+      const targetBookId = classBookId(classroom);
+      const targetBook = bookForId(targetBookId);
       const today = dateKey(now());
-      const students = classroom.students.map((entry) => studentReport(entry, today));
-      return json(response, 200, { students, mistakes: classMistakes(classroom), syncedAt: now().toISOString() });
+      const students = classroom.students.map((entry) => studentReport(entry, today, targetBook));
+      return json(response, 200, { bookId: targetBookId, students, mistakes: classMistakes(classroom, targetBook), syncedAt: now().toISOString() });
     }
     throw new RequestError(404, '找不到请求的页面。');
   }

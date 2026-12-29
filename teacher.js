@@ -241,22 +241,42 @@
     rail.replaceChildren(...links);
   }
 
+  function classBookTitle(bookId) {
+    return EcholyBooks.getMeta(bookId)?.title || EcholyBooks.getMeta(EcholyBooks.defaultBookId)?.title || '四年级英语上册';
+  }
+
+  function classBookShort(bookId) {
+    return EcholyBooks.getMeta(bookId)?.shortTitle || '四上';
+  }
+
   function createClass() {
     revision += 1;
     stopAutoRefresh();
     selected = null;
     drawRail();
     const name = field('班级名称', 'name', 'text', 40);
+    const bookWrap = make('label', '使用教材', 'study-field');
+    const bookSelect = make('select');
+    bookSelect.name = 'bookId';
+    const readyBooks = EcholyBooks.readyBooks();
+    for (const meta of readyBooks) {
+      bookSelect.add(new Option(`${meta.title}（${meta.edition}）`, meta.id));
+    }
+    bookWrap.append(bookSelect);
+    const plannedCount = EcholyBooks.list().length - readyBooks.length;
+    const bookHint = plannedCount
+      ? make('p', `${EcholyBooks.series}共规划 ${EcholyBooks.list().length} 册，目前上线 ${readyBooks.length} 册，其余 ${plannedCount} 册导入真实教材后即可在此选用。`, 'muted study-hint')
+      : null;
     const form = make('form', null, 'study-form');
     const submit = make('button', '创建班级', 'primary');
     submit.type = 'submit';
     const message = status();
-    form.append(name.wrapper, submit, message);
+    form.append(name.wrapper, bookWrap, ...(bookHint ? [bookHint] : []), submit, message);
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       submit.disabled = true;
       try {
-        const item = await request('classes', { name: name.input.value });
+        const item = await request('classes', { name: name.input.value, bookId: bookSelect.value });
         classes.push(item);
         render(item);
       } catch (error) {
@@ -268,7 +288,7 @@
     const panel = make('section', null, 'glass study-panel');
     const title = make('div', null, 'classroom-header');
     title.append(make('h1', '新建班级'));
-    panel.append(make('p', '班级创建后会生成学生加入链接。', 'muted'), form);
+    panel.append(make('p', '班级创建后会生成学生加入链接，学生打开链接后自动匹配对应教材。', 'muted'), form);
     main.replaceChildren(title, panel);
     name.input.focus();
   }
@@ -407,9 +427,9 @@
     return section;
   }
 
-  function assignmentPanel(item, received) {
+  function assignmentPanel(item, received, classBook) {
     const { quizModes } = EcholyProgress;
-    const units = ECHOLY_GRADE4_UPPER.units;
+    const units = classBook.units;
     const section = make('section', null, 'glass classroom-panel');
     const create = make('details');
     create.append(make('summary', '布置作业'));
@@ -440,7 +460,9 @@
     shuffleInput.name = 'shuffle';
     shuffleWrap.append(shuffleInput, make('span', '随机打乱学生出题顺序'));
 
-    const otherClasses = orderedClasses().filter((entry) => entry.code !== item.code && !entry.archived);
+    const itemBookId = item.bookId || EcholyBooks.defaultBookId;
+    const otherClasses = orderedClasses().filter((entry) =>
+      entry.code !== item.code && !entry.archived && (entry.bookId || EcholyBooks.defaultBookId) === itemBookId);
     const crossClassChecks = [];
     let crossClassWrap = null;
     if (otherClasses.length) {
@@ -469,7 +491,7 @@
     }
 
     function drawWordPicker(applyCountPreset = true) {
-      const entries = ECHOLY_GRADE4_UPPER.entries.filter((entry) => entry.unit === unit.value);
+      const entries = classBook.entries.filter((entry) => entry.unit === unit.value);
       const maxCount = Math.min(20, entries.length);
       count.input.max = String(maxCount);
       const preset = Math.max(1, Math.min(Number(count.input.value) || 5, maxCount));
@@ -1032,9 +1054,11 @@
     const titleWrap = make('div', null, 'classroom-title-wrap');
     const label = make('h1', item.name);
     label.tabIndex = -1;
-    titleWrap.append(label);
-    if (item.archived) titleWrap.append(make('span', '已归档', 'classroom-archived-badge'));
-    const syncMeta = make('p', '正在读取学习记录…', 'muted classroom-sync-time');
+    const titleRow = make('div', null, 'classroom-title-badges');
+    titleRow.append(label, make('span', classBookShort(item.bookId), 'classroom-book-badge'));
+    if (item.archived) titleRow.append(make('span', '已归档', 'classroom-archived-badge'));
+    titleWrap.append(titleRow);
+    const syncMeta = make('p', `${classBookTitle(item.bookId)} · 正在读取学习记录…`, 'muted classroom-sync-time');
     syncMeta.setAttribute('role', 'status');
     titleWrap.append(syncMeta);
 
@@ -1060,12 +1084,14 @@
       label.focus({ preventScroll: true });
     }
     try {
-      const [{ students, mistakes = [], syncedAt }, assignments] = await Promise.all([
-        request(`classes/${item.code}/students`), request(`classes/${item.code}/tasks`),
+      const [classBook, { students, mistakes = [], syncedAt }, assignments] = await Promise.all([
+        EcholyBooks.load(item.bookId || EcholyBooks.defaultBookId),
+        request(`classes/${item.code}/students`),
+        request(`classes/${item.code}/tasks`),
       ]);
       if (ownRevision !== revision) return;
       message.textContent = '';
-      syncMeta.textContent = `上次更新 ${formatSyncTime(syncedAt)}`;
+      syncMeta.textContent = `${classBook.title} · 上次更新 ${formatSyncTime(syncedAt)}`;
 
       const tabBar = make('div', null, 'study-actions classroom-tabs');
       tabBar.setAttribute('role', 'group');
@@ -1094,7 +1120,7 @@
         } else if (nextTab === 'students') {
           tabBody.replaceChildren(roster(students, item));
         } else if (nextTab === 'tasks') {
-          tabBody.replaceChildren(assignmentPanel(item, { ...assignments, students: students.length, studentList: students }));
+          tabBody.replaceChildren(assignmentPanel(item, { ...assignments, students: students.length, studentList: students }, classBook));
         } else {
           tabBody.replaceChildren(mistakesReport(mistakes), ranking(students), sentenceReport(students));
         }
