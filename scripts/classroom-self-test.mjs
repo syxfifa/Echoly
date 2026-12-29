@@ -324,6 +324,10 @@ export async function checkClassroom() {
     const scopedAudio = await fetch(`${origin}/pronunciation/grade4-upper/run-fast-7a58d7.mp3`);
     assert.equal(scopedAudio.status, 200);
     assert.ok((await scopedAudio.arrayBuffer()).byteLength > 256);
+    assert.equal((await fetch(`${origin}/pronunciation/grade4-upper/break-phonics-1.mp3`)).status, 200);
+    assert.equal((await fetch(`${origin}/pronunciation/grade3-upper/break-phonics-1.mp3`)).status, 404);
+    assert.equal((await fetch(`${origin}/pronunciation/grade3-upper/slow-run-fast-7a58d7.mp3`)).status, 404);
+    assert.equal((await fetch(`${origin}/pronunciation/grade3-upper/point-sound-77.mp3`)).status, 200);
 
     await request('/api/classes', { payload: { name: '未上线教材班', bookId: 'grade5-upper' }, cookie: alpha, status: 400 });
     const { content: tempClass } = await request('/api/classes', { payload: { name: '三年级一班', bookId: 'grade3-upper' }, cookie: alpha, status: 201 });

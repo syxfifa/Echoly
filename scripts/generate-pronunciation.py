@@ -147,7 +147,7 @@ def aligned_sequences(lessons, timing, clips, ffmpeg):
     return timestamps
 
 
-def save_clips(clips, timestamps, pack_path, index_path, timing_path=None):
+def save_clips(clips, timestamps, pack_path, index_path, timing_path=None, book_id="grade4-upper"):
     pack_path.parent.mkdir(parents=True, exist_ok=True)
     index_path.parent.mkdir(parents=True, exist_ok=True)
     index, pack = {}, bytearray()
@@ -157,11 +157,12 @@ def save_clips(clips, timestamps, pack_path, index_path, timing_path=None):
     write_pack(pack_path, index_path, index, pack)
     target_timing = timing_path or index_path.with_name("pronunciation-timing.js")
     target_timing.parent.mkdir(parents=True, exist_ok=True)
-    target_timing.write_text(
-        "'use strict';\n\nObject.assign(globalThis.ECHOLY_SPLIT_TIMINGS ??= {}, {\n" +
-        ",\n".join(f"  {json.dumps(name)}: {json.dumps(ends)}" for name, ends in timestamps.items()) +
-        "\n});\n", encoding="utf-8", newline="\n",
-    )
+    body = ",\n".join(f"  {json.dumps(name)}: {json.dumps(ends)}" for name, ends in timestamps.items())
+    if book_id == "grade4-upper":
+        script = f"'use strict';\n\nglobalThis.ECHOLY_SPLIT_TIMINGS = {{\n{body}\n}};\n"
+    else:
+        script = f"'use strict';\n\n(globalThis.ECHOLY_SPLIT_TIMINGS_BY_BOOK ??= {{}})[{json.dumps(book_id)}] = {{\n{body}\n}};\n"
+    target_timing.write_text(script, encoding="utf-8", newline="\n")
     print(f"Bundled {len(index)} clips ({len(pack)} bytes)")
 
 
@@ -228,7 +229,7 @@ def main():
         old_index = json.loads(index_path.read_text(encoding="utf-8"))
         clips = {name: old_pack[offset:offset + length] for name, (offset, length) in old_index.items()}
         timestamps = aligned_sequences(lessons, timing, clips, args.ffmpeg)
-        save_clips(clips, timestamps, pack_path, index_path, timing_path)
+        save_clips(clips, timestamps, pack_path, index_path, timing_path, args.book)
         return
     if not args.model:
         parser.error("Supply a Piper model or --original-pack")

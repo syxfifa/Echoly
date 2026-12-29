@@ -98,5 +98,99 @@
     audio.play().catch(fallback);
   }
 
-  globalThis.EcholySpeech = { stop, play, useBook };
+  function playSequence(steps, status, { onStep, onStop } = {}) {
+    stop();
+    if (!Array.isArray(steps) || !steps.length) return;
+    let cancelled = false;
+    let stepTimer = null;
+    const controller = {
+      status,
+      onStop() {
+        cancelled = true;
+        clearTimeout(stepTimer);
+        onStop?.();
+      },
+    };
+    active = controller;
+
+    function runStep(index) {
+      if (cancelled) return;
+      if (index >= steps.length) {
+        if (active === controller) {
+          active = null;
+          status.textContent = '';
+          onStop?.();
+        }
+        return;
+      }
+      const step = steps[index];
+      onStep?.(index, step);
+      const next = () => {
+        if (cancelled) return;
+        const pause = step.pauseMs ?? 240;
+        if (pause > 0 && index + 1 < steps.length) {
+          stepTimer = setTimeout(() => runStep(index + 1), pause);
+        } else {
+          runStep(index + 1);
+        }
+      };
+
+      const finishStep = (fallbackSpeech) => {
+        if (cancelled) return;
+        if (fallbackSpeech && step.text && window.speechSynthesis && window.SpeechSynthesisUtterance) {
+          const utterance = new SpeechSynthesisUtterance(step.text);
+          controller.utterance = utterance;
+          utterance.lang = 'en-US';
+          utterance.rate = step.rate ?? 0.85;
+          status.textContent = '正在用设备朗读。';
+          utterance.onend = () => { controller.utterance = null; next(); };
+          utterance.onerror = () => { controller.utterance = null; next(); };
+          window.speechSynthesis.speak(utterance);
+          return;
+        }
+        next();
+      };
+
+      if (!step.clip) {
+        finishStep(true);
+        return;
+      }
+      const audio = new Audio();
+      audio.hidden = true;
+      audio.preservesPitch = true;
+      audio.defaultPlaybackRate = step.rate ?? 1;
+      audio.playbackRate = step.rate ?? 1;
+      controller.audio = audio;
+      let settled = false;
+      const done = (allowFallback) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(controller.timer);
+        if (controller.audio === audio) {
+          controller.audio = null;
+          audio.pause();
+          audio.remove();
+        }
+        finishStep(allowFallback);
+      };
+      audio.onplaying = () => {
+        if (cancelled) return;
+        clearTimeout(controller.timer);
+        status.textContent = '正在播放示范发音。';
+      };
+      audio.onended = () => done(false);
+      audio.onerror = () => done(step.deviceFallback !== false);
+      status.textContent = '正在加载示范发音…';
+      controller.timer = setTimeout(() => done(step.deviceFallback !== false), 5000);
+      document.body.append(audio);
+      const bookPrefix = activeBook?.id && activeBook.id !== 'grade4-upper'
+        ? `${encodeURIComponent(activeBook.id)}/` : '';
+      audio.src = `pronunciation/${bookPrefix}${encodeURIComponent(step.clip)}`;
+      audio.play().catch(() => done(step.deviceFallback !== false));
+    }
+
+    runStep(0);
+  }
+
+  globalThis.EcholySpeech = { stop, play, playSequence, useBook };
 })();

@@ -61,6 +61,7 @@
     const loaded = await EcholyBooks.load(resolved, { withTiming: true });
     bookId = resolved;
     book = loaded;
+    practiceUnit = null;
     sentences = book.sentences.map((entry, index) => ({ ...entry, id: index + 1 }));
     EcholySpeech.useBook(book);
     if (!invited) EcholyBooks.rememberBook(book.id);
@@ -612,10 +613,34 @@
         return;
       }
       const track = sequence(entry.id, mode);
-      const ends = globalThis.ECHOLY_SPLIT_TIMINGS?.[track];
-      EcholySpeech.play('', playback, track, {
+      const bookTimings = globalThis.ECHOLY_SPLIT_TIMINGS_BY_BOOK?.[book.id]
+        ?? (book.id === EcholyBooks.defaultBookId ? globalThis.ECHOLY_SPLIT_TIMINGS : null);
+      const ends = bookTimings?.[track];
+      if (ends) {
+        EcholySpeech.play('', playback, track, {
+          deviceFallback: false,
+          onTime: (time) => highlight(sounds[ends.findIndex((end) => time < end)]),
+          onStop: () => highlight(),
+        });
+        return;
+      }
+      const steps = sounds.map((part) => ({
+        clip: pointClip(part.sound),
+        text: '',
         deviceFallback: false,
-        onTime: (time) => highlight(sounds[ends?.findIndex((end) => time < end)]),
+        pauseMs: 260,
+        part,
+      }));
+      steps.push({
+        clip: entry.audio,
+        text: entry.english,
+        rate: wholeRate,
+        deviceFallback: true,
+        pauseMs: 0,
+        part: null,
+      });
+      EcholySpeech.playSequence(steps, playback, {
+        onStep: (_index, step) => highlight(step.part || undefined),
         onStop: () => highlight(),
       });
     }, true);
@@ -670,7 +695,7 @@
               onStop: () => highlight(),
             });
           });
-          const part = { glyph, control };
+          const part = { glyph, control, sound };
           if (mode === 'phonics') control.append(node('span', '/' + sound + '/', 'phonics-ipa'));
           control.setAttribute('aria-label', '听 ' + text + (mode === 'phonics' ? ' /' + sound + '/' : ''));
           glyph.dataset.tone = control.dataset.tone = String(sounds.length % 3);
