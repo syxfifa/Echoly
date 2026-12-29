@@ -26,7 +26,7 @@
       title: '三年级英语下册',
       edition: '2024 新课标版',
       structure: 'Unit 1–6',
-      status: 'planned',
+      status: 'ready',
       script: 'data/books/grade3-lower.js',
       timingScript: 'data/audio/grade3-lower-timing.js',
       audioPack: 'data/audio/grade3-lower.pack',
