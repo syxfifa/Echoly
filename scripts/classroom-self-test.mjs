@@ -262,11 +262,16 @@ export async function checkClassroom() {
     });
     const customTask = (await request(tasksPath, {
       cookie: alpha,
-      payload: { unit: 'U1', mode: 'wordMeaning', due: '2026-12-06', items: [2, 3], note: '先跟读再做题' },
+      payload: { unit: 'U1', mode: 'wordMeaning', due: '2026-12-06', items: [2, 3], note: '先跟读再做题', shuffle: true },
       status: 201,
     })).content.task;
     assert.deepEqual(customTask.items, [2, 3]);
     assert.equal(customTask.note, '先跟读再做题');
+    assert.equal(customTask.shuffle, true);
+    const taskDetailsList = (await request(tasksPath, { cookie: alpha })).content.tasks;
+    const customSummary = taskDetailsList.find((entry) => entry.id === customTask.id);
+    assert.equal(customSummary.details.completedStudents.length, 0);
+    assert.equal(customSummary.details.pendingStudents.length, 2);
     await request(`/api/classes/${classroom.code}/tasks/${customTask.id}`, { method: 'DELETE', cookie: alpha });
 
     const sessionInfo = (await request('/api/teacher/session', { cookie: alpha })).content;

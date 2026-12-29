@@ -434,6 +434,30 @@
     const noteField = field('作业说明（选填，最多 120 字）', 'note', 'text', 120);
     noteField.input.required = false;
     noteField.input.placeholder = '例如：先听示范发音，再独立完成';
+    const shuffleWrap = make('label', '', 'study-check');
+    const shuffleInput = make('input');
+    shuffleInput.type = 'checkbox';
+    shuffleInput.name = 'shuffle';
+    shuffleWrap.append(shuffleInput, make('span', '随机打乱学生出题顺序'));
+
+    const otherClasses = orderedClasses().filter((entry) => entry.code !== item.code && !entry.archived);
+    const crossClassChecks = [];
+    let crossClassWrap = null;
+    if (otherClasses.length) {
+      crossClassWrap = make('div', null, 'classroom-cross-class');
+      crossClassWrap.append(make('p', '同时发布到其他班级（选填）', 'muted study-hint'));
+      const boxRow = make('div', null, 'study-actions');
+      for (const other of otherClasses) {
+        const option = make('label', '', 'study-check');
+        const box = make('input');
+        box.type = 'checkbox';
+        box.value = other.code;
+        crossClassChecks.push(box);
+        option.append(box, make('span', other.name));
+        boxRow.append(option);
+      }
+      crossClassWrap.append(boxRow);
+    }
 
     const pickerWrap = make('div', null, 'classroom-word-picker');
     const pickerSummary = make('p', '', 'muted study-hint');
@@ -487,7 +511,7 @@
     publish.type = 'submit';
     const message = status();
     filters.append(label, typeLabel, count.wrapper, due.wrapper);
-    form.append(filters, noteField.wrapper, pickerWrap, publish, message);
+    form.append(filters, noteField.wrapper, shuffleWrap, ...(crossClassWrap ? [crossClassWrap] : []), pickerWrap, publish, message);
     create.append(form);
     const list = make('div', null, 'classroom-assignments');
     function draw(tasks) {
@@ -555,13 +579,82 @@
         });
         editDue.append(dueForm);
 
+        const detailsBox = make('details', null, 'classroom-task-details');
+        detailsBox.append(make('summary', `查看完成明细（已完成 ${task.completed} / ${task.total} 人）`));
+        const doneList = task.details?.completedStudents ?? [];
+        const pendingList = task.details?.pendingStudents ?? [];
+        if (!task.total) {
+          detailsBox.append(make('p', '班级暂无学生。', 'muted study-hint'));
+        } else {
+          const doneLine = doneList.length
+            ? doneList.map((entry) => `${entry.name}${entry.code ? '（' + entry.code + '）' : ''}`).join('、')
+            : '暂无';
+          const pendingLine = pendingList.length
+            ? pendingList.map((entry) => `${entry.name}${entry.code ? '（' + entry.code + '）' : ''} ${entry.done}/${entry.total}`).join('、')
+            : '全部已完成';
+          detailsBox.append(
+            make('p', `已完成（${doneList.length}）：${doneLine}`, 'study-hint'),
+            make('p', `未完成（${pendingList.length}）：${pendingLine}`, 'study-hint'),
+          );
+        }
+
+        let copyClassBox = null;
+        if (otherClasses.length) {
+          copyClassBox = make('details', null, 'classroom-task-copy');
+          copyClassBox.append(make('summary', '复制到其他班级'));
+          const copyForm = make('form', null, 'study-form');
+          const targetsRow = make('div', null, 'study-actions');
+          const targetBoxes = [];
+          for (const other of otherClasses) {
+            const option = make('label', '', 'study-check');
+            const box = make('input');
+            box.type = 'checkbox';
+            box.value = other.code;
+            targetBoxes.push(box);
+            option.append(box, make('span', other.name));
+            targetsRow.append(option);
+          }
+          const copyBtn = make('button', '复制发布', 'primary');
+          copyBtn.type = 'submit';
+          copyForm.append(targetsRow, copyBtn);
+          copyForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const targets = targetBoxes.filter((box) => box.checked).map((box) => box.value);
+            if (!targets.length) {
+              feedback.textContent = '请先勾选至少一个目标班级。';
+              return;
+            }
+            copyBtn.disabled = true;
+            try {
+              const payload = {
+                unit: task.unit,
+                mode: task.mode,
+                due: task.due < received.today ? received.today : task.due,
+                items: task.items,
+                ...(task.note && { note: task.note }),
+                ...(task.shuffle && { shuffle: true }),
+              };
+              await Promise.all(targets.map((code) => request(`classes/${code}/tasks`, payload)));
+              for (const box of targetBoxes) box.checked = false;
+              copyClassBox.open = false;
+              feedback.textContent = `已复制发布到 ${targets.length} 个班级。`;
+            } catch (error) {
+              if (error.status === 401) return login(error.message);
+              feedback.textContent = error.message || '复制发布失败。';
+            } finally {
+              copyBtn.disabled = false;
+            }
+          });
+          copyClassBox.append(copyForm);
+        }
+
         const controls = make('div', null, 'study-actions');
         controls.append(copy, withdraw);
         row.append(
           make('h3', `${unitName} · ${quizModes[task.mode]}`),
-          make('p', `${task.items.length} 题 · 截止 ${task.due} · 已完成 ${task.completed} / ${task.total} 人`, 'study-hint'),
+          make('p', `${task.items.length} 题${task.shuffle ? ' · 随机题序' : ''} · 截止 ${task.due} · 已完成 ${task.completed} / ${task.total} 人`, 'study-hint'),
           ...(task.note ? [make('p', `说明：${task.note}`, 'classroom-task-note')] : []),
-          wrapper, controls, editDue, feedback,
+          wrapper, controls, detailsBox, editDue, ...(copyClassBox ? [copyClassBox] : []), feedback,
         );
         list.append(row);
       }
@@ -577,14 +670,25 @@
       try {
         const items = [...selectedWordIds];
         const note = noteField.input.value.trim();
-        const { task } = await request(`classes/${item.code}/tasks`, {
+        const payload = {
           unit: unit.value, mode: mode.value, due: due.input.value, items,
           ...(note && { note }),
-        });
-        received.tasks = [{ ...task, total: received.students, completed: 0 }, ...received.tasks];
+          ...(shuffleInput.checked && { shuffle: true }),
+        };
+        const extraTargets = crossClassChecks.filter((box) => box.checked).map((box) => box.value);
+        const [{ task }] = await Promise.all([
+          request(`classes/${item.code}/tasks`, payload),
+          ...extraTargets.map((code) => request(`classes/${code}/tasks`, payload)),
+        ]);
+        const pendingStudents = (received.studentList ?? []).map((student) => ({
+          id: student.id, name: student.name, code: student.code || null, done: 0, total: task.items.length,
+        }));
+        received.tasks = [{ ...task, total: received.students, completed: 0, details: { completedStudents: [], pendingStudents } }, ...received.tasks];
         draw(received.tasks);
         noteField.input.value = '';
-        message.textContent = '作业已发布。';
+        shuffleInput.checked = false;
+        for (const box of crossClassChecks) box.checked = false;
+        message.textContent = extraTargets.length ? `作业已同步发布到 ${extraTargets.length + 1} 个班级。` : '作业已发布。';
       } catch (error) {
         if (error.status === 401) return login(error.message);
         message.textContent = error.message;
@@ -990,7 +1094,7 @@
         } else if (nextTab === 'students') {
           tabBody.replaceChildren(roster(students, item));
         } else if (nextTab === 'tasks') {
-          tabBody.replaceChildren(assignmentPanel(item, { ...assignments, students: students.length }));
+          tabBody.replaceChildren(assignmentPanel(item, { ...assignments, students: students.length, studentList: students }));
         } else {
           tabBody.replaceChildren(mistakesReport(mistakes), ranking(students), sentenceReport(students));
         }

@@ -134,13 +134,52 @@ globalThis.makeEcholyStudentTools = function makeEcholyStudentTools({ node, butt
         link.click();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
       });
-      content.append(actions(copy, download), share);
+      const printBtn = button('打印 / 存为 PDF', () => window.print());
+      content.append(actions(copy, download, printBtn), share);
     } else {
       const mastered = score.known.length - score.scheduled.length;
-      content.append(node('h2', '单词掌握度'), statsList([
-        ['已掌握', mastered + ' 词'], ['复习中', score.scheduled.length + ' 词'],
-        ['未开始', score.totalWords - score.known.length + ' 词'],
-      ]));
+      const week = score.recent.reduce((acc, day) => ({
+        learned: acc.learned + day.learned,
+        reviews: acc.reviews + day.reviews,
+        practice: acc.practice + day.practice,
+        attempts: acc.attempts + day.attempts,
+        correct: acc.correct + day.correct,
+        seconds: acc.seconds + day.seconds,
+      }), { learned: 0, reviews: 0, practice: 0, attempts: 0, correct: 0, seconds: 0 });
+      const weeklyValues = [
+        ['本周新学', week.learned + ' 词'],
+        ['本周复习', week.reviews + ' 次'],
+        ['本周练习', week.practice + ' 题'],
+        ['本周正确率', pct(week)],
+        ['本周学习', minutes(week.seconds)],
+      ];
+      const weeklyShare = status();
+      const weeklyText = [
+        `${profile} · Echoly 本周学习周报（${score.recent[0].day} 至 ${current.day}）`,
+        ...weeklyValues.map(([label, value]) => `${label} ${value}`),
+        `累计已学 ${score.known.length} / ${score.totalWords} 词 · 累计打卡 ${score.checkIns} 天 · 积分 ${score.points} 分`,
+      ].join('\n');
+      const copyWeekly = button('复制周报', async () => {
+        try {
+          await navigator.clipboard.writeText(weeklyText);
+          weeklyShare.textContent = '周报已复制。';
+        } catch {
+          weeklyShare.textContent = weeklyText;
+          weeklyShare.classList.add('report-share');
+        }
+      });
+      const printReport = button('打印 / 存为 PDF', () => window.print());
+      content.append(
+        node('h2', '本周学习总结（近 7 天）'),
+        statsList(weeklyValues),
+        node('h2', '单词掌握度'),
+        statsList([
+          ['已掌握', mastered + ' 词'], ['复习中', score.scheduled.length + ' 词'],
+          ['未开始', score.totalWords - score.known.length + ' 词'],
+        ]),
+        actions(copyWeekly, printReport),
+        weeklyShare,
+      );
     }
     const heading = page(title, todayOnly ? current.day : '四年级英语上册');
     if (!todayOnly) return [heading, content];

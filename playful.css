@@ -1720,3 +1720,54 @@ html .classroom-danger-primary {
     animation-iteration-count: 1 !important;
   }
 }
+
+@media print {
+  body,
+  html[data-palette="journal"] body,
+  html[data-palette="blocks"] body,
+  html[data-palette="chalk"] body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  body::before,
+  .rail,
+  .theme-picker,
+  .study-actions,
+  .classroom-tabs,
+  .classroom-header-actions,
+  .study-sync,
+  #profile-button,
+  #sign-out {
+    display: none !important;
+  }
+
+  .app,
+  .app-grid,
+  html[data-palette="journal"] .app,
+  html[data-palette="blocks"] .app-grid,
+  html[data-palette="chalk"] main {
+    display: block !important;
+    max-width: none !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+
+  .glass {
+    border: 1px solid #bbb !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .page-title h1 {
+    color: #111 !important;
+    background: none !important;
+    outline: none !important;
+    clip-path: none !important;
+    padding: 0 !important;
+    font-size: 1.8rem !important;
+  }
+}

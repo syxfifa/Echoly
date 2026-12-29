@@ -127,6 +127,20 @@
     return { completed, total, state };
   }
 
+  function orderedTaskItems(task) {
+    if (!task?.shuffle) return task.items;
+    const hashOf = (id) => {
+      const text = `${task.id}:${profile || ''}:${id}`;
+      let hash = 2166136261;
+      for (let i = 0; i < text.length; i += 1) {
+        hash ^= text.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      return hash >>> 0;
+    };
+    return [...task.items].sort((a, b) => hashOf(a) - hashOf(b));
+  }
+
   function openTask(task) {
     currentTaskId = task.id;
     assignment = task;
@@ -410,7 +424,8 @@
     const newWords = node('p', `今日新词 ${current.todayCount} / ${current.dailyGoal}`, 'study-stat number');
     const review = node('p', `待复习 ${current.due.length} 个词`, 'study-stat number');
     const count = node('p', `本册已学 ${current.known.length} / ${book.entries.length}`, 'study-stat number');
-    const taskControls = [button('查看复习', () => show('review'))];
+    const taskControls = [];
+    if (current.due.length && nextView !== 'review') taskControls.push(button('查看复习', () => show('review')));
     if (invited) {
       const todayRef = taskList.today || dateKey();
       const pendingCount = taskList.loaded
@@ -418,7 +433,7 @@
         : 0;
       taskControls.push(button(pendingCount ? `我的作业（待完成 ${pendingCount}）` : '我的作业', () => show('tasks')));
     }
-    tasks.append(heading, newWords, review, count, actions(...taskControls));
+    tasks.append(heading, newWords, review, count, ...(taskControls.length ? [actions(...taskControls)] : []));
 
     const exercises = node('section', null, 'glass activity');
     exercises.append(node('h2', '专项练习'),
@@ -897,7 +912,8 @@
     }
     const todayRef = task ? (taskList.today || dateKey()) : dateKey();
     const expired = task && todayRef > task.due;
-    const entry = task ? bank.find((item) => !expired && task.items.includes(item.id) && !record.hasTask(task.id, item.id))
+    const nextTaskItemId = task && !expired ? orderedTaskItems(task).find((id) => !record.hasTask(task.id, id)) : null;
+    const entry = task ? (nextTaskItemId ? bank.find((item) => item.id === nextTaskItemId) : null)
       : retry ? bank.find((item) => item.id === retry.id)
         : bank.find((item) => item.unit === practiceUnit && !record.has(activity, item.id, dateKey()));
     if (!entry) {

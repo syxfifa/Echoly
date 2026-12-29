@@ -225,6 +225,24 @@ function normalizePublicUrl(value) {
   return parsed.href.replace(/\/$/, '');
 }
 
+function taskSummary(classroom, task) {
+  const completedStudents = [];
+  const pendingStudents = [];
+  for (const student of classroom.students) {
+    const done = task.items.filter((item) =>
+      Object.hasOwn(student.events, eventKey({ kind: 'assignment', id: item, task: task.id }))).length;
+    const entry = { id: student.id, name: student.name, code: student.code || null, done, total: task.items.length };
+    if (done >= task.items.length) completedStudents.push(entry);
+    else pendingStudents.push(entry);
+  }
+  return {
+    ...task,
+    total: classroom.students.length,
+    completed: completedStudents.length,
+    details: { completedStudents, pendingStudents },
+  };
+}
+
 export async function createApp({ teachers = {}, dataPath, tls, secureCookies = false, publicUrl = '', now = () => new Date() } = {}) {
   if (!teachers || Array.isArray(teachers) || typeof teachers !== 'object') throw new Error('Teacher configuration must be an object.');
   const normalizedPublicUrl = normalizePublicUrl(publicUrl);
@@ -493,9 +511,7 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
         if (!task) throw new RequestError(404, '没有找到这份班级作业。');
         if (due < task.created) throw new RequestError(400, '截止日期不能早于作业发布日期。');
         task.due = due;
-        const completed = classroom.students.filter((student) => task.items.every((item) =>
-          Object.hasOwn(student.events, eventKey({ kind: 'assignment', id: item, task: task.id })))).length;
-        return { ...task, total: classroom.students.length, completed };
+        return taskSummary(classroom, task);
       });
       return json(response, 200, { task: updated });
     }
@@ -532,19 +548,18 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
       if (!classroom) throw new RequestError(404, '没有找到可查看的班级。');
       const today = dateKey(now());
       if (method === 'GET') {
-        const tasks = (classroom.tasks ?? []).map((task) => ({
-          ...task, total: classroom.students.length,
-          completed: classroom.students.filter((student) => task.items.every((item) =>
-            Object.hasOwn(student.events, eventKey({ kind: 'assignment', id: item, task: task.id })))).length,
-        }));
+        const tasks = (classroom.tasks ?? []).map((task) => taskSummary(classroom, task));
         return json(response, 200, { today, tasks });
       }
-      const { unit, mode, due, count, items: customItems, note } = await body(request);
+      const { unit, mode, due, count, items: customItems, note, shuffle } = await body(request);
       const unitEntries = book.entries.filter((item) => item.unit === unit);
       const validIds = new Set(unitEntries.map((item) => item.id));
       const deadline = typeof due === 'string' && /^20\d{2}-\d{2}-\d{2}$/.test(due) ? new Date(due + 'T00:00:00Z') : null;
       if (note !== undefined && (typeof note !== 'string' || note.trim().length > 120)) {
         throw new RequestError(400, '作业说明最多 120 个字符。');
+      }
+      if (shuffle !== undefined && typeof shuffle !== 'boolean') {
+        throw new RequestError(400, '随机顺序参数格式无效。');
       }
       const cleanNote = typeof note === 'string' ? note.trim() : '';
       let selectedIds;
@@ -567,6 +582,7 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
       const task = {
         id: 'et_' + token(16), unit, mode, created: today, due, items: selectedIds,
         ...(cleanNote && { note: cleanNote }),
+        ...(shuffle === true && { shuffle: true }),
       };
       await data.change(({ classes }) => {
         const selected = classes.find(({ code }) => code === classroom.code);

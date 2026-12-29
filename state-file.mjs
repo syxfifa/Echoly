@@ -20,6 +20,7 @@ function task(value) {
   return object(value) && /^et_[A-Za-z0-9_-]{22}$/.test(value.id) && typeof value.unit === 'string'
     && typeof value.mode === 'string' && typeof value.created === 'string' && typeof value.due === 'string'
     && (value.note === undefined || typeof value.note === 'string')
+    && (value.shuffle === undefined || typeof value.shuffle === 'boolean')
     && Array.isArray(value.items) && value.items.length > 0 && value.items.every(Number.isSafeInteger);
 }
 

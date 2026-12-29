@@ -30,6 +30,8 @@
 }
 .classroom-word-option { font-size: .88rem; }
 .classroom-task-note { padding: 7px 10px; border-radius: 8px; background: var(--wash); font-size: .9rem; }
+.classroom-cross-class { display: grid; gap: 6px; }
+.classroom-task-details summary, .classroom-task-copy summary { cursor: pointer; font-weight: 650; padding-block: 3px; }
 .classroom-toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
 .classroom-toolbar label { flex: 1 1 230px; max-width: none; }
 .classroom-toolbar input { text-overflow: ellipsis; }
