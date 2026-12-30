@@ -491,6 +491,15 @@ p {
   background: var(--accent);
 }
 
+.phonics-lesson .is-dimmed {
+  opacity: .32;
+}
+
+.phonics-lesson button.is-lit {
+  border-color: var(--accent);
+  background: var(--wash);
+}
+
 .study-recorder {
   display: grid;
   gap: 9px;

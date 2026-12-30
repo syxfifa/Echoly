@@ -234,7 +234,10 @@ def main():
     if not args.model:
         parser.error("Supply a Piper model or --original-pack")
 
-    from piper_tts import PiperVoice, SynthesisConfig
+    try:
+        from piper import PiperVoice, SynthesisConfig
+    except ImportError:
+        from piper_tts import PiperVoice, SynthesisConfig
     voice = PiperVoice.load(args.model)
     originals = {}
     for entry in book["entries"] + book["sentences"]:
@@ -267,7 +270,7 @@ def main():
                 pcm = render(voice, prompt, config if raw else hint_config)
                 clips[clip] = encode(pcm + bytes(2 * round(0.3 * sr)), sr)
     timestamps = aligned_sequences(lessons, timing, clips, args.ffmpeg)
-    save_clips(clips, timestamps, pack_path, index_path, timing_path)
+    save_clips(clips, timestamps, pack_path, index_path, timing_path, args.book)
 
 
 if __name__ == "__main__":

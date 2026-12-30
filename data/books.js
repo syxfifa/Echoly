@@ -193,7 +193,9 @@
     if (!meta) throw new Error('Unknown book: ' + bookId);
 
     const key = resolved + (withTiming ? ':timing' : '');
-    if (loaded.has(resolved) && (!withTiming || !meta.timingScript || meta.id === DEFAULT_BOOK_ID && globalThis.ECHOLY_SPLIT_TIMINGS)) {
+    const hasTimingLoaded = !withTiming || !meta.timingScript
+      || (meta.id === DEFAULT_BOOK_ID ? Boolean(globalThis.ECHOLY_SPLIT_TIMINGS) : Boolean(globalThis.ECHOLY_SPLIT_TIMINGS_BY_BOOK?.[meta.id]));
+    if (loaded.has(resolved) && hasTimingLoaded) {
       return loaded.get(resolved);
     }
     if (pending.has(key)) return pending.get(key);

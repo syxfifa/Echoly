@@ -324,13 +324,18 @@ export async function checkClassroom() {
     const scopedAudio = await fetch(`${origin}/pronunciation/grade4-upper/run-fast-7a58d7.mp3`);
     assert.equal(scopedAudio.status, 200);
     assert.ok((await scopedAudio.arrayBuffer()).byteLength > 256);
-    assert.equal((await fetch(`${origin}/pronunciation/grade4-upper/break-phonics-1.mp3`)).status, 200);
-    assert.equal((await fetch(`${origin}/pronunciation/grade3-upper/break-phonics-1.mp3`)).status, 404);
-    assert.equal((await fetch(`${origin}/pronunciation/grade3-lower/break-phonics-1.mp3`)).status, 404);
-    assert.equal((await fetch(`${origin}/pronunciation/grade4-lower/break-phonics-1.mp3`)).status, 404);
-    assert.equal((await fetch(`${origin}/pronunciation/grade5-upper/break-phonics-1.mp3`)).status, 404);
-    assert.equal((await fetch(`${origin}/pronunciation/grade5-lower/break-phonics-1.mp3`)).status, 404);
-    assert.equal((await fetch(`${origin}/pronunciation/grade6-upper/break-phonics-1.mp3`)).status, 404);
+    const g4Break1 = await fetch(`${origin}/pronunciation/grade4-upper/break-phonics-1.mp3`);
+    assert.equal(g4Break1.status, 200);
+    const g4BreakBytes = new Uint8Array(await g4Break1.arrayBuffer());
+    for (const bid of ['grade3-upper', 'grade3-lower', 'grade4-lower', 'grade5-upper', 'grade5-lower', 'grade6-upper']) {
+      const rPhonics = await fetch(`${origin}/pronunciation/${bid}/break-phonics-1.mp3`);
+      assert.equal(rPhonics.status, 200, `${bid} break-phonics-1.mp3 must exist`);
+      const bytes = new Uint8Array(await rPhonics.arrayBuffer());
+      assert.ok(bytes.byteLength > 256);
+      assert.notDeepEqual(bytes, g4BreakBytes, `${bid} break-phonics-1.mp3 must not bleed from grade4-upper`);
+      assert.equal((await fetch(`${origin}/pronunciation/${bid}/break-syllables-1.mp3`)).status, 200);
+    }
+    assert.equal((await fetch(`${origin}/pronunciation/grade6-lower/break-phonics-1.mp3`)).status, 404);
     assert.equal((await fetch(`${origin}/pronunciation/grade3-upper/slow-run-fast-7a58d7.mp3`)).status, 404);
     assert.equal((await fetch(`${origin}/pronunciation/grade3-upper/point-sound-77.mp3`)).status, 200);
 

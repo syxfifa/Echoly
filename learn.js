@@ -615,14 +615,17 @@
         EcholySpeech.play(entry.english, playback, entry.audio, { rate: wholeRate });
         return;
       }
-      const track = sequence(entry.id, mode);
+      const track = sequence(entry.id, effectiveMode);
       const bookTimings = globalThis.ECHOLY_SPLIT_TIMINGS_BY_BOOK?.[book.id]
         ?? (book.id === EcholyBooks.defaultBookId ? globalThis.ECHOLY_SPLIT_TIMINGS : null);
       const ends = bookTimings?.[track];
       if (ends) {
         EcholySpeech.play('', playback, track, {
           deviceFallback: false,
-          onTime: (time) => highlight(sounds[ends.findIndex((end) => time < end)]),
+          onTime: (time) => {
+            const idx = ends.findIndex((end) => time < end);
+            highlight(idx === -1 ? 'whole' : sounds[idx], { cumulative: true });
+          },
           onStop: () => highlight(),
         });
         return;
@@ -633,7 +636,7 @@
         fallbackPauseMs: 55,
         text: '',
         deviceFallback: false,
-        pauseMs: mode === 'syllables' ? 320 : 260,
+        pauseMs: effectiveMode === 'syllables' ? 320 : 260,
         part,
       }));
       steps.push({
@@ -642,41 +645,60 @@
         rate: wholeRate,
         deviceFallback: true,
         pauseMs: 0,
-        part: null,
+        part: 'whole',
       });
       EcholySpeech.playSequence(steps, playback, {
-        onStep: (_index, step) => highlight(step.part || undefined),
+        onStep: (_index, step) => highlight(step.part || undefined, { cumulative: true }),
         onStop: () => highlight(),
       });
     }, true);
     const whole = button('整词朗读', () => EcholySpeech.play(entry.english, playback, entry.audio, { rate: wholeRate }));
     const stop = button('停止播放', () => EcholySpeech.stop());
-    const cueNote = node('p', '辅音点读带短提示音，最后听整词怎么拼合。', 'muted study-hint');
+    const defaultCue = '辅音点读带短提示音，最后听整词怎么拼合。';
+    const cueNote = node('p', defaultCue, 'muted study-hint');
     content.append(node('p', entry.chinese, 'phonics-meaning'), modes, spelling, soundButtons, cueNote,
       actions(listen, whole, stop), playback, recorderPanel);
     let mode = 'phonics';
+    let effectiveMode = 'phonics';
     let sounds = [];
-    let selected;
+    let activeKey = null;
 
-    function highlight(part) {
-      if (selected === part) return;
-      selected?.glyph.classList.remove('is-sounding');
-      selected?.control.classList.remove('is-sounding');
-      selected = part;
-      selected?.glyph.classList.add('is-sounding');
-      selected?.control.classList.add('is-sounding');
+    function highlight(target, { cumulative = false } = {}) {
+      const nextKey = target === 'whole' ? 'whole' : target ? `${cumulative ? 'c:' : 's:'}${sounds.indexOf(target)}` : null;
+      if (activeKey === nextKey) return;
+      activeKey = nextKey;
+      const activeIndex = target === 'whole' ? sounds.length : (target ? sounds.indexOf(target) : -1);
+      for (let i = 0; i < sounds.length; i += 1) {
+        const item = sounds[i];
+        const isCurrent = target && target !== 'whole' && i === activeIndex;
+        const isLit = cumulative && (target === 'whole' || (activeIndex >= 0 && i < activeIndex));
+        const isDimmed = cumulative && target && target !== 'whole' && activeIndex >= 0 && i > activeIndex;
+        for (const el of [item.glyph, item.control]) {
+          el.classList.toggle('is-sounding', Boolean(isCurrent));
+          el.classList.toggle('is-lit', Boolean(isLit));
+          el.classList.toggle('is-dimmed', Boolean(isDimmed));
+        }
+      }
     }
 
     function render(nextMode) {
       EcholySpeech.stop();
       playback.textContent = '';
       mode = nextMode;
-      cueNote.hidden = mode !== 'phonics';
+      const syllableWords = parts(entry.english, 'syllables');
+      const syllableCount = syllableWords.flat().filter((item) => item.sound).length;
+      const singleSyllableFallback = mode === 'syllables' && syllableCount <= 1;
+      effectiveMode = singleSyllableFallback ? 'phonics' : mode;
+      cueNote.hidden = mode !== 'phonics' && !singleSyllableFallback;
+      cueNote.textContent = singleSyllableFallback
+        ? '单音节词无需再切音节，已自动按自然拼读拆分。'
+        : defaultCue;
       for (const control of modes.children) control.setAttribute('aria-pressed', String(control.dataset.mode === mode));
       spelling.replaceChildren();
       soundButtons.replaceChildren();
       sounds = [];
-      for (const word of parts(entry.english, mode)) {
+      activeKey = null;
+      for (const word of parts(entry.english, effectiveMode)) {
         if (!word.some((part) => part.sound)) {
           if (word[0].text.trim()) spelling.append(node('span', word[0].text.trim(), 'phonics-punctuation'));
           continue;
@@ -707,8 +729,8 @@
             });
           });
           const part = { glyph, control, sound, sounds: subSounds };
-          if (mode === 'phonics') control.append(node('span', '/' + sound + '/', 'phonics-ipa'));
-          control.setAttribute('aria-label', '听 ' + text + (mode === 'phonics' ? ' /' + sound + '/' : ''));
+          if (effectiveMode === 'phonics') control.append(node('span', '/' + sound + '/', 'phonics-ipa'));
+          control.setAttribute('aria-label', '听 ' + text + (effectiveMode === 'phonics' ? ' /' + sound + '/' : ''));
           glyph.dataset.tone = control.dataset.tone = String(sounds.length % 3);
           soundButtons.append(control);
           sounds.push(part);

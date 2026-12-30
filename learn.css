@@ -44,6 +44,9 @@
 .phonics-lesson [data-tone="1"] { color: #344d80; }
 .phonics-lesson [data-tone="2"] { color: #754521; }
 .phonics-lesson .is-sounding { background: var(--solid); box-shadow: inset 0 -2px currentColor; }
+.phonics-lesson .is-dimmed { opacity: .34; transition: opacity .15s ease; }
+.phonics-lesson .phonics-glyph.is-lit { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .14em; }
+.phonics-lesson button.is-lit { border-color: var(--accent); background: var(--wash); }
 .phonics-silent { color: var(--muted); text-decoration: underline dotted; text-underline-offset: .12em; }
 .phonics-ipa, .phonics-note { color: var(--muted); font-size: .85em; font-weight: 400; }
 .phonics-ipa { margin-inline-start: .4em; }
