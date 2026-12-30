@@ -102,6 +102,7 @@
     stop();
     if (!Array.isArray(steps) || !steps.length) return;
     let cancelled = false;
+    let playedAny = false;
     let stepTimer = null;
     const controller = {
       status,
@@ -113,12 +114,49 @@
     };
     active = controller;
 
+    function playSingleClip(clipName, rate, onDone) {
+      if (cancelled) return;
+      const audio = new Audio();
+      audio.hidden = true;
+      audio.preservesPitch = true;
+      audio.defaultPlaybackRate = rate;
+      audio.playbackRate = rate;
+      controller.audio = audio;
+      let settled = false;
+      const finishClip = (ok) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(controller.timer);
+        if (controller.audio === audio) {
+          controller.audio = null;
+          audio.pause();
+          audio.remove();
+        }
+        if (ok) playedAny = true;
+        onDone(ok);
+      };
+      audio.onplaying = () => {
+        if (cancelled) return;
+        clearTimeout(controller.timer);
+        status.textContent = '正在播放示范发音。';
+      };
+      audio.onended = () => finishClip(true);
+      audio.onerror = () => finishClip(false);
+      status.textContent = '正在加载示范发音…';
+      controller.timer = setTimeout(() => finishClip(false), 5000);
+      document.body.append(audio);
+      const bookPrefix = activeBook?.id && activeBook.id !== 'grade4-upper'
+        ? `${encodeURIComponent(activeBook.id)}/` : '';
+      audio.src = `pronunciation/${bookPrefix}${encodeURIComponent(clipName)}`;
+      audio.play().catch(() => finishClip(false));
+    }
+
     function runStep(index) {
       if (cancelled) return;
       if (index >= steps.length) {
         if (active === controller) {
           active = null;
-          status.textContent = '';
+          status.textContent = playedAny ? '' : failure;
           onStop?.();
         }
         return;
@@ -143,7 +181,8 @@
           utterance.lang = 'en-US';
           utterance.rate = step.rate ?? 0.85;
           status.textContent = '正在用设备朗读。';
-          utterance.onend = () => { controller.utterance = null; next(); };
+          utterance.onstart = () => { playedAny = true; };
+          utterance.onend = () => { playedAny = true; controller.utterance = null; next(); };
           utterance.onerror = () => { controller.utterance = null; next(); };
           window.speechSynthesis.speak(utterance);
           return;
@@ -151,42 +190,40 @@
         next();
       };
 
+      const runFallbackClips = (clipsList, clipIdx = 0) => {
+        if (cancelled) return;
+        if (clipIdx >= clipsList.length) {
+          finishStep(false);
+          return;
+        }
+        playSingleClip(clipsList[clipIdx], step.rate ?? 1, () => {
+          if (cancelled) return;
+          const gap = step.fallbackPauseMs ?? 55;
+          if (gap > 0 && clipIdx + 1 < clipsList.length) {
+            stepTimer = setTimeout(() => runFallbackClips(clipsList, clipIdx + 1), gap);
+          } else {
+            runFallbackClips(clipsList, clipIdx + 1);
+          }
+        });
+      };
+
       if (!step.clip) {
-        finishStep(true);
+        if (step.fallbackClips?.length) runFallbackClips(step.fallbackClips, 0);
+        else finishStep(step.deviceFallback !== false);
         return;
       }
-      const audio = new Audio();
-      audio.hidden = true;
-      audio.preservesPitch = true;
-      audio.defaultPlaybackRate = step.rate ?? 1;
-      audio.playbackRate = step.rate ?? 1;
-      controller.audio = audio;
-      let settled = false;
-      const done = (allowFallback) => {
-        if (settled) return;
-        settled = true;
-        clearTimeout(controller.timer);
-        if (controller.audio === audio) {
-          controller.audio = null;
-          audio.pause();
-          audio.remove();
-        }
-        finishStep(allowFallback);
-      };
-      audio.onplaying = () => {
+      playSingleClip(step.clip, step.rate ?? 1, (ok) => {
         if (cancelled) return;
-        clearTimeout(controller.timer);
-        status.textContent = '正在播放示范发音。';
-      };
-      audio.onended = () => done(false);
-      audio.onerror = () => done(step.deviceFallback !== false);
-      status.textContent = '正在加载示范发音…';
-      controller.timer = setTimeout(() => done(step.deviceFallback !== false), 5000);
-      document.body.append(audio);
-      const bookPrefix = activeBook?.id && activeBook.id !== 'grade4-upper'
-        ? `${encodeURIComponent(activeBook.id)}/` : '';
-      audio.src = `pronunciation/${bookPrefix}${encodeURIComponent(step.clip)}`;
-      audio.play().catch(() => done(step.deviceFallback !== false));
+        if (ok) {
+          next();
+          return;
+        }
+        if (step.fallbackClips?.length) {
+          runFallbackClips(step.fallbackClips, 0);
+          return;
+        }
+        finishStep(step.deviceFallback !== false);
+      });
     }
 
     runStep(0);

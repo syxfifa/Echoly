@@ -77,7 +77,7 @@ function servePronunciation(request, response, rawPath) {
     filename = rawPath.slice(slash + 1);
   }
   let packEntry = audioPacks.get(targetBookId);
-  const bookScopedTrack = /^(?:break-|slow-)/.test(filename);
+  const bookScopedTrack = /^(?:break-(?:phonics|syllables)-\d+\.mp3|slow-)/.test(filename);
   if ((!packEntry || !Object.hasOwn(packEntry.index, filename)) && !bookScopedTrack) {
     packEntry = audioPacks.get(defaultBookId);
   }

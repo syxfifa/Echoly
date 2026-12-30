@@ -599,7 +599,7 @@
   }
 
   function phonicsLesson(entry, recorderPanel) {
-    const { parts, pointClip, sequence, isLongPhrase, wholeRate } = EcholyPhonics;
+    const { parts, pointClip, fallbackPointClips, sequence, isLongPhrase, wholeRate } = EcholyPhonics;
     const longPhrase = isLongPhrase(entry.english);
     const content = node('section', null, 'phonics-lesson');
     content.setAttribute('aria-label', '拼读练习');
@@ -626,9 +626,11 @@
       }
       const steps = sounds.map((part) => ({
         clip: pointClip(part.sound),
+        fallbackClips: fallbackPointClips(part.sound, part.sounds),
+        fallbackPauseMs: 55,
         text: '',
         deviceFallback: false,
-        pauseMs: 260,
+        pauseMs: mode === 'syllables' ? 320 : 260,
         part,
       }));
       steps.push({
@@ -678,7 +680,7 @@
         }
         const line = node('span', null, 'phonics-word');
         line.lang = 'en';
-        for (const { text, sound } of word) {
+        for (const { text, sound, sounds: subSounds } of word) {
           const glyph = node('span', text, 'phonics-glyph');
           line.append(glyph);
           if (!sound) {
@@ -689,13 +691,19 @@
             continue;
           }
           const control = button(text, () => {
-            EcholySpeech.play('', playback, pointClip(sound), {
+            EcholySpeech.playSequence([{
+              clip: pointClip(sound),
+              fallbackClips: fallbackPointClips(sound, subSounds),
+              fallbackPauseMs: 55,
+              text: '',
               deviceFallback: false,
-              onTime: () => highlight(part),
+              pauseMs: 0,
+            }], playback, {
+              onStep: () => highlight(part),
               onStop: () => highlight(),
             });
           });
-          const part = { glyph, control, sound };
+          const part = { glyph, control, sound, sounds: subSounds };
           if (mode === 'phonics') control.append(node('span', '/' + sound + '/', 'phonics-ipa'));
           control.setAttribute('aria-label', '听 ' + text + (mode === 'phonics' ? ' /' + sound + '/' : ''));
           glyph.dataset.tone = control.dataset.tone = String(sounds.length % 3);
@@ -841,8 +849,35 @@
     main.append(page(title, `${unit.id} · ${unit.titleZh} · 任务单第 ${entry.day} 天`),
       panel(...(kind === 'new' ? [phonicsLesson(entry, recorderPanel)] : [word, ...speechControls(entry.english),
         actions(button(longPhrase ? '慢速整句朗读' : '逐音节听', () => {
-          if (longPhrase) EcholySpeech.play(entry.english, syllableStatus, entry.audio, { rate: EcholyPhonics.wholeRate });
-          else EcholySpeech.play('', syllableStatus, EcholyPhonics.sequence(entry.id, 'syllables'), { deviceFallback: false });
+          if (longPhrase) {
+            EcholySpeech.play(entry.english, syllableStatus, entry.audio, { rate: EcholyPhonics.wholeRate });
+            return;
+          }
+          const hasBundledSyllables = book.id === EcholyBooks.defaultBookId
+            || Boolean(globalThis.ECHOLY_SPLIT_TIMINGS_BY_BOOK?.[book.id]);
+          if (hasBundledSyllables) {
+            EcholySpeech.play('', syllableStatus, EcholyPhonics.sequence(entry.id, 'syllables'), { deviceFallback: false });
+            return;
+          }
+          const steps = EcholyPhonics.parts(entry.english, 'syllables')
+            .flat()
+            .filter((part) => part.sound)
+            .map((part) => ({
+              clip: EcholyPhonics.pointClip(part.sound),
+              fallbackClips: EcholyPhonics.fallbackPointClips(part.sound, part.sounds),
+              fallbackPauseMs: 55,
+              text: '',
+              deviceFallback: false,
+              pauseMs: 320,
+            }));
+          steps.push({
+            clip: entry.audio,
+            text: entry.english,
+            rate: EcholyPhonics.wholeRate,
+            deviceFallback: true,
+            pauseMs: 0,
+          });
+          EcholySpeech.playSequence(steps, syllableStatus);
         })),
         syllableStatus, recorderPanel]),
         ...(isReview ? [reviewQuestion] : []), ...(manual ? [writing] : []),

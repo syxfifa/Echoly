@@ -969,10 +969,13 @@ y:j ou:ʌ ng:ŋ
       if (!syllables) return [{ text: word, sound: '' }];
       return syllables.flatMap((syllable) => {
         const groups = mode === 'phonics' ? syllable : [[
-          syllable.map(([text]) => text).join(''), syllable.map(([, sound]) => sound).join(''),
+          syllable.map(([text]) => text).join(''),
+          syllable.map(([, sound]) => sound).join(''),
+          syllable.map(([, sound]) => sound).filter(Boolean),
         ]];
-        return groups.map(([text, sound]) => {
+        return groups.map(([text, sound, sounds]) => {
           const part = { text: word.slice(offset, offset + text.length), sound };
+          if (sounds) part.sounds = sounds;
           offset += text.length;
           return part;
         });
@@ -981,10 +984,31 @@ y:j ou:ʌ ng:ŋ
   }
 
   const clip = (sound) => 'sound-' + [...sound].map((char) => char.codePointAt(0).toString(16)).join('-') + '.mp3';
+  const pointClip = (sound) => 'point-' + clip(sound);
+  const compoundFallbacks = {
+    tw: ['t', 'w'],
+    'keɪ': ['k', 'eɪ'],
+    'θɹ': ['θ', 'ɹ'],
+    ks: ['k', 's'],
+    sm: ['s', 'm'],
+    'ɡl': ['ɡ', 'l'],
+    sl: ['s', 'l'],
+    'aʊɚ': ['aʊ', 'ɚ'],
+    'ɪstɚ': ['ɪ', 's', 't', 'ɚ'],
+    'pɹ': ['p', 'ɹ'],
+    'jə': ['j', 'ə'],
+    skw: ['s', 'k', 'w'],
+    spl: ['s', 'p', 'l'],
+  };
+  const fallbackPointClips = (sound, subSounds) => {
+    const list = (subSounds?.length ? subSounds : compoundFallbacks[sound] || [])
+      .flatMap((item) => compoundFallbacks[item] || [item]);
+    return list.map(pointClip);
+  };
   const sequence = (id, mode) => `break-${mode}-${id}.mp3`;
   const isLongPhrase = (english) => english.trim().split(/\s+/).length >= 3;
   globalThis.EcholyPhonics = {
     parts, clip, sequence, isLongPhrase, interval: 1.2, splitRate: .55, wholeRate: .9,
-    pointClip: (sound) => 'point-' + clip(sound),
+    pointClip, fallbackPointClips,
   };
 })();

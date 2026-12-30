@@ -311,6 +311,18 @@ for (const targetBook of [g3u, g3l, g4l, g5u, g5l, g6u]) {
       const parsed = context.EcholyPhonics.parts(cleaned, 'phonics')[0] || [];
       assert.ok(parsed.some((part) => part.sound), `Missing phonics for ${targetBook.id} word: ${cleaned}`);
     }
+    for (const mode of ['phonics', 'syllables']) {
+      for (const part of context.EcholyPhonics.parts(entry.english, mode).flat()) {
+        if (!part.sound) continue;
+        const primary = context.EcholyPhonics.pointClip(part.sound);
+        if (Object.hasOwn(pronunciationIndex, primary)) continue;
+        const fallbacks = context.EcholyPhonics.fallbackPointClips(part.sound, part.sounds);
+        assert.ok(fallbacks.length > 0, `Missing fallback clips for ${targetBook.id} ${entry.english} (${mode}:${part.sound})`);
+        for (const fb of fallbacks) {
+          assert.ok(Object.hasOwn(pronunciationIndex, fb), `Missing atomic clip ${fb} for ${targetBook.id} ${entry.english} (${mode}:${part.sound})`);
+        }
+      }
+    }
   }
 }
 const importDir = mkdtempSync(join(tmpdir(), 'echoly-import-'));
