@@ -42,6 +42,8 @@
   let profile = store.get(profileKey);
   let record = profile ? open(store, book.id, { classCode, name: profile }) : null;
   let practiceUnit;
+  const imageQuizModes = new Set(['listenImage', 'wordImage', 'imageWord']);
+  const bookHasIllustrations = () => book.entries.some((item) => Boolean(item.illustration));
   let quizMode = 'wordMeaning';
   let activeView = 'today';
   let disposeRecorder;
@@ -62,6 +64,7 @@
     bookId = resolved;
     book = loaded;
     practiceUnit = null;
+    if (!bookHasIllustrations() && imageQuizModes.has(quizMode)) quizMode = 'wordMeaning';
     sentences = book.sentences.map((entry, index) => ({ ...entry, id: index + 1 }));
     EcholySpeech.useBook(book);
     if (!invited) EcholyBooks.rememberBook(book.id);
@@ -938,6 +941,10 @@
     const start = Date.now();
     const spelling = kind === 'spelling';
     const quiz = kind === 'quiz';
+    const hasIllustrations = bookHasIllustrations();
+    if (quiz && !task && !retry && !hasIllustrations && imageQuizModes.has(quizMode)) {
+      quizMode = 'wordMeaning';
+    }
     const mode = task?.mode ?? (retry && quiz ? retry.kind.slice('attempt-practice-'.length) : quizMode);
     const activity = quiz ? 'practice-' + mode : kind;
     const title = task ? '班级作业' : retry ? '再练错题' : quiz ? '多题型练习' : spelling ? '拼写练习' : '连词成句';
@@ -960,8 +967,10 @@
       const modes = node('fieldset', null, 'quiz-modes');
       modes.append(node('legend', `当前题型：${quizModes[quizMode]}（点击分组切换）`));
       for (const [name, types] of [
-        ['听音', ['listenWord', 'listenImage', 'listenFill']],
-        ['看词义与图片', ['wordMeaning', 'meaningWord', 'wordImage', 'imageWord', 'classify']],
+        ['听音', hasIllustrations ? ['listenWord', 'listenImage', 'listenFill'] : ['listenWord', 'listenFill']],
+        [hasIllustrations ? '看词义与图片' : '看词义与分类',
+          hasIllustrations ? ['wordMeaning', 'meaningWord', 'wordImage', 'imageWord', 'classify']
+            : ['wordMeaning', 'meaningWord', 'classify']],
         ['补全', ['fill']],
         ['配对', ['match', 'memory']],
       ]) {

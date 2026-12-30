@@ -256,6 +256,13 @@ const { clue, missing } = context.EcholyQuiz.blanks('run fast');
 assert.equal(clue, '_u_ f_s_');
 assert.equal(missing, 'rnat');
 assert.ok(context.EcholyQuiz.choices(entries[0], entries, 'english').some((item) => item.id === entries[0].id));
+const noImageEntries = [
+  { id: 1, english: 'welcome', chinese: '欢迎', illustration: '' },
+  { id: 2, english: 'to', chinese: '向，朝', illustration: '' },
+  { id: 3, english: 'school', chinese: '学校', illustration: '' },
+  { id: 4, english: 'hi', chinese: '嗨', illustration: '' },
+];
+assert.equal(context.EcholyQuiz.choices(noImageEntries[0], noImageEntries, 'illustration').length, 4);
 runInNewContext(readFileSync(new URL('../recorder.js', import.meta.url), 'utf8'), context);
 assert.equal(context.scoreEcholyRecording(new Float32Array(8000), 8000, 'run fast').stars, 1);
 const voiced = Float32Array.from({ length: 8000 }, (_, index) => index < 2000 || index >= 4000 && index < 6500 ? 0.3 : 0);

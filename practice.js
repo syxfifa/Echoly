@@ -11,11 +11,12 @@ globalThis.EcholyQuiz = (() => {
   }
 
   function choices(entry, entries, field) {
+    const keyField = field === 'illustration' && !entry.illustration ? 'chinese' : field;
     const result = [entry];
-    const used = new Set([entry[field]]);
+    const used = new Set([entry[keyField]]);
     for (const candidate of shuffle(entries)) {
-      if (!candidate[field] || used.has(candidate[field])) continue;
-      used.add(candidate[field]);
+      if (!candidate[keyField] || used.has(candidate[keyField])) continue;
+      used.add(candidate[keyField]);
       result.push(candidate);
       if (result.length === 4) break;
     }
@@ -46,7 +47,7 @@ globalThis.EcholyQuiz = (() => {
 
     function picture(item, describe) {
       const wrapper = node('div', '', 'quiz-picture');
-      const label = node('span', describe);
+      const label = node('span', describe || item.chinese);
       if (item.illustration) {
         const image = node('img');
         image.alt = describe || '教材配图';
@@ -58,8 +59,10 @@ globalThis.EcholyQuiz = (() => {
         }, { once: true });
         image.src = item.illustration;
         wrapper.append(image);
-      } else label.textContent = item.chinese;
-      if (describe) label.className = 'quiz-a11y';
+        if (describe) label.className = 'quiz-a11y';
+      } else {
+        label.textContent = item.chinese;
+      }
       wrapper.append(label);
       return wrapper;
     }

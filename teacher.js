@@ -440,10 +440,15 @@
     unit.setAttribute('aria-label', '单元');
     for (const entry of units) unit.add(new Option(`${entry.id} · ${entry.titleZh}`, entry.id));
     label.append(unit);
+    const hasIllustrations = classBook.entries.some((entry) => Boolean(entry.illustration));
+    const imageModes = new Set(['listenImage', 'wordImage', 'imageWord']);
     const typeLabel = make('label', '题型', 'study-field');
     const mode = make('select');
     mode.setAttribute('aria-label', '题型');
-    for (const [name, value] of Object.entries(quizModes)) mode.add(new Option(value, name));
+    for (const [name, value] of Object.entries(quizModes)) {
+      if (!hasIllustrations && imageModes.has(name)) continue;
+      mode.add(new Option(value, name));
+    }
     typeLabel.append(mode);
     const due = field('截止日期', 'due', 'date', 0);
     due.input.min = received.today;
