@@ -199,3 +199,63 @@ U6,A great week,精彩的一周,7,word,piano,钢琴,pi · a · no,
 U6,A great week,精彩的一周,7,word,basketball,篮球,bas · ket · ball,
 U6,A great week,精彩的一周,7,word,computer,计算机；电脑,com · pu · ter,
 U6,A great week,精彩的一周,7,word,music,音乐,mu · sic,
+U1,Animal friends,动物朋友,1,sentence,The panda is black and white.,大熊猫是黑白相间的。,,panda
+U1,Animal friends,动物朋友,1,sentence,The elephant is very strong.,大象非常强壮。,,elephant
+U1,Animal friends,动物朋友,2,sentence,The giraffe is so tall.,长颈鹿真高啊。,,giraffe
+U1,Animal friends,动物朋友,2,sentence,Look at the funny monkey.,看那只有趣的猴子。,,monkey
+U1,Animal friends,动物朋友,3,sentence,I like to draw animals.,我喜欢画动物。,,animal
+U1,Animal friends,动物朋友,4,sentence,The brown bear is big.,这只棕熊很大。,,bear
+U1,Animal friends,动物朋友,5,sentence,The tiger runs very fast.,老虎跑得非常快。,,tiger
+U1,Animal friends,动物朋友,6,sentence,The rabbit has short legs.,兔子有短短的腿。,,short
+U1,Animal friends,动物朋友,6,sentence,I love all of them.,我喜欢它们全部。,,them
+U1,Animal friends,动物朋友,7,sentence,Animals are our good friends.,动物是我们的好朋友。,,animal
+U2,Know your body,认识你的身体,1,sentence,Touch your head and nose.,摸摸你的头和鼻子。,,head
+U2,Know your body,认识你的身体,2,sentence,I have two big eyes.,我有两只大眼睛。,,eye
+U2,Know your body,认识你的身体,2,sentence,Point to your mouth and ear.,指指你的嘴和耳朵。,,mouth
+U2,Know your body,认识你的身体,3,sentence,Clap your hands with me.,和我一起拍拍手。,,hand
+U2,Know your body,认识你的身体,4,sentence,I have two long arms.,我有两条长手臂。,,arm
+U2,Know your body,认识你的身体,5,sentence,Shake your legs and feet.,抖抖你的腿和脚。,,leg
+U2,Know your body,认识你的身体,6,sentence,Touch your toes right now.,现在摸摸你的脚趾。,,toe
+U2,Know your body,认识你的身体,7,sentence,We know our body well.,我们很了解自己的身体。,,body
+U2,Know your body,认识你的身体,7,sentence,Let us make a snowy snowman.,让我们堆一个雪人吧。,,snowy
+U2,Know your body,认识你的身体,8,sentence,Look at my cute toy robot.,看我可爱的玩具机器人。,,body
+U3,Yummy food,美味的食物,1,sentence,The yummy food is ready.,美味的食物准备好了。,,yummy
+U3,Yummy food,美味的食物,2,sentence,I like sweet strawberries.,我喜欢甜甜的草莓。,,strawberry
+U3,Yummy food,美味的食物,3,sentence,I want noodles and soup.,我想要面条和汤。,,noodles
+U3,Yummy food,美味的食物,4,sentence,Rabbits love orange carrots.,兔子喜欢橙色的胡萝卜。,,carrot
+U3,Yummy food,美味的食物,5,sentence,We have chicken and rice.,我们吃鸡肉和米饭。,,rice
+U3,Yummy food,美味的食物,6,sentence,Fish and meat are tasty.,鱼和肉很好吃。,,fish
+U3,Yummy food,美味的食物,7,sentence,Eat more fruit and vegetables.,多吃水果和蔬菜。,,fruit
+U3,Yummy food,美味的食物,8,sentence,Let us make a fruit salad.,让我们做一份水果沙拉吧。,,salad
+U3,Yummy food,美味的食物,9,sentence,This yellow banana is sweet.,这根黄香蕉很甜。,,banana
+U3,Yummy food,美味的食物,10,sentence,I like tomato and egg soup.,我喜欢西红柿鸡蛋汤。,,tomato
+U4,What's your hobby?,你的爱好是什么,1,sentence,What is your favourite hobby?,你最喜欢的爱好是什么？,,hobby
+U4,What's your hobby?,你的爱好是什么,1,sentence,I swim in my free time.,我在空闲时间游泳。,,swim
+U4,What's your hobby?,你的爱好是什么,2,sentence,My grandpa does tai chi.,我爷爷打太极拳。,,tai chi
+U4,What's your hobby?,你的爱好是什么,3,sentence,He likes insects a lot.,他非常喜欢昆虫。,,a lot
+U4,What's your hobby?,你的爱好是什么,4,sentence,These plants are very green.,这些植物非常绿。,,plant
+U4,What's your hobby?,你的爱好是什么,5,sentence,I learn to draw after school.,我放学后学画画。,,learn
+U4,What's your hobby?,你的爱好是什么,5,sentence,That man is his teacher.,那位男士是他的老师。,,man
+U4,What's your hobby?,你的爱好是什么,6,sentence,When do you play football?,你什么时候踢足球？,,when
+U4,What's your hobby?,你的爱好是什么,6,sentence,We have a lot of fun.,我们玩得很开心。,,hobby
+U4,What's your hobby?,你的爱好是什么,6,sentence,Reading is a great hobby.,阅读是一个很棒的爱好。,,hobby
+U5,What time is it?,现在几点了,1,sentence,What time is it now?,现在几点了？,,clock
+U5,What time is it?,现在几点了,1,sentence,Look at the big clock.,看那个大时钟。,,clock
+U5,What time is it?,现在几点了,2,sentence,It is eight o'clock now.,现在八点钟了。,,o'clock
+U5,What time is it?,现在几点了,2,sentence,It is half past seven.,现在七点半了。,,half past
+U5,What time is it?,现在几点了,3,sentence,It is time for dinner.,到吃晚饭的时间了。,,dinner
+U5,What time is it?,现在几点了,3,sentence,It is six fifteen now.,现在六点十五分。,,fifteen
+U5,What time is it?,现在几点了,3,sentence,It is seven thirty now.,现在七点三十分。,,thirty
+U5,What time is it?,现在几点了,4,sentence,I need to do my homework.,我需要做家庭作业。,,homework
+U5,What time is it?,现在几点了,4,sentence,It is nine forty-five now.,现在九点四十五分。,,forty-five
+U5,What time is it?,现在几点了,4,sentence,Can you tell me the time?,你能告诉我时间吗？,,tell
+U6,A great week,精彩的一周,1,sentence,We have maths on Monday.,我们星期一有数学课。,,Monday
+U6,A great week,精彩的一周,2,sentence,I like art on Tuesday.,我喜欢星期二的美术课。,,Tuesday
+U6,A great week,精彩的一周,3,sentence,We play football on Wednesday.,我们星期三踢足球。,,Wednesday
+U6,A great week,精彩的一周,4,sentence,Thursday is a busy day.,星期四是忙碌的一天。,,Thursday
+U6,A great week,精彩的一周,5,sentence,I love Friday after school.,我喜欢星期五放学后。,,Friday
+U6,A great week,精彩的一周,6,sentence,We visit the park on Saturday.,我们星期六去公园。,,Saturday
+U6,A great week,精彩的一周,6,sentence,We have fun on Sunday.,我们星期天玩得很开心。,,Sunday
+U6,A great week,精彩的一周,7,sentence,English is my favourite subject.,英语是我最喜欢的学科。,,subject
+U6,A great week,精彩的一周,7,sentence,We have six lessons today.,我们今天有六节课。,,lesson
+U6,A great week,精彩的一周,7,sentence,We have a great week!,我们度过了精彩的一周！,,park

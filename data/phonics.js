@@ -1008,7 +1008,7 @@ y:j ou:ʌ ng:ŋ
   const sequence = (id, mode) => `break-${mode}-${id}.mp3`;
   const isLongPhrase = (english) => english.trim().split(/\s+/).length >= 3;
   globalThis.EcholyPhonics = {
-    parts, clip, sequence, isLongPhrase, interval: 1.2, splitRate: .55, wholeRate: .9,
+    parts, clip, sequence, isLongPhrase, interval: .76, splitRate: .55, wholeRate: .9,
     pointClip, fallbackPointClips,
   };
 })();

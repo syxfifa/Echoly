@@ -4,7 +4,7 @@ globalThis.EcholyBooks?.register({
   "id": "grade4-lower",
   "title": "四年级英语下册",
   "edition": "2024 新课标版",
-  "source": "外研社版（2024新课标）四年级英语下册 Words and expressions",
+  "source": "四年级英语下册（2024 新课标版）",
   "units": [
     {
       "id": "U1",
@@ -2075,5 +2075,486 @@ globalThis.EcholyBooks?.register({
       "audio": "robe-9d0f44.mp3"
     }
   ],
-  "sentences": []
+  "sentences": [
+    {
+      "unit": "U1",
+      "day": 1,
+      "english": "My uncle is a good doctor.",
+      "chinese": "我叔叔是一名好医生。",
+      "keyword": "doctor",
+      "audio": "my-uncle-is-a-good-doctor-2fe690.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 1,
+      "english": "The fireman is very brave.",
+      "chinese": "消防队员非常勇敢。",
+      "keyword": "fireman",
+      "audio": "the-fireman-is-very-brave-00b59d.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 2,
+      "english": "The farmer works in the field.",
+      "chinese": "农民在田地里干活。",
+      "keyword": "farmer",
+      "audio": "the-farmer-works-in-the-field-465a7f.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 2,
+      "english": "My dad is a great cook.",
+      "chinese": "我爸爸是一位很棒的厨师。",
+      "keyword": "cook",
+      "audio": "my-dad-is-a-great-cook-ea1009.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 3,
+      "english": "The police officer helps people.",
+      "chinese": "警察帮助人们。",
+      "keyword": "police officer",
+      "audio": "the-police-officer-helps-people-611ba2.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 4,
+      "english": "That is the police station.",
+      "chinese": "那是警察局。",
+      "keyword": "police station",
+      "audio": "that-is-the-police-station-0312ef.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 5,
+      "english": "The painter uses a new brush.",
+      "chinese": "画家用一支新画笔。",
+      "keyword": "brush",
+      "audio": "the-painter-uses-a-new-brush-eecd0e.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 6,
+      "english": "She wants to be a scientist.",
+      "chinese": "她想成为一名科学家。",
+      "keyword": "scientist",
+      "audio": "she-wants-to-be-a-scientist-c21db9.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 6,
+      "english": "He often works very hard.",
+      "chinese": "他经常工作非常努力。",
+      "keyword": "often",
+      "audio": "he-often-works-very-hard-db11b7.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 7,
+      "english": "Every job is very useful.",
+      "chinese": "每份工作都很有用。",
+      "keyword": "painter",
+      "audio": "every-job-is-very-useful-6d205c.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 1,
+      "english": "Do not be sad today.",
+      "chinese": "今天不要难过。",
+      "keyword": "sad",
+      "audio": "do-not-be-sad-today-86654e.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 1,
+      "english": "We laugh and play together.",
+      "chinese": "我们一起大笑、一起玩耍。",
+      "keyword": "laugh",
+      "audio": "we-laugh-and-play-together-872cd1.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 2,
+      "english": "The boy is scared of dogs.",
+      "chinese": "这个男孩害怕狗。",
+      "keyword": "scared",
+      "audio": "the-boy-is-scared-of-dogs-54d4eb.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 2,
+      "english": "Do not shout when you are angry.",
+      "chinese": "生气时不要大喊大叫。",
+      "keyword": "angry",
+      "audio": "do-not-shout-when-you-are-angry-5b840c.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 3,
+      "english": "I am excited about the gift.",
+      "chinese": "我对这份礼物很兴奋。",
+      "keyword": "excited",
+      "audio": "i-am-excited-about-the-gift-625d07.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 3,
+      "english": "He makes a nice plane model.",
+      "chinese": "他做了一个漂亮的飞机模型。",
+      "keyword": "model",
+      "audio": "he-makes-a-nice-plane-model-c2b61d.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 3,
+      "english": "I feel much better today.",
+      "chinese": "我今天感觉好多了。",
+      "keyword": "better",
+      "audio": "i-feel-much-better-today-2ac5da.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 4,
+      "english": "You should share your feelings.",
+      "chinese": "你应该分享你的感受。",
+      "keyword": "feeling",
+      "audio": "you-should-share-your-feelings-77d62e.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 4,
+      "english": "We will watch an opera next.",
+      "chinese": "我们接下来要看一场歌剧。",
+      "keyword": "opera",
+      "audio": "we-will-watch-an-opera-next-c71f9c.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 4,
+      "english": "Drink warm water for a cough.",
+      "chinese": "咳嗽时喝点温水。",
+      "keyword": "cough",
+      "audio": "drink-warm-water-for-a-cough-6f1e38.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 1,
+      "english": "Everyone has a special talent.",
+      "chinese": "每个人都有特别的才艺。",
+      "keyword": "talent",
+      "audio": "everyone-has-a-special-talent-5cb39c.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 1,
+      "english": "She is a great young dancer.",
+      "chinese": "她是一名很棒的年轻舞者。",
+      "keyword": "dancer",
+      "audio": "she-is-a-great-young-dancer-78fd01.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 1,
+      "english": "The boy can do magic tricks.",
+      "chinese": "这个男孩会变魔术。",
+      "keyword": "magic",
+      "audio": "the-boy-can-do-magic-tricks-b8abcc.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 1,
+      "english": "He can act very well.",
+      "chinese": "他表演得非常好。",
+      "keyword": "act",
+      "audio": "he-can-act-very-well-1ca7a4.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 1,
+      "english": "Stars shine in the night sky.",
+      "chinese": "星星在夜空中闪耀。",
+      "keyword": "shine",
+      "audio": "stars-shine-in-the-night-sky-09e08b.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 2,
+      "english": "I like to solve this puzzle.",
+      "chinese": "我喜欢解这个谜题。",
+      "keyword": "puzzle",
+      "audio": "i-like-to-solve-this-puzzle-6d875f.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 2,
+      "english": "Work hard and you will win.",
+      "chinese": "努力就会获胜。",
+      "keyword": "win",
+      "audio": "work-hard-and-you-will-win-792ae0.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 2,
+      "english": "Walk slowly on the wet floor.",
+      "chinese": "在湿滑的地面上慢慢走。",
+      "keyword": "slowly",
+      "audio": "walk-slowly-on-the-wet-floor-5bc9a3.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 2,
+      "english": "Just try your best on stage.",
+      "chinese": "在舞台上只要尽最大努力。",
+      "keyword": "just",
+      "audio": "just-try-your-best-on-stage-789b12.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 2,
+      "english": "The boy shines in the show.",
+      "chinese": "这个男孩在演出中大放异彩。",
+      "keyword": "boy",
+      "audio": "the-boy-shines-in-the-show-18d512.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 1,
+      "english": "Put the seed in the earth.",
+      "chinese": "把种子埋进泥土里。",
+      "keyword": "seed",
+      "audio": "put-the-seed-in-the-earth-4c35cd.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 1,
+      "english": "Dig a small hole for the plant.",
+      "chinese": "为植物挖一个小坑。",
+      "keyword": "dig",
+      "audio": "dig-a-small-hole-for-the-plant-31ecb9.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 2,
+      "english": "The root grows under the earth.",
+      "chinese": "根在泥土下面生长。",
+      "keyword": "root",
+      "audio": "the-root-grows-under-the-earth-69485c.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 2,
+      "english": "This plant has a thin stem.",
+      "chinese": "这株植物有细细的茎。",
+      "keyword": "stem",
+      "audio": "this-plant-has-a-thin-stem-e4cfbd.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 2,
+      "english": "Look at the big green leaf.",
+      "chinese": "看那片绿色的大叶子。",
+      "keyword": "leaf",
+      "audio": "look-at-the-big-green-leaf-bdbc4c.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 2,
+      "english": "The yellow sunflower faces the sun.",
+      "chinese": "黄色的向日葵面向太阳。",
+      "keyword": "sunflower",
+      "audio": "the-yellow-sunflower-faces-the-sun-7d2a2f.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 3,
+      "english": "Water the plant every day.",
+      "chinese": "每天给植物浇水。",
+      "keyword": "plant",
+      "audio": "water-the-plant-every-day-da2624.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 3,
+      "english": "I have a sweet dream tonight.",
+      "chinese": "我今晚做了一个美梦。",
+      "keyword": "dream",
+      "audio": "i-have-a-sweet-dream-tonight-2e453f.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 3,
+      "english": "Go to sleep early at night.",
+      "chinese": "晚上早点睡觉。",
+      "keyword": "sleep",
+      "audio": "go-to-sleep-early-at-night-c082e0.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 3,
+      "english": "Your dream will come true.",
+      "chinese": "你的梦想将会实现。",
+      "keyword": "come true",
+      "audio": "your-dream-will-come-true-d17fe5.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 1,
+      "english": "We have a school drama show.",
+      "chinese": "我们有一场校园戏剧演出。",
+      "keyword": "drama",
+      "audio": "we-have-a-school-drama-show-b03df4.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 1,
+      "english": "We go on a fun trip.",
+      "chinese": "我们去进行一次有趣的旅行。",
+      "keyword": "trip",
+      "audio": "we-go-on-a-fun-trip-d8609d.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 2,
+      "english": "There is a book fair today.",
+      "chinese": "今天有一场图书集市。",
+      "keyword": "fair",
+      "audio": "there-is-a-book-fair-today-5bb801.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 2,
+      "english": "We love the spring art festival.",
+      "chinese": "我们喜欢春季艺术节。",
+      "keyword": "festival",
+      "audio": "we-love-the-spring-art-festival-7349b5.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 2,
+      "english": "Look at the tiny raindrop.",
+      "chinese": "看那颗小小的雨滴。",
+      "keyword": "raindrop",
+      "audio": "look-at-the-tiny-raindrop-4a9d41.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 3,
+      "english": "This is a special culture day.",
+      "chinese": "这是一个特别的文化日。",
+      "keyword": "culture",
+      "audio": "this-is-a-special-culture-day-9385c8.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 3,
+      "english": "The zoo keeper is very kind.",
+      "chinese": "动物园饲养员非常友善。",
+      "keyword": "keeper",
+      "audio": "the-zoo-keeper-is-very-kind-6e698d.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 3,
+      "english": "Every student makes a lovely card.",
+      "chinese": "每位学生都做了一张可爱的卡片。",
+      "keyword": "student",
+      "audio": "every-student-makes-a-lovely-card-822e99.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 4,
+      "english": "We want to learn more stories.",
+      "chinese": "我们想了解更多故事。",
+      "keyword": "more",
+      "audio": "we-want-to-learn-more-stories-8f78f4.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 4,
+      "english": "Hey, look at this lovely horn.",
+      "chinese": "嘿，看这个可爱的角。",
+      "keyword": "lovely",
+      "audio": "hey-look-at-this-lovely-horn-b7fe2f.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 1,
+      "english": "I wear a white T-shirt today.",
+      "chinese": "我今天穿一件白色T恤衫。",
+      "keyword": "T-shirt",
+      "audio": "i-wear-a-white-t-shirt-today-f149c3.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 1,
+      "english": "She likes her pink skirt.",
+      "chinese": "她喜欢她的粉色短裙。",
+      "keyword": "skirt",
+      "audio": "she-likes-her-pink-skirt-edb88b.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 2,
+      "english": "He wears blue shorts in summer.",
+      "chinese": "他夏天穿蓝色短裤。",
+      "keyword": "shorts",
+      "audio": "he-wears-blue-shorts-in-summer-4a6717.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 2,
+      "english": "My dad wears a clean shirt.",
+      "chinese": "我爸爸穿着一件干净的衬衫。",
+      "keyword": "shirt",
+      "audio": "my-dad-wears-a-clean-shirt-08b24d.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 2,
+      "english": "These black trousers are new.",
+      "chinese": "这条黑色长裤是新的。",
+      "keyword": "trousers",
+      "audio": "these-black-trousers-are-new-41ae22.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 3,
+      "english": "Wear a warm scarf in winter.",
+      "chinese": "冬天戴一条暖和的围巾。",
+      "keyword": "scarf",
+      "audio": "wear-a-warm-scarf-in-winter-decb73.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 3,
+      "english": "This red sweater is very soft.",
+      "chinese": "这件红色毛衣很柔软。",
+      "keyword": "sweater",
+      "audio": "this-red-sweater-is-very-soft-35a89d.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 3,
+      "english": "She wears a pretty party dress.",
+      "chinese": "她穿着一条漂亮的派对连衣裙。",
+      "keyword": "dress",
+      "audio": "she-wears-a-pretty-party-dress-413674.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 4,
+      "english": "The clever dressmaker makes nice clothes.",
+      "chinese": "聪明的裁缝做了漂亮的衣服。",
+      "keyword": "dressmaker",
+      "audio": "the-clever-dressmaker-makes-nice-clothes-fa3952.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 4,
+      "english": "Mr Li draws a big whale.",
+      "chinese": "李先生画了一头大鲸鱼。",
+      "keyword": "whale",
+      "audio": "mr-li-draws-a-big-whale-3f9311.mp3"
+    }
+  ]
 });

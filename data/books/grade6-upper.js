@@ -4,7 +4,7 @@ globalThis.EcholyBooks?.register({
   "id": "grade6-upper",
   "title": "六年级英语上册",
   "edition": "2024 新课标版",
-  "source": "外研社版（2024新课标）六年级英语上册 Words and expressions",
+  "source": "六年级英语上册（2024 新课标版）",
   "units": [
     {
       "id": "U1",
@@ -1543,5 +1543,486 @@ globalThis.EcholyBooks?.register({
       "audio": "pretty-77049f.mp3"
     }
   ],
-  "sentences": []
+  "sentences": [
+    {
+      "unit": "U1",
+      "day": 1,
+      "english": "I save my pocket money carefully.",
+      "chinese": "我仔细地存好我的零花钱。",
+      "keyword": "pocket money",
+      "audio": "i-save-my-pocket-money-carefully-ba4782.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 1,
+      "english": "Do not spend all your money today.",
+      "chinese": "今天不要把钱全花光。",
+      "keyword": "spend",
+      "audio": "do-not-spend-all-your-money-today-e11778.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 1,
+      "english": "The kind shopkeeper smiled at us.",
+      "chinese": "友善的店主朝我们微笑。",
+      "keyword": "shopkeeper",
+      "audio": "the-kind-shopkeeper-smiled-at-us-bbc694.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 2,
+      "english": "The king wished for the golden touch.",
+      "chinese": "国王想要点石成金的能力。",
+      "keyword": "golden touch",
+      "audio": "the-king-wished-for-the-golden-touch-9d6bbf.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 2,
+      "english": "Everything he touched turned to gold.",
+      "chinese": "他碰到的每件事物都变成了黄金。",
+      "keyword": "gold",
+      "audio": "everything-he-touched-turned-to-gold-6bd488.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 2,
+      "english": "Coins fell down with a loud clang.",
+      "chinese": "硬币叮当一声掉了下来。",
+      "keyword": "clang",
+      "audio": "coins-fell-down-with-a-loud-clang-418303.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 3,
+      "english": "Saving money is a good habit.",
+      "chinese": "存钱是一个好习惯。",
+      "keyword": "saving",
+      "audio": "saving-money-is-a-good-habit-b98e5a.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 3,
+      "english": "I bought a box of colourful crayons.",
+      "chinese": "我买了一盒彩色蜡笔。",
+      "keyword": "crayon",
+      "audio": "i-bought-a-box-of-colourful-crayons-9bbc3e.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 3,
+      "english": "She was very surprised at the gift.",
+      "chinese": "她对这份礼物非常吃惊。",
+      "keyword": "surprised",
+      "audio": "she-was-very-surprised-at-the-gift-11d0ba.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 3,
+      "english": "A warm smile costs nothing at all.",
+      "chinese": "一个温暖的微笑不需要任何花费。",
+      "keyword": "smile",
+      "audio": "a-warm-smile-costs-nothing-at-all-c0bc10.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 1,
+      "english": "Can you tell a fact from an opinion?",
+      "chinese": "你能区分事实和观点吗？",
+      "keyword": "opinion",
+      "audio": "can-you-tell-a-fact-from-an-opinion-cee79a.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 1,
+      "english": "Fruit peel is good for your health.",
+      "chinese": "水果外皮对你的健康有益。",
+      "keyword": "health",
+      "audio": "fruit-peel-is-good-for-your-health-1dd0e7.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 1,
+      "english": "This grey dinosaur is taller than that.",
+      "chinese": "这只灰色恐龙比那只更高。",
+      "keyword": "dinosaur",
+      "audio": "this-grey-dinosaur-is-taller-than-that-5aaee3.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 2,
+      "english": "We will have a class debate today.",
+      "chinese": "我们今天将举行一场班级辩论。",
+      "keyword": "debate",
+      "audio": "we-will-have-a-class-debate-today-42e3d7.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 2,
+      "english": "This story is a classic fairy tale.",
+      "chinese": "这个故事是一篇经典童话。",
+      "keyword": "fairy tale",
+      "audio": "this-story-is-a-classic-fairy-tale-be44c2.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 2,
+      "english": "Draw a straight line on the paper.",
+      "chinese": "在纸上画一条直线。",
+      "keyword": "line",
+      "audio": "draw-a-straight-line-on-the-paper-388d4e.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 3,
+      "english": "Scientists explore the world for truth.",
+      "chinese": "科学家探索世界寻找真相。",
+      "keyword": "explore",
+      "audio": "scientists-explore-the-world-for-truth-095451.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 3,
+      "english": "Please give a clear reason for it.",
+      "chinese": "请为此给出一个清楚的理由。",
+      "keyword": "reason",
+      "audio": "please-give-a-clear-reason-for-it-5ee129.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 3,
+      "english": "Always check the facts before you speak.",
+      "chinese": "发言前总是先核实事实。",
+      "keyword": "fact",
+      "audio": "always-check-the-facts-before-you-speak-a1cf31.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 3,
+      "english": "Apples are healthier than sweet candy.",
+      "chinese": "苹果比甜糖果更健康。",
+      "keyword": "than",
+      "audio": "apples-are-healthier-than-sweet-candy-55ef4e.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 1,
+      "english": "The desert is dry and wide.",
+      "chinese": "沙漠又干燥又宽广。",
+      "keyword": "desert",
+      "audio": "the-desert-is-dry-and-wide-36c700.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 1,
+      "english": "Horses run across the green grassland.",
+      "chinese": "马儿在绿色的草原上奔跑。",
+      "keyword": "grassland",
+      "audio": "horses-run-across-the-green-grassland-1ad8bf.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 1,
+      "english": "This deep lake is a natural wonder.",
+      "chinese": "这座深湖是一处自然奇观。",
+      "keyword": "natural",
+      "audio": "this-deep-lake-is-a-natural-wonder-5704bc.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 2,
+      "english": "The waterfall is famous around the world.",
+      "chinese": "这座瀑布闻名世界。",
+      "keyword": "waterfall",
+      "audio": "the-waterfall-is-famous-around-the-world-9c26d1.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 2,
+      "english": "The plateau is high and wide.",
+      "chinese": "这片高原又高又辽阔。",
+      "keyword": "plateau",
+      "audio": "the-plateau-is-high-and-wide-d3b6cc.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 2,
+      "english": "The park covers many square kilometres.",
+      "chinese": "这座公园占地许多平方公里。",
+      "keyword": "square kilometre",
+      "audio": "the-park-covers-many-square-kilometres-f28a65.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 3,
+      "english": "The young traveller loves taking photos.",
+      "chinese": "这位年轻的旅行者喜欢拍照。",
+      "keyword": "traveller",
+      "audio": "the-young-traveller-loves-taking-photos-3743fb.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 3,
+      "english": "I am interested in natural wonders.",
+      "chinese": "我对自然奇观很感兴趣。",
+      "keyword": "interested",
+      "audio": "i-am-interested-in-natural-wonders-08dc65.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 3,
+      "english": "This river is very wide and deep.",
+      "chinese": "这条河又宽又深。",
+      "keyword": "deep",
+      "audio": "this-river-is-very-wide-and-deep-925c0a.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 3,
+      "english": "Nature gives us so many wonders.",
+      "chinese": "大自然赐予了我们如此多的奇观。",
+      "keyword": "wonder",
+      "audio": "nature-gives-us-so-many-wonders-0f19a4.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 1,
+      "english": "The phone is a great invention.",
+      "chinese": "电话是一项伟大的发明。",
+      "keyword": "invention",
+      "audio": "the-phone-is-a-great-invention-da5816.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 1,
+      "english": "A smart wheelchair helps people move easily.",
+      "chinese": "智能轮椅帮助人们轻松移动。",
+      "keyword": "wheelchair",
+      "audio": "a-smart-wheelchair-helps-people-move-easily-5c0699.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 2,
+      "english": "The clever inventor had a fine idea.",
+      "chinese": "这位聪明的发明家有一个好主意。",
+      "keyword": "inventor",
+      "audio": "the-clever-inventor-had-a-fine-idea-417914.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 2,
+      "english": "Brush every tooth carefully every day.",
+      "chinese": "每天认真刷好每一颗牙齿。",
+      "keyword": "tooth",
+      "audio": "brush-every-tooth-carefully-every-day-b87747.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 3,
+      "english": "Put the hole in the middle.",
+      "chinese": "把洞开在中间。",
+      "keyword": "middle",
+      "audio": "put-the-hole-in-the-middle-a4722f.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 3,
+      "english": "Glue the cloth at the bottom.",
+      "chinese": "把布粘在底部。",
+      "keyword": "bottom",
+      "audio": "glue-the-cloth-at-the-bottom-79bb4e.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 3,
+      "english": "Hang the bird feeder near the window.",
+      "chinese": "把喂鸟器挂在窗户附近。",
+      "keyword": "bird feeder",
+      "audio": "hang-the-bird-feeder-near-the-window-1991b9.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 4,
+      "english": "Tie the bottle with a strong string.",
+      "chinese": "用结实的细绳把瓶子系紧。",
+      "keyword": "string",
+      "audio": "tie-the-bottle-with-a-strong-string-6d561a.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 4,
+      "english": "Use glue and cloth to make crafts.",
+      "chinese": "用胶水和布料制作手工艺品。",
+      "keyword": "glue",
+      "audio": "use-glue-and-cloth-to-make-crafts-df70fd.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 4,
+      "english": "Good tools help us work easily.",
+      "chinese": "好工具能帮我们轻松工作。",
+      "keyword": "easily",
+      "audio": "good-tools-help-us-work-easily-cb72a1.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 1,
+      "english": "What is the matter with you?",
+      "chinese": "你怎么了？",
+      "keyword": "matter",
+      "audio": "what-is-the-matter-with-you-0b69f9.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 1,
+      "english": "He has a high fever today.",
+      "chinese": "他今天发高烧了。",
+      "keyword": "fever",
+      "audio": "he-has-a-high-fever-today-559007.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 1,
+      "english": "She has a runny nose and flu.",
+      "chinese": "她流鼻涕并且得了流感。",
+      "keyword": "runny",
+      "audio": "she-has-a-runny-nose-and-flu-44a763.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 2,
+      "english": "I have a sore throat now.",
+      "chinese": "我现在喉咙痛。",
+      "keyword": "throat",
+      "audio": "i-have-a-sore-throat-now-c87fa8.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 2,
+      "english": "Drink warm water for a headache.",
+      "chinese": "头痛时喝点温水。",
+      "keyword": "headache",
+      "audio": "drink-warm-water-for-a-headache-e12868.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 2,
+      "english": "Do not eat candy with a toothache.",
+      "chinese": "牙痛时不要吃糖果。",
+      "keyword": "toothache",
+      "audio": "do-not-eat-candy-with-a-toothache-2182a3.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 3,
+      "english": "Wash hands often to stop the virus.",
+      "chinese": "勤洗手以阻断病毒传播。",
+      "keyword": "virus",
+      "audio": "wash-hands-often-to-stop-the-virus-d8c941.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 3,
+      "english": "Look at the words on the blackboard.",
+      "chinese": "看黑板上的单词。",
+      "keyword": "blackboard",
+      "audio": "look-at-the-words-on-the-blackboard-261660.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 3,
+      "english": "Do not read in a dark room.",
+      "chinese": "不要在昏暗的房间里看书。",
+      "keyword": "dark",
+      "audio": "do-not-read-in-a-dark-room-3da191.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 3,
+      "english": "I will gladly help my sick friend.",
+      "chinese": "我很乐意帮助生病的朋友。",
+      "keyword": "gladly",
+      "audio": "i-will-gladly-help-my-sick-friend-20dae1.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 1,
+      "english": "What a pretty view from the bridge!",
+      "chinese": "从桥上看到的风景真美啊！",
+      "keyword": "view",
+      "audio": "what-a-pretty-view-from-the-bridge-9ebc7c.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 1,
+      "english": "The stone bridge crosses the clear river.",
+      "chinese": "这座石桥横跨清澈的河流。",
+      "keyword": "bridge",
+      "audio": "the-stone-bridge-crosses-the-clear-river-b52e63.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 1,
+      "english": "A giraffe has a very long neck.",
+      "chinese": "长颈鹿有非常长的脖子。",
+      "keyword": "neck",
+      "audio": "a-giraffe-has-a-very-long-neck-752660.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 1,
+      "english": "Good luck with your English speech!",
+      "chinese": "祝你的英语演讲好运！",
+      "keyword": "luck",
+      "audio": "good-luck-with-your-english-speech-7376e0.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 1,
+      "english": "She can speak English very well.",
+      "chinese": "她英语说得非常好。",
+      "keyword": "speak",
+      "audio": "she-can-speak-english-very-well-8ccf77.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 2,
+      "english": "Water festival comes in warm April.",
+      "chinese": "泼水节在温暖的四月到来。",
+      "keyword": "April",
+      "audio": "water-festival-comes-in-warm-april-510310.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 2,
+      "english": "People splash water for good luck.",
+      "chinese": "人们泼水祈求好运。",
+      "keyword": "splash",
+      "audio": "people-splash-water-for-good-luck-a5a3df.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 2,
+      "english": "We visited a famous cultural town.",
+      "chinese": "我们参观了一座著名的文化古镇。",
+      "keyword": "cultural",
+      "audio": "we-visited-a-famous-cultural-town-9781ab.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 2,
+      "english": "The flowers look so pretty in April.",
+      "chinese": "四月的花朵看起来如此漂亮。",
+      "keyword": "pretty",
+      "audio": "the-flowers-look-so-pretty-in-april-a6ef31.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 2,
+      "english": "We enjoy the cultural view together.",
+      "chinese": "我们一起欣赏这处文化风景。",
+      "keyword": "view",
+      "audio": "we-enjoy-the-cultural-view-together-b483f7.mp3"
+    }
+  ]
 });

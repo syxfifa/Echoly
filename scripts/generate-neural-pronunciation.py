@@ -119,23 +119,35 @@ async def synth_one(text: str, rate: str, sem: asyncio.Semaphore, retries: int =
     raise RuntimeError(f"Failed to synthesize {text!r}")
 
 
-async def build_book(root: Path, book_id: str, shared_cache: dict):
+async def build_book(root: Path, book_id: str, shared_cache: dict, reuse_existing: bool = False):
     data = load_book_lessons(root, book_id)
     meta, book, lessons = data["meta"], data["book"], data["lessons"]
+    pack_path = root / meta["audioPack"]
+    index_path = root / meta["audioIndex"]
+    timing_path = root / meta["timingScript"]
+
+    existing_clips = {}
+    if reuse_existing and pack_path.exists() and index_path.exists():
+        old_pack = pack_path.read_bytes()
+        old_index = json.loads(index_path.read_text(encoding="utf-8"))
+        existing_clips = {n: old_pack[o:o + l] for n, (o, l) in old_index.items()}
 
     # Collect all unique synthesis jobs: (cache_key, prompt, rate)
     jobs = {}
     for entry in book["entries"] + book["sentences"]:
+        if reuse_existing and entry["audio"] in existing_clips:
+            continue
         key = ("whole", entry["english"])
         jobs[key] = (entry["english"], "-10%")
 
-    for lesson in lessons:
-        for seq in lesson["sequences"]:
-            for seg in seq["segments"]:
-                prompt = prompt_for_segment(seq["mode"], seg["text"], seg["sound"])
-                key = ("seg", seg["clip"])
-                if key not in jobs:
-                    jobs[key] = (prompt, "-16%")
+    if not (reuse_existing and existing_clips):
+        for lesson in lessons:
+            for seq in lesson["sequences"]:
+                for seg in seq["segments"]:
+                    prompt = prompt_for_segment(seq["mode"], seg["text"], seg["sound"])
+                    key = ("seg", seg["clip"])
+                    if key not in jobs:
+                        jobs[key] = (prompt, "-16%")
 
     missing = [(k, p, r) for k, (p, r) in jobs.items() if k not in shared_cache]
     sem = asyncio.Semaphore(10)
@@ -147,6 +159,24 @@ async def build_book(root: Path, book_id: str, shared_cache: dict):
 
     if missing:
         await asyncio.gather(*(run_job(k, p, r) for k, p, r in missing))
+
+    if reuse_existing and existing_clips:
+        clips = dict(existing_clips)
+        for entry in book["entries"] + book["sentences"]:
+            if entry["audio"] not in clips:
+                _, mp3 = shared_cache[("whole", entry["english"])]
+                clips[entry["audio"]] = mp3
+        index, pack = {}, bytearray()
+        for name, audio in clips.items():
+            index[name] = [len(pack), len(audio)]
+            pack.extend(audio)
+        pack_path.write_bytes(pack)
+        index_path.write_text(
+            "{\n" + ",\n".join(f"  {json.dumps(n)}: {json.dumps(s)}" for n, s in index.items()) + "\n}\n",
+            encoding="utf-8", newline="\n",
+        )
+        print(f"[{book_id}] Incremental pack updated: {len(index)} clips, {len(pack) / 1048576:.2f} MB (+{len(missing)} new)")
+        return
 
     clips = {}
     for entry in book["entries"] + book["sentences"]:
@@ -185,9 +215,6 @@ async def build_book(root: Path, book_id: str, shared_cache: dict):
 
         clips["slow-" + lesson["audio"]] = clips[lesson["sequences"][-1]["track"]]
 
-    pack_path = root / meta["audioPack"]
-    index_path = root / meta["audioIndex"]
-    timing_path = root / meta["timingScript"]
     pack_path.parent.mkdir(parents=True, exist_ok=True)
     index, pack = {}, bytearray()
     for name, audio in clips.items():
@@ -200,7 +227,10 @@ async def build_book(root: Path, book_id: str, shared_cache: dict):
         encoding="utf-8", newline="\n",
     )
     body = ",\n".join(f"  {json.dumps(n)}: {json.dumps(e)}" for n, e in timestamps.items())
-    script = f"'use strict';\n\n(globalThis.ECHOLY_SPLIT_TIMINGS_BY_BOOK ??= {{}})[{json.dumps(book_id)}] = {{\n{body}\n}};\n"
+    if book_id == "grade4-upper":
+        script = f"'use strict';\n\nglobalThis.ECHOLY_SPLIT_TIMINGS = {{\n{body}\n}};\n"
+    else:
+        script = f"'use strict';\n\n(globalThis.ECHOLY_SPLIT_TIMINGS_BY_BOOK ??= {{}})[{json.dumps(book_id)}] = {{\n{body}\n}};\n"
     timing_path.write_text(script, encoding="utf-8", newline="\n")
     print(f"[{book_id}] Neural pack ready: {len(index)} clips, {len(pack) / 1048576:.2f} MB (synthesized {len(missing)} new)")
 
@@ -208,11 +238,12 @@ async def build_book(root: Path, book_id: str, shared_cache: dict):
 async def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("books", nargs="+", help="Book IDs to synthesize")
+    parser.add_argument("--incremental", action="store_true", help="Reuse existing clips and synthesize missing whole/sentence entries only")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     shared_cache = {}
     for book_id in args.books:
-        await build_book(root, book_id, shared_cache)
+        await build_book(root, book_id, shared_cache, reuse_existing=args.incremental)
 
 
 if __name__ == "__main__":

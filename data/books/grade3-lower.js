@@ -4,7 +4,7 @@ globalThis.EcholyBooks?.register({
   "id": "grade3-lower",
   "title": "三年级英语下册",
   "edition": "2024 新课标版",
-  "source": "外研社版（2024新课标）三年级英语下册 Words and expressions",
+  "source": "三年级英语下册（2024 新课标版）",
   "units": [
     {
       "id": "U1",
@@ -3680,5 +3680,486 @@ globalThis.EcholyBooks?.register({
       "audio": "music-80f189.mp3"
     }
   ],
-  "sentences": []
+  "sentences": [
+    {
+      "unit": "U1",
+      "day": 1,
+      "english": "The panda is black and white.",
+      "chinese": "大熊猫是黑白相间的。",
+      "keyword": "panda",
+      "audio": "the-panda-is-black-and-white-330832.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 1,
+      "english": "The elephant is very strong.",
+      "chinese": "大象非常强壮。",
+      "keyword": "elephant",
+      "audio": "the-elephant-is-very-strong-064048.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 2,
+      "english": "The giraffe is so tall.",
+      "chinese": "长颈鹿真高啊。",
+      "keyword": "giraffe",
+      "audio": "the-giraffe-is-so-tall-b098a4.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 2,
+      "english": "Look at the funny monkey.",
+      "chinese": "看那只有趣的猴子。",
+      "keyword": "monkey",
+      "audio": "look-at-the-funny-monkey-fbf3a1.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 3,
+      "english": "I like to draw animals.",
+      "chinese": "我喜欢画动物。",
+      "keyword": "animal",
+      "audio": "i-like-to-draw-animals-8cf588.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 4,
+      "english": "The brown bear is big.",
+      "chinese": "这只棕熊很大。",
+      "keyword": "bear",
+      "audio": "the-brown-bear-is-big-60537c.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 5,
+      "english": "The tiger runs very fast.",
+      "chinese": "老虎跑得非常快。",
+      "keyword": "tiger",
+      "audio": "the-tiger-runs-very-fast-22522c.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 6,
+      "english": "The rabbit has short legs.",
+      "chinese": "兔子有短短的腿。",
+      "keyword": "short",
+      "audio": "the-rabbit-has-short-legs-467ec4.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 6,
+      "english": "I love all of them.",
+      "chinese": "我喜欢它们全部。",
+      "keyword": "them",
+      "audio": "i-love-all-of-them-81bfa3.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 7,
+      "english": "Animals are our good friends.",
+      "chinese": "动物是我们的好朋友。",
+      "keyword": "animal",
+      "audio": "animals-are-our-good-friends-de06c9.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 1,
+      "english": "Touch your head and nose.",
+      "chinese": "摸摸你的头和鼻子。",
+      "keyword": "head",
+      "audio": "touch-your-head-and-nose-599e6b.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 2,
+      "english": "I have two big eyes.",
+      "chinese": "我有两只大眼睛。",
+      "keyword": "eye",
+      "audio": "i-have-two-big-eyes-31e1eb.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 2,
+      "english": "Point to your mouth and ear.",
+      "chinese": "指指你的嘴和耳朵。",
+      "keyword": "mouth",
+      "audio": "point-to-your-mouth-and-ear-c6c530.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 3,
+      "english": "Clap your hands with me.",
+      "chinese": "和我一起拍拍手。",
+      "keyword": "hand",
+      "audio": "clap-your-hands-with-me-fcf420.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 4,
+      "english": "I have two long arms.",
+      "chinese": "我有两条长手臂。",
+      "keyword": "arm",
+      "audio": "i-have-two-long-arms-5a3799.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 5,
+      "english": "Shake your legs and feet.",
+      "chinese": "抖抖你的腿和脚。",
+      "keyword": "leg",
+      "audio": "shake-your-legs-and-feet-43ddb9.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 6,
+      "english": "Touch your toes right now.",
+      "chinese": "现在摸摸你的脚趾。",
+      "keyword": "toe",
+      "audio": "touch-your-toes-right-now-9cbe17.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 7,
+      "english": "We know our body well.",
+      "chinese": "我们很了解自己的身体。",
+      "keyword": "body",
+      "audio": "we-know-our-body-well-51dbc2.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 7,
+      "english": "Let us make a snowy snowman.",
+      "chinese": "让我们堆一个雪人吧。",
+      "keyword": "snowy",
+      "audio": "let-us-make-a-snowy-snowman-4d5f1b.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 8,
+      "english": "Look at my cute toy robot.",
+      "chinese": "看我可爱的玩具机器人。",
+      "keyword": "body",
+      "audio": "look-at-my-cute-toy-robot-153d22.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 1,
+      "english": "The yummy food is ready.",
+      "chinese": "美味的食物准备好了。",
+      "keyword": "yummy",
+      "audio": "the-yummy-food-is-ready-09ed3b.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 2,
+      "english": "I like sweet strawberries.",
+      "chinese": "我喜欢甜甜的草莓。",
+      "keyword": "strawberry",
+      "audio": "i-like-sweet-strawberries-55f529.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 3,
+      "english": "I want noodles and soup.",
+      "chinese": "我想要面条和汤。",
+      "keyword": "noodles",
+      "audio": "i-want-noodles-and-soup-b17950.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 4,
+      "english": "Rabbits love orange carrots.",
+      "chinese": "兔子喜欢橙色的胡萝卜。",
+      "keyword": "carrot",
+      "audio": "rabbits-love-orange-carrots-b802ee.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 5,
+      "english": "We have chicken and rice.",
+      "chinese": "我们吃鸡肉和米饭。",
+      "keyword": "rice",
+      "audio": "we-have-chicken-and-rice-dea2de.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 6,
+      "english": "Fish and meat are tasty.",
+      "chinese": "鱼和肉很好吃。",
+      "keyword": "fish",
+      "audio": "fish-and-meat-are-tasty-dcd5c4.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 7,
+      "english": "Eat more fruit and vegetables.",
+      "chinese": "多吃水果和蔬菜。",
+      "keyword": "fruit",
+      "audio": "eat-more-fruit-and-vegetables-64cda8.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 8,
+      "english": "Let us make a fruit salad.",
+      "chinese": "让我们做一份水果沙拉吧。",
+      "keyword": "salad",
+      "audio": "let-us-make-a-fruit-salad-87a021.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 9,
+      "english": "This yellow banana is sweet.",
+      "chinese": "这根黄香蕉很甜。",
+      "keyword": "banana",
+      "audio": "this-yellow-banana-is-sweet-2f2c96.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 10,
+      "english": "I like tomato and egg soup.",
+      "chinese": "我喜欢西红柿鸡蛋汤。",
+      "keyword": "tomato",
+      "audio": "i-like-tomato-and-egg-soup-b442ef.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 1,
+      "english": "What is your favourite hobby?",
+      "chinese": "你最喜欢的爱好是什么？",
+      "keyword": "hobby",
+      "audio": "what-is-your-favourite-hobby-e024ca.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 1,
+      "english": "I swim in my free time.",
+      "chinese": "我在空闲时间游泳。",
+      "keyword": "swim",
+      "audio": "i-swim-in-my-free-time-9ea175.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 2,
+      "english": "My grandpa does tai chi.",
+      "chinese": "我爷爷打太极拳。",
+      "keyword": "tai chi",
+      "audio": "my-grandpa-does-tai-chi-2a9f18.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 3,
+      "english": "He likes insects a lot.",
+      "chinese": "他非常喜欢昆虫。",
+      "keyword": "a lot",
+      "audio": "he-likes-insects-a-lot-1d70fb.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 4,
+      "english": "These plants are very green.",
+      "chinese": "这些植物非常绿。",
+      "keyword": "plant",
+      "audio": "these-plants-are-very-green-f146cb.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 5,
+      "english": "I learn to draw after school.",
+      "chinese": "我放学后学画画。",
+      "keyword": "learn",
+      "audio": "i-learn-to-draw-after-school-08b925.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 5,
+      "english": "That man is his teacher.",
+      "chinese": "那位男士是他的老师。",
+      "keyword": "man",
+      "audio": "that-man-is-his-teacher-374fbb.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 6,
+      "english": "When do you play football?",
+      "chinese": "你什么时候踢足球？",
+      "keyword": "when",
+      "audio": "when-do-you-play-football-4256fc.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 6,
+      "english": "We have a lot of fun.",
+      "chinese": "我们玩得很开心。",
+      "keyword": "hobby",
+      "audio": "we-have-a-lot-of-fun-085dbc.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 6,
+      "english": "Reading is a great hobby.",
+      "chinese": "阅读是一个很棒的爱好。",
+      "keyword": "hobby",
+      "audio": "reading-is-a-great-hobby-e04930.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 1,
+      "english": "What time is it now?",
+      "chinese": "现在几点了？",
+      "keyword": "clock",
+      "audio": "what-time-is-it-now-1742f4.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 1,
+      "english": "Look at the big clock.",
+      "chinese": "看那个大时钟。",
+      "keyword": "clock",
+      "audio": "look-at-the-big-clock-003149.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 2,
+      "english": "It is eight o'clock now.",
+      "chinese": "现在八点钟了。",
+      "keyword": "o'clock",
+      "audio": "it-is-eight-o-clock-now-4c0229.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 2,
+      "english": "It is half past seven.",
+      "chinese": "现在七点半了。",
+      "keyword": "half past",
+      "audio": "it-is-half-past-seven-c4f4e2.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 3,
+      "english": "It is time for dinner.",
+      "chinese": "到吃晚饭的时间了。",
+      "keyword": "dinner",
+      "audio": "it-is-time-for-dinner-f132a4.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 3,
+      "english": "It is six fifteen now.",
+      "chinese": "现在六点十五分。",
+      "keyword": "fifteen",
+      "audio": "it-is-six-fifteen-now-3eb71d.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 3,
+      "english": "It is seven thirty now.",
+      "chinese": "现在七点三十分。",
+      "keyword": "thirty",
+      "audio": "it-is-seven-thirty-now-c99e0e.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 4,
+      "english": "I need to do my homework.",
+      "chinese": "我需要做家庭作业。",
+      "keyword": "homework",
+      "audio": "i-need-to-do-my-homework-a7ffd0.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 4,
+      "english": "It is nine forty-five now.",
+      "chinese": "现在九点四十五分。",
+      "keyword": "forty-five",
+      "audio": "it-is-nine-forty-five-now-290a22.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 4,
+      "english": "Can you tell me the time?",
+      "chinese": "你能告诉我时间吗？",
+      "keyword": "tell",
+      "audio": "can-you-tell-me-the-time-4a3147.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 1,
+      "english": "We have maths on Monday.",
+      "chinese": "我们星期一有数学课。",
+      "keyword": "Monday",
+      "audio": "we-have-maths-on-monday-d6e1f5.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 2,
+      "english": "I like art on Tuesday.",
+      "chinese": "我喜欢星期二的美术课。",
+      "keyword": "Tuesday",
+      "audio": "i-like-art-on-tuesday-94b7bf.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 3,
+      "english": "We play football on Wednesday.",
+      "chinese": "我们星期三踢足球。",
+      "keyword": "Wednesday",
+      "audio": "we-play-football-on-wednesday-bf0918.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 4,
+      "english": "Thursday is a busy day.",
+      "chinese": "星期四是忙碌的一天。",
+      "keyword": "Thursday",
+      "audio": "thursday-is-a-busy-day-1df260.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 5,
+      "english": "I love Friday after school.",
+      "chinese": "我喜欢星期五放学后。",
+      "keyword": "Friday",
+      "audio": "i-love-friday-after-school-35c86b.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 6,
+      "english": "We visit the park on Saturday.",
+      "chinese": "我们星期六去公园。",
+      "keyword": "Saturday",
+      "audio": "we-visit-the-park-on-saturday-c2777e.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 6,
+      "english": "We have fun on Sunday.",
+      "chinese": "我们星期天玩得很开心。",
+      "keyword": "Sunday",
+      "audio": "we-have-fun-on-sunday-32aebe.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 7,
+      "english": "English is my favourite subject.",
+      "chinese": "英语是我最喜欢的学科。",
+      "keyword": "subject",
+      "audio": "english-is-my-favourite-subject-70e00d.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 7,
+      "english": "We have six lessons today.",
+      "chinese": "我们今天有六节课。",
+      "keyword": "lesson",
+      "audio": "we-have-six-lessons-today-4da325.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 7,
+      "english": "We have a great week!",
+      "chinese": "我们度过了精彩的一周！",
+      "keyword": "park",
+      "audio": "we-have-a-great-week-931213.mp3"
+    }
+  ]
 });

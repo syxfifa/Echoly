@@ -4,7 +4,7 @@ globalThis.EcholyBooks?.register({
   "id": "grade3-upper",
   "title": "三年级英语上册",
   "edition": "2024 新课标版",
-  "source": "外研社版（2024新课标）三年级英语上册 Words and expressions",
+  "source": "三年级英语上册（2024 新课标版）",
   "units": [
     {
       "id": "Welcome",
@@ -3754,5 +3754,566 @@ globalThis.EcholyBooks?.register({
       "audio": "lucky-db9fbd.mp3"
     }
   ],
-  "sentences": []
+  "sentences": [
+    {
+      "unit": "Welcome",
+      "day": 1,
+      "english": "Welcome to our school!",
+      "chinese": "欢迎来到我们的学校！",
+      "keyword": "welcome",
+      "audio": "welcome-to-our-school-e5f43a.mp3"
+    },
+    {
+      "unit": "Welcome",
+      "day": 1,
+      "english": "Hi, I am Sam.",
+      "chinese": "嗨，我是萨姆。",
+      "keyword": "hi",
+      "audio": "hi-i-am-sam-0d63ac.mp3"
+    },
+    {
+      "unit": "Welcome",
+      "day": 2,
+      "english": "What is your name?",
+      "chinese": "你叫什么名字？",
+      "keyword": "name",
+      "audio": "what-is-your-name-b7bc3f.mp3"
+    },
+    {
+      "unit": "Welcome",
+      "day": 2,
+      "english": "Hello, my name is Amy.",
+      "chinese": "你好，我的名字叫埃米。",
+      "keyword": "hello",
+      "audio": "hello-my-name-is-amy-743c97.mp3"
+    },
+    {
+      "unit": "Welcome",
+      "day": 3,
+      "english": "Have a nice day!",
+      "chinese": "祝你今天愉快！",
+      "keyword": "nice",
+      "audio": "have-a-nice-day-381941.mp3"
+    },
+    {
+      "unit": "Welcome",
+      "day": 4,
+      "english": "Good morning, Ms Smart.",
+      "chinese": "早上好，斯马特女士。",
+      "keyword": "morning",
+      "audio": "good-morning-ms-smart-b388db.mp3"
+    },
+    {
+      "unit": "Welcome",
+      "day": 5,
+      "english": "Please stand up now.",
+      "chinese": "现在请起立。",
+      "keyword": "stand up",
+      "audio": "please-stand-up-now-d08e1c.mp3"
+    },
+    {
+      "unit": "Welcome",
+      "day": 5,
+      "english": "Please sit down and open your book.",
+      "chinese": "请坐下并打开你的书。",
+      "keyword": "sit down",
+      "audio": "please-sit-down-and-open-your-book-603621.mp3"
+    },
+    {
+      "unit": "Welcome",
+      "day": 6,
+      "english": "Close your book and listen.",
+      "chinese": "合上书，认真听。",
+      "keyword": "close",
+      "audio": "close-your-book-and-listen-25775a.mp3"
+    },
+    {
+      "unit": "Welcome",
+      "day": 6,
+      "english": "Point and read the word.",
+      "chinese": "指一指并读出这个词。",
+      "keyword": "read",
+      "audio": "point-and-read-the-word-87f75a.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 1,
+      "english": "Let's be good friends.",
+      "chinese": "让我们成为好朋友吧。",
+      "keyword": "let's",
+      "audio": "let-s-be-good-friends-53dff9.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 1,
+      "english": "Nice to meet you!",
+      "chinese": "很高兴认识你！",
+      "keyword": "meet",
+      "audio": "nice-to-meet-you-1160a5.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 2,
+      "english": "We are happy to play.",
+      "chinese": "我们玩得很开心。",
+      "keyword": "happy",
+      "audio": "we-are-happy-to-play-f1a9e0.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 3,
+      "english": "She is nine years old.",
+      "chinese": "她九岁了。",
+      "keyword": "nine",
+      "audio": "she-is-nine-years-old-50dd79.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 4,
+      "english": "He is from China.",
+      "chinese": "他来自中国。",
+      "keyword": "from",
+      "audio": "he-is-from-china-744f53.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 5,
+      "english": "Can you help me?",
+      "chinese": "你能帮帮我吗？",
+      "keyword": "help",
+      "audio": "can-you-help-me-f34917.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 5,
+      "english": "Here you are, thank you.",
+      "chinese": "给你，谢谢你。",
+      "keyword": "here you are",
+      "audio": "here-you-are-thank-you-277944.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 6,
+      "english": "Let's play together now.",
+      "chinese": "我们现在一起玩吧。",
+      "keyword": "together",
+      "audio": "let-s-play-together-now-ee7009.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 7,
+      "english": "Let's sing a happy song.",
+      "chinese": "让我们唱一首快乐的歌吧。",
+      "keyword": "song",
+      "audio": "let-s-sing-a-happy-song-dd26f8.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 8,
+      "english": "Come and play with me.",
+      "chinese": "来和我一起玩吧。",
+      "keyword": "with",
+      "audio": "come-and-play-with-me-14caf4.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 1,
+      "english": "Pack your school things now.",
+      "chinese": "现在收拾好你的学习用品。",
+      "keyword": "pack",
+      "audio": "pack-your-school-things-now-b38d1d.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 1,
+      "english": "This is my new pen.",
+      "chinese": "这是我的新钢笔。",
+      "keyword": "pen",
+      "audio": "this-is-my-new-pen-55305d.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 1,
+      "english": "My pencil is in the pencil case.",
+      "chinese": "我的铅笔在笔袋里。",
+      "keyword": "pencil case",
+      "audio": "my-pencil-is-in-the-pencil-case-411989.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 2,
+      "english": "I have a long ruler.",
+      "chinese": "我有一把长直尺。",
+      "keyword": "ruler",
+      "audio": "i-have-a-long-ruler-51c965.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 2,
+      "english": "Is this your eraser?",
+      "chinese": "这是你的橡皮吗？",
+      "keyword": "eraser",
+      "audio": "is-this-your-eraser-419f94.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 3,
+      "english": "Put it in your schoolbag.",
+      "chinese": "把它放进你的书包里。",
+      "keyword": "schoolbag",
+      "audio": "put-it-in-your-schoolbag-3ae2a7.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 3,
+      "english": "No, it is not my bag.",
+      "chinese": "不，它不是我的包。",
+      "keyword": "not",
+      "audio": "no-it-is-not-my-bag-3fbfb3.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 4,
+      "english": "Can you find my ruler?",
+      "chinese": "你能找到我的尺子吗？",
+      "keyword": "find",
+      "audio": "can-you-find-my-ruler-e7cb8e.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 5,
+      "english": "Take care of your school things.",
+      "chinese": "照看好你的学习用品。",
+      "keyword": "take care of",
+      "audio": "take-care-of-your-school-things-9fa5ac.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 6,
+      "english": "Come back and look at this.",
+      "chinese": "回来瞧瞧这个。",
+      "keyword": "look at",
+      "audio": "come-back-and-look-at-this-90632d.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 1,
+      "english": "It's a colourful world!",
+      "chinese": "这是一个多彩的世界！",
+      "keyword": "colourful",
+      "audio": "it-s-a-colourful-world-262fe9.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 1,
+      "english": "I have a red umbrella.",
+      "chinese": "我有一把红色的雨伞。",
+      "keyword": "umbrella",
+      "audio": "i-have-a-red-umbrella-572929.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 2,
+      "english": "I like pink and green.",
+      "chinese": "我喜欢粉红色和绿色。",
+      "keyword": "pink",
+      "audio": "i-like-pink-and-green-ae3770.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 2,
+      "english": "The yellow flower is nice.",
+      "chinese": "这朵黄色的花很漂亮。",
+      "keyword": "yellow",
+      "audio": "the-yellow-flower-is-nice-5cc4f6.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 3,
+      "english": "Look at the blue balloon.",
+      "chinese": "看那个蓝色的气球。",
+      "keyword": "balloon",
+      "audio": "look-at-the-blue-balloon-f931d2.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 3,
+      "english": "I can see a rainbow.",
+      "chinese": "我能看见一道彩虹。",
+      "keyword": "rainbow",
+      "audio": "i-can-see-a-rainbow-837471.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 4,
+      "english": "What colour do you want?",
+      "chinese": "你想要什么颜色？",
+      "keyword": "colour",
+      "audio": "what-colour-do-you-want-661d8b.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 5,
+      "english": "The black hat is fun.",
+      "chinese": "这顶黑色的帽子很有趣。",
+      "keyword": "black",
+      "audio": "the-black-hat-is-fun-144fc3.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 6,
+      "english": "I see so many colours.",
+      "chinese": "我看到这么多颜色。",
+      "keyword": "many",
+      "audio": "i-see-so-many-colours-6bd471.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 6,
+      "english": "Let's paint a picture today.",
+      "chinese": "我们今天来画一幅画吧。",
+      "keyword": "paint",
+      "audio": "let-s-paint-a-picture-today-492df5.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 1,
+      "english": "Let us count the birds.",
+      "chinese": "让我们数一数这些鸟。",
+      "keyword": "count",
+      "audio": "let-us-count-the-birds-e29e90.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 1,
+      "english": "How many birds can you see?",
+      "chinese": "你能看见多少只鸟？",
+      "keyword": "bird",
+      "audio": "how-many-birds-can-you-see-de58ec.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 2,
+      "english": "I have three red books.",
+      "chinese": "我有三本红色的书。",
+      "keyword": "three",
+      "audio": "i-have-three-red-books-6616f6.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 2,
+      "english": "There are five blue balloons.",
+      "chinese": "有五个蓝色的气球。",
+      "keyword": "five",
+      "audio": "there-are-five-blue-balloons-986a4d.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 3,
+      "english": "I can count to twelve.",
+      "chinese": "我能数到十二。",
+      "keyword": "twelve",
+      "audio": "i-can-count-to-twelve-64b94d.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 4,
+      "english": "Who can make a Chinese knot?",
+      "chinese": "谁会做中国结？",
+      "keyword": "Chinese knot",
+      "audio": "who-can-make-a-chinese-knot-aed58c.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 4,
+      "english": "This rope is very beautiful.",
+      "chinese": "这根绳子非常漂亮。",
+      "keyword": "beautiful",
+      "audio": "this-rope-is-very-beautiful-6c4056.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 5,
+      "english": "Look at the baby bird.",
+      "chinese": "看那只雏鸟。",
+      "keyword": "baby",
+      "audio": "look-at-the-baby-bird-ef5b16.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 6,
+      "english": "The little bird is hungry.",
+      "chinese": "这只小鸟饿了。",
+      "keyword": "hungry",
+      "audio": "the-little-bird-is-hungry-e6bd07.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 7,
+      "english": "Flowers are all around us.",
+      "chinese": "我们四周到处都是花。",
+      "keyword": "all around",
+      "audio": "flowers-are-all-around-us-6be4e1.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 1,
+      "english": "This is my happy family.",
+      "chinese": "这是我幸福的一家人。",
+      "keyword": "family",
+      "audio": "this-is-my-happy-family-fe9854.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 1,
+      "english": "My dad and mum love me.",
+      "chinese": "我的爸爸和妈妈爱我。",
+      "keyword": "dad",
+      "audio": "my-dad-and-mum-love-me-1ccc95.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 1,
+      "english": "I have a little sister.",
+      "chinese": "我有一个小妹妹。",
+      "keyword": "sister",
+      "audio": "i-have-a-little-sister-6f5198.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 2,
+      "english": "My grandpa tells a story.",
+      "chinese": "我爷爷讲了一个故事。",
+      "keyword": "story",
+      "audio": "my-grandpa-tells-a-story-2a53f2.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 2,
+      "english": "My grandma is very nice.",
+      "chinese": "我奶奶非常好。",
+      "keyword": "grandma",
+      "audio": "my-grandma-is-very-nice-31c6f1.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 3,
+      "english": "My cap is on the box.",
+      "chinese": "我的帽子在箱子上面。",
+      "keyword": "cap",
+      "audio": "my-cap-is-on-the-box-d5ebb5.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 3,
+      "english": "Don't worry, come on!",
+      "chinese": "别担心，加油！",
+      "keyword": "come on",
+      "audio": "don-t-worry-come-on-fd1f1e.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 3,
+      "english": "Look at our family photo.",
+      "chinese": "看我们的全家福照片。",
+      "keyword": "photo",
+      "audio": "look-at-our-family-photo-9a29b2.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 4,
+      "english": "Where is my little dog?",
+      "chinese": "我的小狗在哪里？",
+      "keyword": "where",
+      "audio": "where-is-my-little-dog-35cb3d.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 4,
+      "english": "I love my mummy and daddy.",
+      "chinese": "我爱我的妈妈和爸爸。",
+      "keyword": "love",
+      "audio": "i-love-my-mummy-and-daddy-d6eefe.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 1,
+      "english": "Welcome to my sweet home.",
+      "chinese": "欢迎来到我温馨的家。",
+      "keyword": "home",
+      "audio": "welcome-to-my-sweet-home-831c62.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 1,
+      "english": "We play games in the living room.",
+      "chinese": "我们在客厅玩游戏。",
+      "keyword": "living room",
+      "audio": "we-play-games-in-the-living-room-119213.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 2,
+      "english": "My bed is in the bedroom.",
+      "chinese": "我的床在卧室里。",
+      "keyword": "bedroom",
+      "audio": "my-bed-is-in-the-bedroom-a75c13.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 2,
+      "english": "Mum is cooking in the kitchen.",
+      "chinese": "妈妈正在厨房做饭。",
+      "keyword": "kitchen",
+      "audio": "mum-is-cooking-in-the-kitchen-6e680b.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 2,
+      "english": "Please open the door.",
+      "chinese": "请把门打开。",
+      "keyword": "door",
+      "audio": "please-open-the-door-106606.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 3,
+      "english": "The toy is under the chair.",
+      "chinese": "玩具在椅子下面。",
+      "keyword": "under",
+      "audio": "the-toy-is-under-the-chair-d27ad0.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 4,
+      "english": "The cat is on the table.",
+      "chinese": "猫在桌子上。",
+      "keyword": "table",
+      "audio": "the-cat-is-on-the-table-759150.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 4,
+      "english": "That is their new ball.",
+      "chinese": "那是他们的新球。",
+      "keyword": "ball",
+      "audio": "that-is-their-new-ball-c339c8.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 5,
+      "english": "We share a big red apple.",
+      "chinese": "我们分享一个大红苹果。",
+      "keyword": "share",
+      "audio": "we-share-a-big-red-apple-214b09.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 6,
+      "english": "I like to run in the sun.",
+      "chinese": "我喜欢在阳光下奔跑。",
+      "keyword": "sun",
+      "audio": "i-like-to-run-in-the-sun-a0de10.mp3"
+    }
+  ]
 });

@@ -4,7 +4,7 @@ globalThis.EcholyBooks?.register({
   "id": "grade5-lower",
   "title": "五年级英语下册",
   "edition": "2024 新课标版",
-  "source": "外研社版（2024新课标）五年级英语下册 Words and expressions",
+  "source": "五年级英语下册（2024 新课标版）",
   "units": [
     {
       "id": "U1",
@@ -2068,5 +2068,486 @@ globalThis.EcholyBooks?.register({
       "audio": "steel-b86262.mp3"
     }
   ],
-  "sentences": []
+  "sentences": [
+    {
+      "unit": "U1",
+      "day": 1,
+      "english": "Please show your ID card here.",
+      "chinese": "请在这里出示你的身份证明。",
+      "keyword": "ID",
+      "audio": "please-show-your-id-card-here-a3991a.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 1,
+      "english": "I can ride a bike well.",
+      "chinese": "我骑自行车骑得很好。",
+      "keyword": "ride",
+      "audio": "i-can-ride-a-bike-well-8a43f4.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 2,
+      "english": "We had a great summer camp.",
+      "chinese": "我们度过了一次很棒的夏令营。",
+      "keyword": "summer camp",
+      "audio": "we-had-a-great-summer-camp-228f76.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 2,
+      "english": "The skier had hard training.",
+      "chinese": "这位滑雪者经历了刻苦的训练。",
+      "keyword": "training",
+      "audio": "the-skier-had-hard-training-29c423.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 2,
+      "english": "He won third place this holiday.",
+      "chinese": "他在这个假期赢得了第三名。",
+      "keyword": "holiday",
+      "audio": "he-won-third-place-this-holiday-55f251.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 3,
+      "english": "Do not worry if you fall.",
+      "chinese": "摔倒了也不要担心。",
+      "keyword": "fall",
+      "audio": "do-not-worry-if-you-fall-3ee220.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 3,
+      "english": "We watched an exciting film.",
+      "chinese": "我们看了一部激动人心的电影。",
+      "keyword": "film",
+      "audio": "we-watched-an-exciting-film-3b3bc1.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 4,
+      "english": "We can beat every difficulty together.",
+      "chinese": "我们可以一起战胜每一个困难。",
+      "keyword": "difficulty",
+      "audio": "we-can-beat-every-difficulty-together-6253d2.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 4,
+      "english": "She could skate at age six.",
+      "chinese": "她六岁时就会滑冰了。",
+      "keyword": "could",
+      "audio": "she-could-skate-at-age-six-b8d282.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 4,
+      "english": "What does this new word mean?",
+      "chinese": "这个新词是什么意思？",
+      "keyword": "mean",
+      "audio": "what-does-this-new-word-mean-907432.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 1,
+      "english": "She is the winner of the race.",
+      "chinese": "她是这场比赛的获胜者。",
+      "keyword": "winner",
+      "audio": "she-is-the-winner-of-the-race-cdc9c2.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 1,
+      "english": "We climbed a green hill yesterday.",
+      "chinese": "我们昨天爬了一座绿油油的小山。",
+      "keyword": "yesterday",
+      "audio": "we-climbed-a-green-hill-yesterday-310667.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 1,
+      "english": "Children's Day is in June.",
+      "chinese": "儿童节在六月。",
+      "keyword": "June",
+      "audio": "children-s-day-is-in-june-1f4849.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 2,
+      "english": "Kids play games on the playground.",
+      "chinese": "孩子们在操场上玩游戏。",
+      "keyword": "playground",
+      "audio": "kids-play-games-on-the-playground-dcd261.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 2,
+      "english": "We visit the care home together.",
+      "chinese": "我们一起去探望护理院。",
+      "keyword": "care home",
+      "audio": "we-visit-the-care-home-together-38c523.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 2,
+      "english": "She reads a lovely poem aloud.",
+      "chinese": "她大声朗读了一首可爱的诗。",
+      "keyword": "poem",
+      "audio": "she-reads-a-lovely-poem-aloud-dcf102.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 3,
+      "english": "He plays the guitar at lunchtime.",
+      "chinese": "他在午餐时间弹吉他。",
+      "keyword": "guitar",
+      "audio": "he-plays-the-guitar-at-lunchtime-47c137.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 3,
+      "english": "Someone is playing the ukulele.",
+      "chinese": "有人正在弹尤克里里琴。",
+      "keyword": "ukulele",
+      "audio": "someone-is-playing-the-ukulele-fe2647.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 4,
+      "english": "Every kind volunteer is a hero.",
+      "chinese": "每一位善良的志愿者都是英雄。",
+      "keyword": "volunteer",
+      "audio": "every-kind-volunteer-is-a-hero-78c3f3.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 4,
+      "english": "Help others with a warm heart.",
+      "chinese": "用一颗温暖的心帮助他人。",
+      "keyword": "heart",
+      "audio": "help-others-with-a-warm-heart-d23b64.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 1,
+      "english": "I love reading adventure stories.",
+      "chinese": "我喜欢读历险故事。",
+      "keyword": "adventure",
+      "audio": "i-love-reading-adventure-stories-d83111.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 1,
+      "english": "We learn Chinese history at school.",
+      "chinese": "我们在学校学习中国历史。",
+      "keyword": "history",
+      "audio": "we-learn-chinese-history-at-school-801e78.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 2,
+      "english": "This mystery book is very exciting.",
+      "chinese": "这本悬疑书非常精彩。",
+      "keyword": "mystery",
+      "audio": "this-mystery-book-is-very-exciting-741b2b.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 2,
+      "english": "He enjoys science fiction and fantasy.",
+      "chinese": "他喜欢科幻小说和幻想作品。",
+      "keyword": "science fiction",
+      "audio": "he-enjoys-science-fiction-and-fantasy-99c042.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 3,
+      "english": "They went on a long journey west.",
+      "chinese": "他们踏上了漫长的西行之旅。",
+      "keyword": "journey",
+      "audio": "they-went-on-a-long-journey-west-1a8ea9.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 3,
+      "english": "He rode a horse across the hill.",
+      "chinese": "他骑马越过了小山。",
+      "keyword": "horse",
+      "audio": "he-rode-a-horse-across-the-hill-c48e45.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 4,
+      "english": "The friendly librarian helps us find books.",
+      "chinese": "友好的图书管理员帮我们找书。",
+      "keyword": "librarian",
+      "audio": "the-friendly-librarian-helps-us-find-books-45227f.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 4,
+      "english": "What is the title of this book?",
+      "chinese": "这本书的书名是什么？",
+      "keyword": "title",
+      "audio": "what-is-the-title-of-this-book-98d066.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 5,
+      "english": "My cousin loves exploring nature.",
+      "chinese": "我的表弟喜欢探索大自然。",
+      "keyword": "nature",
+      "audio": "my-cousin-loves-exploring-nature-fdab05.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 5,
+      "english": "Would you like to share this secret?",
+      "chinese": "你愿意分享这个秘密吗？",
+      "keyword": "secret",
+      "audio": "would-you-like-to-share-this-secret-290b8e.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 1,
+      "english": "People used oil lamps long ago.",
+      "chinese": "很久以前人们使用油灯。",
+      "keyword": "lamp",
+      "audio": "people-used-oil-lamps-long-ago-78488b.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 1,
+      "english": "This clay pot is very ancient.",
+      "chinese": "这个陶罐非常古老。",
+      "keyword": "ancient",
+      "audio": "this-clay-pot-is-very-ancient-e8fee5.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 2,
+      "english": "Look at the bright bronze mirror.",
+      "chinese": "看那面明亮的铜镜。",
+      "keyword": "mirror",
+      "audio": "look-at-the-bright-bronze-mirror-f77081.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 2,
+      "english": "An ancient icebox kept food cool.",
+      "chinese": "古代的冰箱让食物保持清凉。",
+      "keyword": "icebox",
+      "audio": "an-ancient-icebox-kept-food-cool-fc8140.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 3,
+      "english": "The Silk Road was really famous.",
+      "chinese": "丝绸之路真的非常著名。",
+      "keyword": "silk",
+      "audio": "the-silk-road-was-really-famous-43be72.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 4,
+      "english": "Spring Festival is often in February.",
+      "chinese": "春节通常在二月。",
+      "keyword": "February",
+      "audio": "spring-festival-is-often-in-february-97dee6.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 4,
+      "english": "Flowers bloom along the river in March.",
+      "chinese": "三月里河岸边鲜花盛开。",
+      "keyword": "March",
+      "audio": "flowers-bloom-along-the-river-in-march-3a995b.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 5,
+      "english": "Fine silk was very expensive then.",
+      "chinese": "精美的丝绸在当时非常昂贵。",
+      "keyword": "expensive",
+      "audio": "fine-silk-was-very-expensive-then-8452c0.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 5,
+      "english": "This soft pillow feels very nice.",
+      "chinese": "这个柔软的枕头感觉很舒服。",
+      "keyword": "pillow",
+      "audio": "this-soft-pillow-feels-very-nice-526d61.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 6,
+      "english": "Our town lies in central China.",
+      "chinese": "我们的小镇位于中国中部。",
+      "keyword": "central",
+      "audio": "our-town-lies-in-central-china-fcae25.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 1,
+      "english": "I found a shiny old coin.",
+      "chinese": "我发现了一枚闪亮的旧硬币。",
+      "keyword": "coin",
+      "audio": "i-found-a-shiny-old-coin-d8a2ee.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 1,
+      "english": "Something strange happened here.",
+      "chinese": "这里发生了奇怪的事情。",
+      "keyword": "strange",
+      "audio": "something-strange-happened-here-e76ca7.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 1,
+      "english": "The detective looked at clues carefully.",
+      "chinese": "侦探仔细查看了线索。",
+      "keyword": "detective",
+      "audio": "the-detective-looked-at-clues-carefully-e40f9a.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 2,
+      "english": "Did someone steal the shiny jewel?",
+      "chinese": "有人偷走了那颗闪亮的宝石吗？",
+      "keyword": "jewel",
+      "audio": "did-someone-steal-the-shiny-jewel-9c0611.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 2,
+      "english": "The bad man went to prison.",
+      "chinese": "坏人进了监狱。",
+      "keyword": "prison",
+      "audio": "the-bad-man-went-to-prison-83489e.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 2,
+      "english": "The cat lost its red collar.",
+      "chinese": "小猫弄丢了它的红项圈。",
+      "keyword": "its",
+      "audio": "the-cat-lost-its-red-collar-123473.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 3,
+      "english": "Aha, I found a secret message!",
+      "chinese": "啊哈，我发现了一条秘密信息！",
+      "keyword": "message",
+      "audio": "aha-i-found-a-secret-message-b687b8.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 3,
+      "english": "Let us check another clue north.",
+      "chinese": "让我们往北再查一条线索。",
+      "keyword": "north",
+      "audio": "let-us-check-another-clue-north-3b9d61.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 3,
+      "english": "Look carefully at the other side.",
+      "chinese": "仔细看看另一边。",
+      "keyword": "carefully",
+      "audio": "look-carefully-at-the-other-side-007239.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 3,
+      "english": "The clever detective solved the case.",
+      "chinese": "聪明的侦探破了案。",
+      "keyword": "detective",
+      "audio": "the-clever-detective-solved-the-case-e26c84.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 1,
+      "english": "The high-speed train is very fast.",
+      "chinese": "高铁非常快。",
+      "keyword": "high-speed",
+      "audio": "the-high-speed-train-is-very-fast-a78b2d.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 1,
+      "english": "What a big surprise for us!",
+      "chinese": "这对我们来说真是个大惊喜！",
+      "keyword": "surprise",
+      "audio": "what-a-big-surprise-for-us-e4ad38.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 1,
+      "english": "We share a tasty hamburger.",
+      "chinese": "我们分享一个美味的汉堡包。",
+      "keyword": "hamburger",
+      "audio": "we-share-a-tasty-hamburger-697ba1.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 1,
+      "english": "Grandpa drinks tea in the teahouse.",
+      "chinese": "爷爷在茶馆里喝茶。",
+      "keyword": "teahouse",
+      "audio": "grandpa-drinks-tea-in-the-teahouse-72f76b.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 1,
+      "english": "Let us take a short break.",
+      "chinese": "让我们休息一会儿吧。",
+      "keyword": "break",
+      "audio": "let-us-take-a-short-break-da2876.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 2,
+      "english": "Millions of people travel by train.",
+      "chinese": "数百万人乘火车出行。",
+      "keyword": "million",
+      "audio": "millions-of-people-travel-by-train-64378e.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 2,
+      "english": "Workers climb up the tall ladder.",
+      "chinese": "工人们爬上高高的梯子。",
+      "keyword": "ladder",
+      "audio": "workers-climb-up-the-tall-ladder-0a9ba8.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 2,
+      "english": "The strong bridge is made of steel.",
+      "chinese": "这座坚固的大桥是钢铁造的。",
+      "keyword": "steel",
+      "audio": "the-strong-bridge-is-made-of-steel-8e763d.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 2,
+      "english": "We share happy stories together.",
+      "chinese": "我们一起分享快乐的故事。",
+      "keyword": "share",
+      "audio": "we-share-happy-stories-together-628fb0.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 2,
+      "english": "Modern trains bring a big surprise.",
+      "chinese": "现代列车带来了巨大惊喜。",
+      "keyword": "high-speed",
+      "audio": "modern-trains-bring-a-big-surprise-0ea9cc.mp3"
+    }
+  ]
 });

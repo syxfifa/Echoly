@@ -4,7 +4,7 @@ globalThis.EcholyBooks?.register({
   "id": "grade5-upper",
   "title": "五年级英语上册",
   "edition": "2024 新课标版",
-  "source": "外研社版（2024新课标）五年级英语上册 Words and expressions",
+  "source": "五年级英语上册（2024 新课标版）",
   "units": [
     {
       "id": "U1",
@@ -2166,5 +2166,486 @@ globalThis.EcholyBooks?.register({
       "audio": "bell-f68374.mp3"
     }
   ],
-  "sentences": []
+  "sentences": [
+    {
+      "unit": "U1",
+      "day": 1,
+      "english": "Put healthy food on your plate.",
+      "chinese": "把健康食物放在你的盘子里。",
+      "keyword": "plate",
+      "audio": "put-healthy-food-on-your-plate-a6856b.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 1,
+      "english": "Milk is a healthy food group.",
+      "chinese": "奶类是一种健康的食物类别。",
+      "keyword": "food group",
+      "audio": "milk-is-a-healthy-food-group-7e2d93.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 2,
+      "english": "Do not eat too much candy.",
+      "chinese": "不要吃太多糖果。",
+      "keyword": "candy",
+      "audio": "do-not-eat-too-much-candy-113cb6.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 2,
+      "english": "Chocolate and cola have lots of sugar.",
+      "chinese": "巧克力和可乐含糖很多。",
+      "keyword": "chocolate",
+      "audio": "chocolate-and-cola-have-lots-of-sugar-e21445.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 3,
+      "english": "I like hot potato soup.",
+      "chinese": "我喜欢热腾腾的土豆汤。",
+      "keyword": "soup",
+      "audio": "i-like-hot-potato-soup-d43755.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 4,
+      "english": "Choose healthy snacks every day.",
+      "chinese": "每天选择健康的小吃。",
+      "keyword": "choose",
+      "audio": "choose-healthy-snacks-every-day-2ac519.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 4,
+      "english": "That is enough chips for today.",
+      "chinese": "今天的炸薯条已经够了。",
+      "keyword": "that's enough",
+      "audio": "that-is-enough-chips-for-today-75b4bd.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 5,
+      "english": "Too much junk food is bad.",
+      "chinese": "太多垃圾食品是不好的。",
+      "keyword": "bad",
+      "audio": "too-much-junk-food-is-bad-dc6895.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 6,
+      "english": "Always eat bread and oats for breakfast.",
+      "chinese": "早餐总是吃面包和燕麦。",
+      "keyword": "always",
+      "audio": "always-eat-bread-and-oats-for-breakfast-b4f8e4.mp3"
+    },
+    {
+      "unit": "U1",
+      "day": 7,
+      "english": "A healthy diet keeps us strong.",
+      "chinese": "健康饮食让我们保持强壮。",
+      "keyword": "healthy",
+      "audio": "a-healthy-diet-keeps-us-strong-3014e8.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 1,
+      "english": "Do not waste water or food.",
+      "chinese": "不要浪费水或食物。",
+      "keyword": "waste",
+      "audio": "do-not-waste-water-or-food-40d307.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 1,
+      "english": "We can recycle plastic bottles.",
+      "chinese": "我们可以回收塑料瓶。",
+      "keyword": "recycle",
+      "audio": "we-can-recycle-plastic-bottles-09701d.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 2,
+      "english": "Never throw rubbish on the ground.",
+      "chinese": "千万不要把垃圾扔在地上。",
+      "keyword": "throw",
+      "audio": "never-throw-rubbish-on-the-ground-6df239.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 2,
+      "english": "Old things can still be useful.",
+      "chinese": "旧东西仍然可以很有用。",
+      "keyword": "useful",
+      "audio": "old-things-can-still-be-useful-1153d3.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 3,
+      "english": "We sort paper, glass and metal.",
+      "chinese": "我们分类纸张、玻璃和金属。",
+      "keyword": "metal",
+      "audio": "we-sort-paper-glass-and-metal-2907dc.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 3,
+      "english": "Old bottles can turn into bags.",
+      "chinese": "旧瓶子可以变成袋子。",
+      "keyword": "turn into",
+      "audio": "old-bottles-can-turn-into-bags-b24c24.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 3,
+      "english": "Collect old newspapers at home.",
+      "chinese": "在家里收集旧报纸。",
+      "keyword": "newspaper",
+      "audio": "collect-old-newspapers-at-home-27f064.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 4,
+      "english": "Make the paper box flat first.",
+      "chinese": "先把纸盒压平。",
+      "keyword": "flat",
+      "audio": "make-the-paper-box-flat-first-68d05b.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 4,
+      "english": "Take off the cap before recycling.",
+      "chinese": "回收前先把瓶盖拿掉。",
+      "keyword": "take off",
+      "audio": "take-off-the-cap-before-recycling-399d7f.mp3"
+    },
+    {
+      "unit": "U2",
+      "day": 4,
+      "english": "Every small step is a good beginning.",
+      "chinese": "每一小步都是好的开始。",
+      "keyword": "beginning",
+      "audio": "every-small-step-is-a-good-beginning-ad8387.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 1,
+      "english": "True friendship makes us happy.",
+      "chinese": "真正的友谊让我们快乐。",
+      "keyword": "friendship",
+      "audio": "true-friendship-makes-us-happy-786b89.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 1,
+      "english": "Talk openly when you feel unhappy.",
+      "chinese": "不开心时敞开心扉聊一聊。",
+      "keyword": "unhappy",
+      "audio": "talk-openly-when-you-feel-unhappy-a60eb7.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 2,
+      "english": "We both love funny stories.",
+      "chinese": "我们俩都喜欢有趣的故事。",
+      "keyword": "both",
+      "audio": "we-both-love-funny-stories-0dab20.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 2,
+      "english": "She is very musical and kind.",
+      "chinese": "她很有音乐天赋又友善。",
+      "keyword": "musical",
+      "audio": "she-is-very-musical-and-kind-488494.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 2,
+      "english": "We have similar hobbies at school.",
+      "chinese": "我们在学校有相似的爱好。",
+      "keyword": "similar",
+      "audio": "we-have-similar-hobbies-at-school-b67eb3.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 2,
+      "english": "Listening is the key to friendship.",
+      "chinese": "倾听是友谊的关键。",
+      "keyword": "key",
+      "audio": "listening-is-the-key-to-friendship-e4999b.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 3,
+      "english": "Ask your parents for good tips.",
+      "chinese": "向你的父母请教好建议。",
+      "keyword": "parent",
+      "audio": "ask-your-parents-for-good-tips-8310b2.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 3,
+      "english": "Let us make a weekend plan.",
+      "chinese": "让我们制定一个周末计划吧。",
+      "keyword": "plan",
+      "audio": "let-us-make-a-weekend-plan-21b62f.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 3,
+      "english": "The little rabbit is so funny.",
+      "chinese": "这只小兔子真有趣。",
+      "keyword": "rabbit",
+      "audio": "the-little-rabbit-is-so-funny-7a15ed.mp3"
+    },
+    {
+      "unit": "U3",
+      "day": 3,
+      "english": "Good friends always talk openly.",
+      "chinese": "好朋友总是坦诚交流。",
+      "keyword": "openly",
+      "audio": "good-friends-always-talk-openly-ab8a64.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 1,
+      "english": "Set a clear goal this term.",
+      "chinese": "这学期定一个明确的目标。",
+      "keyword": "goal",
+      "audio": "set-a-clear-goal-this-term-ff0d0e.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 1,
+      "english": "We should eat and drink healthily.",
+      "chinese": "我们应该健康饮食。",
+      "keyword": "healthily",
+      "audio": "we-should-eat-and-drink-healthily-54809e.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 2,
+      "english": "Do exercise for thirty minutes daily.",
+      "chinese": "每天锻炼三十分钟。",
+      "keyword": "exercise",
+      "audio": "do-exercise-for-thirty-minutes-daily-43a1a4.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 2,
+      "english": "Let us do a class survey.",
+      "chinese": "让我们做一个班级调查。",
+      "keyword": "survey",
+      "audio": "let-us-do-a-class-survey-e3fd94.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 3,
+      "english": "We have a test in October.",
+      "chinese": "我们十月有一场测验。",
+      "keyword": "October",
+      "audio": "we-have-a-test-in-october-a5a011.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 3,
+      "english": "Please complete every sentence carefully.",
+      "chinese": "请认真完成每个句子。",
+      "keyword": "sentence",
+      "audio": "please-complete-every-sentence-carefully-7ef007.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 4,
+      "english": "The football match is in November.",
+      "chinese": "足球比赛在十一月举行。",
+      "keyword": "November",
+      "audio": "the-football-match-is-in-november-6d79cf.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 4,
+      "english": "Never be late for school.",
+      "chinese": "上学千万不要迟到。",
+      "keyword": "be late for school",
+      "audio": "never-be-late-for-school-db52df.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 5,
+      "english": "Running is at the top of my list.",
+      "chinese": "跑步排在我的清单最前面。",
+      "keyword": "top",
+      "audio": "running-is-at-the-top-of-my-list-5292d0.mp3"
+    },
+    {
+      "unit": "U4",
+      "day": 5,
+      "english": "Keep practising to reach your goal.",
+      "chinese": "坚持练习以实现你的目标。",
+      "keyword": "goal",
+      "audio": "keep-practising-to-reach-your-goal-fa1586.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 1,
+      "english": "What will the future be like?",
+      "chinese": "未来的生活会是什么样子？",
+      "keyword": "future",
+      "audio": "what-will-the-future-be-like-99ad5d.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 1,
+      "english": "People may live on the moon.",
+      "chinese": "人们也许会住在月球上。",
+      "keyword": "moon",
+      "audio": "people-may-live-on-the-moon-bb3e59.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 1,
+      "english": "Robots will drive smart cars.",
+      "chinese": "机器人将驾驶智能汽车。",
+      "keyword": "drive",
+      "audio": "robots-will-drive-smart-cars-389619.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 2,
+      "english": "Will we travel into space?",
+      "chinese": "我们会去太空旅行吗？",
+      "keyword": "space",
+      "audio": "will-we-travel-into-space-8fbcea.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 2,
+      "english": "Stay away from any danger.",
+      "chinese": "远离任何危险。",
+      "keyword": "danger",
+      "audio": "stay-away-from-any-danger-d42116.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 2,
+      "english": "I have a cute robot pet.",
+      "chinese": "我有一只可爱的机器宠物。",
+      "keyword": "pet",
+      "audio": "i-have-a-cute-robot-pet-5e6740.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 2,
+      "english": "The glass dome looks very bright.",
+      "chinese": "这个玻璃穹顶看起来非常明亮。",
+      "keyword": "bright",
+      "audio": "the-glass-dome-looks-very-bright-70cefd.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 3,
+      "english": "We will celebrate a hundred years.",
+      "chinese": "我们将庆祝一百年。",
+      "keyword": "celebrate",
+      "audio": "we-will-celebrate-a-hundred-years-1cde98.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 3,
+      "english": "This sweet pie has a star shape.",
+      "chinese": "这个甜派是星星形状的。",
+      "keyword": "shape",
+      "audio": "this-sweet-pie-has-a-star-shape-315ba5.mp3"
+    },
+    {
+      "unit": "U5",
+      "day": 3,
+      "english": "Will people eat a food pill?",
+      "chinese": "人们会吃食物药丸吗？",
+      "keyword": "pill",
+      "audio": "will-people-eat-a-food-pill-29a963.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 1,
+      "english": "We row a dragon boat together.",
+      "chinese": "我们一起划龙舟。",
+      "keyword": "boat",
+      "audio": "we-row-a-dragon-boat-together-310b8a.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 1,
+      "english": "We eat sweet mooncakes in September.",
+      "chinese": "我们在九月吃甜月饼。",
+      "keyword": "mooncake",
+      "audio": "we-eat-sweet-mooncakes-in-september-acfa5c.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 1,
+      "english": "The zookeeper feeds the cute pandas.",
+      "chinese": "动物园管理员给可爱的熊猫喂食。",
+      "keyword": "zookeeper",
+      "audio": "the-zookeeper-feeds-the-cute-pandas-c1dd39.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 1,
+      "english": "Light the birthday candle and wish.",
+      "chinese": "点亮生日蜡烛许个愿吧。",
+      "keyword": "candle",
+      "audio": "light-the-birthday-candle-and-wish-70aa69.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 1,
+      "english": "Every festival is a happy celebration.",
+      "chinese": "每个节日都是一次快乐的庆祝。",
+      "keyword": "celebration",
+      "audio": "every-festival-is-a-happy-celebration-0acb6c.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 2,
+      "english": "Merry Christmas to all my friends!",
+      "chinese": "祝我所有的朋友圣诞快乐！",
+      "keyword": "Merry Christmas!",
+      "audio": "merry-christmas-to-all-my-friends-a56866.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 2,
+      "english": "Listen to the ringing Christmas bell.",
+      "chinese": "听那清脆的圣诞铃声。",
+      "keyword": "bell",
+      "audio": "listen-to-the-ringing-christmas-bell-acf1d0.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 2,
+      "english": "Everyone feels merry at the party.",
+      "chinese": "每个人在派对上都很快乐。",
+      "keyword": "merry",
+      "audio": "everyone-feels-merry-at-the-party-4d1b36.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 2,
+      "english": "September is a cool autumn month.",
+      "chinese": "九月是凉爽的秋天月份。",
+      "keyword": "September",
+      "audio": "september-is-a-cool-autumn-month-566930.mp3"
+    },
+    {
+      "unit": "U6",
+      "day": 2,
+      "english": "We share mooncakes with our family.",
+      "chinese": "我们和家人一起分享月饼。",
+      "keyword": "mooncake",
+      "audio": "we-share-mooncakes-with-our-family-8da68e.mp3"
+    }
+  ]
 });

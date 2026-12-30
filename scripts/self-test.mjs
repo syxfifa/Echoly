@@ -84,7 +84,7 @@ runInNewContext(readFileSync(new URL('../data/pronunciation-timing.js', import.m
 const { parts, clip, pointClip, sequence, isLongPhrase, interval, splitRate, wholeRate } = context.EcholyPhonics;
 assert.equal(splitRate, .55);
 assert.equal(wholeRate, .9);
-assert.equal(interval, 1.2);
+assert.equal(interval, .76);
 const timedClips = new Set();
 for (const entry of entries) {
   for (const mode of ['phonics', 'syllables']) {
@@ -311,6 +311,7 @@ const g6u = booksContext.EcholyBooks.get('grade6-upper');
 assert.equal(g6u.units.length, 6);
 assert.equal(g6u.entries.length, 79);
 for (const targetBook of [g3u, g3l, g4l, g5u, g5l, g6u]) {
+  assert.ok(targetBook.sentences.length >= 60, `Expected sentences for ${targetBook.id}`);
   for (const entry of targetBook.entries) {
     for (const word of entry.english.split(/[\s-]+/)) {
       const cleaned = word.toLowerCase().replace(/^[^a-z0-9']+|[^a-z0-9']+$/g, '');
