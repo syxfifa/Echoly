@@ -791,9 +791,17 @@
 
     const message = status();
     let nextView = kind;
+    let recorded = isReview;
+    let completed = false;
+    const recordGateHint = '请先完成录音或选择录音文件，再点击「完成跟读」。';
     const next = button('继续', () => show(nextView), true);
     next.hidden = true;
     function finish(correct) {
+      if (!isReview && !recorded) {
+        message.textContent = recordGateHint;
+        return;
+      }
+      completed = true;
       complete.disabled = true;
       const today = dateKey();
       const latest = getProgress();
@@ -821,6 +829,10 @@
     }
     const complete = button(isReview ? '已掌握' : '完成跟读', () => finish(true), true);
     complete.dataset.completeStudy = '';
+    if (!isReview) {
+      complete.disabled = true;
+      message.textContent = recordGateHint;
+    }
     const longPhrase = EcholyPhonics.isLongPhrase(entry.english);
     const syllableStatus = status();
     const word = sample(entry);
@@ -907,7 +919,16 @@
         syllableStatus, recorderPanel]),
         ...(isReview ? [reviewQuestion] : []), ...(manual ? [writing] : []),
         actions(complete, next, returnButton), message, syncStatus));
-    disposeRecorder = mountEcholyRecorder(recorderPanel, entry.english);
+    disposeRecorder = mountEcholyRecorder(recorderPanel, entry.english, {
+      onReady(ready) {
+        if (isReview) return;
+        recorded = Boolean(ready);
+        if (completed) return;
+        complete.disabled = !recorded;
+        if (recorded && message.textContent === recordGateHint) message.textContent = '';
+        else if (!recorded && !message.textContent) message.textContent = recordGateHint;
+      },
+    });
   }
 
   function retryKey({ kind, day, id }) {

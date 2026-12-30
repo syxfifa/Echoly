@@ -1,6 +1,7 @@
 [hidden] { display: none !important; }
 .study-masthead { grid-template-columns: 1fr auto auto; }
-.study-masthead .quiet { max-width: 9rem; overflow-wrap: anywhere; }
+.study-masthead-actions { display: flex; align-items: center; gap: 7px; }
+.study-masthead .quiet { max-width: 9rem; overflow-wrap: anywhere; text-decoration: none; white-space: nowrap; }
 .study-nav a { text-decoration: none; }
 .study-nav[hidden] + #study { grid-column: 1 / -1; }
 .study-panel { padding: 22px; max-width: 760px; }

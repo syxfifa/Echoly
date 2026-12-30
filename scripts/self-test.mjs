@@ -142,6 +142,7 @@ assert.match(learnHtml, /src="theme\.js"/);
 assert.match(learnHtml, /href="playful\.css"/);
 assert.match(learnHtml, /data-view="tasks"/);
 assert.match(learnHtml, /id="study-more-toggle"/);
+assert.match(learnHtml, /href="teacher\.html"/);
 assert.ok(readFileSync(new URL('../learn.css', import.meta.url), 'utf8').length > 0);
 new Script(readFileSync(new URL('../theme.js', import.meta.url), 'utf8'), { filename: 'theme.js' });
 assert.ok(playfulCss.length > 0);

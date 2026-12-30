@@ -36,7 +36,7 @@ globalThis.scoreEcholyRecording = function scoreEcholyRecording(samples, sampleR
   return { stars, seconds, groups, expected, hint };
 };
 
-globalThis.mountEcholyRecorder = function mountEcholyRecorder(panel, phrase) {
+globalThis.mountEcholyRecorder = function mountEcholyRecorder(panel, phrase, { onReady } = {}) {
   const start = panel.querySelector('[data-record]');
   const file = panel.querySelector('[type="file"]');
   const playbackLabel = panel.querySelector('[data-record-playback]');
@@ -66,6 +66,7 @@ globalThis.mountEcholyRecorder = function mountEcholyRecorder(panel, phrase) {
     if (url) URL.revokeObjectURL(url);
     url = null;
     audio.hidden = true;
+    onReady?.(false);
   }
 
   function showAudio(blob) {
@@ -75,6 +76,7 @@ globalThis.mountEcholyRecorder = function mountEcholyRecorder(panel, phrase) {
     audio.hidden = false;
     if (playbackLabel) playbackLabel.hidden = false;
     status.textContent = '可以播放录音。';
+    onReady?.(true);
     score(blob);
   }
 
@@ -102,6 +104,7 @@ globalThis.mountEcholyRecorder = function mountEcholyRecorder(panel, phrase) {
   }
 
   start.disabled = !canRecord;
+  onReady?.(false);
   if (!window.isSecureContext) status.textContent = '当前地址无法调用麦克风。可用 HTTPS 打开，或选择已有录音。';
   else if (!canRecord) status.textContent = '当前浏览器不支持网页录音。可以选择已有录音。';
 
