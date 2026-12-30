@@ -32,10 +32,17 @@
   const moreToggle = byId('study-more-toggle');
   const moreLabel = moreToggle?.querySelector('.study-more-label');
   function updateCatalogLink() {
+    const link = byId('study-catalog');
+    if (!link) return;
+    if (invited) {
+      link.hidden = true;
+      return;
+    }
+    link.hidden = false;
     const query = new URLSearchParams();
     if (classCode) query.set('class', classCode);
     if (book.id !== EcholyBooks.defaultBookId) query.set('book', book.id);
-    byId('study-catalog').href = 'index.html' + (query.toString() ? '?' + query : '');
+    link.href = 'index.html' + (query.toString() ? '?' + query : '');
   }
   updateCatalogLink();
   let sentences = book.sentences.map((entry, index) => ({ ...entry, id: index + 1 }));
@@ -759,7 +766,7 @@
     const title = isReview ? '复习旧词' : manual ? '自选词跟读' : '自然拼读学新词';
     const returnButton = button('回到今日学习', () => show('today'));
     if (!entry) {
-      const message = manual ? '选中的词已练完。可返回教材目录重新选择。' : isReview ? '今天没有待复习的词。'
+      const message = manual ? (invited ? '选中的词已练完，可回到今日学习。' : '选中的词已练完。可返回教材目录重新选择。') : isReview ? '今天没有待复习的词。'
         : current.known.length === book.entries.length ? '本册新词已全部学完。' : '今天的新词目标已完成。';
       main.append(page(title), panel(node('p', message), actions(returnButton)));
       return;

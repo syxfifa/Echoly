@@ -572,6 +572,63 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
       });
       return json(response, 200, updated);
     }
+    const promoteRoute = path.match(/^\/api\/classes\/(ec_[A-Za-z0-9_-]{22})\/promote$/);
+    if (promoteRoute && method === 'POST') {
+      const sourceCode = promoteRoute[1];
+      const input = await body(request);
+      const nextName = clean(input.name, 40);
+      if (!nextName) throw new RequestError(400, '请输入新班级名称，最多 40 个字符。');
+      const targetBookId = clean(input.bookId, 32);
+      if (!booksById.has(targetBookId)) {
+        throw new RequestError(400, '请选择已上线的目标教材版本。');
+      }
+      const copyStudents = input.copyStudents !== false;
+      const archiveOld = input.archiveOld !== false;
+      const nextCode = 'ec_' + token(16);
+      const nowIso = now().toISOString();
+      const promoted = await data.change((state) => {
+        const source = state.classes.find((item) => item.code === sourceCode && item.owner === username);
+        if (!source) throw new RequestError(404, '没有找到可升班的班级。');
+        if (state.classes.some((item) => item.owner === username && item.name === nextName)) {
+          throw new RequestError(409, '你已经有同名的班级了，请换一个新班级名称。');
+        }
+        const nextStudents = [];
+        if (copyStudents) {
+          for (const student of source.students) {
+            const transferredCode = student.code || uniqueStudentCode(state);
+            if (student.code) delete student.code;
+            nextStudents.push({
+              id: student.id,
+              name: student.name,
+              code: transferredCode,
+              ...(student.identity ? { identity: student.identity } : {}),
+              events: {},
+              updatedAt: nowIso,
+              ...(student.goal ? { goal: structuredClone(student.goal) } : {}),
+            });
+          }
+        }
+        if (archiveOld) source.archived = true;
+        const nextClass = {
+          code: nextCode,
+          owner: username,
+          name: nextName,
+          students: nextStudents,
+          ...(targetBookId !== defaultBookId ? { bookId: targetBookId } : {}),
+        };
+        state.classes.push(nextClass);
+        return {
+          code: nextCode,
+          name: nextName,
+          bookId: targetBookId,
+          archived: false,
+          promotedFrom: sourceCode,
+          copiedStudents: nextStudents.length,
+          oldArchived: Boolean(source.archived),
+        };
+      });
+      return json(response, 201, promoted);
+    }
     const taskItemRoute = path.match(/^\/api\/classes\/(ec_[A-Za-z0-9_-]{22})\/tasks\/(et_[A-Za-z0-9_-]{22})$/);
     if (taskItemRoute && (method === 'PATCH' || method === 'DELETE')) {
       const [, targetCode, targetTaskId] = taskItemRoute;

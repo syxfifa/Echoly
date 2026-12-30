@@ -342,6 +342,31 @@ export async function checkClassroom() {
     await request('/api/classes', { payload: { name: '未上线教材班', bookId: 'grade6-lower' }, cookie: alpha, status: 400 });
     const { content: tempClass } = await request('/api/classes', { payload: { name: '三年级一班', bookId: 'grade3-upper' }, cookie: alpha, status: 201 });
     assert.equal(tempClass.bookId, 'grade3-upper');
+    const { content: tempSync } = await request('/api/student/sync', {
+      payload: {
+        classCode: tempClass.code, deviceKey: '9'.repeat(64), name: '升班同学',
+        events: [{ kind: 'learn', id: 1, day: '2026-12-03', seconds: 30 }],
+      },
+    });
+    assert.match(tempSync.studentCode, /^[2-9A-HJ-NP-Z]{8}$/);
+    const { content: promoted } = await request(`/api/classes/${tempClass.code}/promote`, {
+      payload: { name: '三年级一班（下册）', bookId: 'grade3-lower', copyStudents: true, archiveOld: true },
+      cookie: alpha, status: 201,
+    });
+    assert.equal(promoted.bookId, 'grade3-lower');
+    assert.equal(promoted.copiedStudents, 1);
+    assert.equal(promoted.oldArchived, true);
+    const { content: recoveredPromoted } = await request('/api/student/sync', {
+      payload: { classCode: promoted.code, deviceKey: '8'.repeat(64), studentCode: tempSync.studentCode, events: [], resume: true },
+    });
+    assert.equal(recoveredPromoted.name, '升班同学');
+    assert.equal(recoveredPromoted.studentCode, tempSync.studentCode);
+    assert.equal(recoveredPromoted.events.length, 0);
+    const { content: oldClassReport } = await request(`/api/classes/${tempClass.code}/students`, { cookie: alpha });
+    assert.equal(oldClassReport.students[0].learned.length, 1);
+    const { content: allClassesAfterPromote } = await request('/api/classes', { cookie: alpha });
+    assert.equal(allClassesAfterPromote.classes.find((c) => c.code === tempClass.code)?.archived, true);
+    await request(`/api/classes/${promoted.code}`, { method: 'DELETE', cookie: alpha });
     await request(`/api/classes/${tempClass.code}`, { method: 'DELETE', cookie: betaSession, status: 404 });
     await request(`/api/classes/${tempClass.code}`, { method: 'DELETE', cookie: alpha });
     assert.equal((await request('/api/classes', { cookie: alpha })).content.classes.length, 1);

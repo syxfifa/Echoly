@@ -361,10 +361,116 @@
     return section;
   }
 
-  function manageClassPanel(item) {
+  function suggestPromotedName(currentName, currentBookId, nextBookId) {
+    const curMeta = EcholyBooks.getMeta(currentBookId);
+    const nextMeta = EcholyBooks.getMeta(nextBookId);
+    if (!curMeta || !nextMeta) return `${currentName}（新学期）`;
+    const gradeZh = { 3: '三', 4: '四', 5: '五', 6: '六' };
+    let suggested = currentName;
+    if (nextMeta.grade !== curMeta.grade) {
+      const fromZh = gradeZh[curMeta.grade];
+      const toZh = gradeZh[nextMeta.grade];
+      if (fromZh && toZh && suggested.includes(`${fromZh}年级`)) {
+        suggested = suggested.replace(`${fromZh}年级`, `${toZh}年级`);
+      } else if (fromZh && toZh && suggested.startsWith(fromZh)) {
+        suggested = toZh + suggested.slice(fromZh.length);
+      }
+      suggested = suggested.replace(/（[上下]册）|\([上下]册\)/g, '');
+    } else if (nextMeta.term !== curMeta.term) {
+      const label = nextMeta.term === 'lower' ? '下册' : '上册';
+      if (/（[上下]册）|\([上下]册\)/.test(suggested)) {
+        suggested = suggested.replace(/（[上下]册）|\([上下]册\)/, `（${label}）`);
+      } else {
+        suggested = `${suggested}（${label}）`;
+      }
+    }
+    return suggested === currentName ? `${currentName}（${nextMeta.shortTitle}）` : suggested;
+  }
+
+  function manageClassPanel(item, studentCount = 0) {
     const section = make('section', null, 'glass classroom-panel');
     const details = make('details', null, 'classroom-manage');
-    details.append(make('summary', '管理班级（改名 / 归档 / 删除）'));
+    details.append(make('summary', '管理班级（升班 / 改名 / 归档 / 删除）'));
+
+    const readyBooks = EcholyBooks.readyBooks();
+    const curBookId = item.bookId || EcholyBooks.defaultBookId;
+    const curIdx = readyBooks.findIndex((b) => b.id === curBookId);
+    const defaultNextBook = (curIdx >= 0 && curIdx + 1 < readyBooks.length ? readyBooks[curIdx + 1] : readyBooks[Math.max(0, curIdx)]) || readyBooks[0];
+
+    const promoteForm = make('form', null, 'study-form');
+    promoteForm.append(make('h3', '升班 / 换新学期'));
+    promoteForm.append(make('p', '创建新学期班级并切换教材；可一键继承全部学生名单与 8 位学生码，旧班自动归档保留上学期全部记录。', 'muted study-hint'));
+    const nextBookLabel = make('label', '目标教材', 'study-field');
+    const nextBookSelect = make('select');
+    nextBookSelect.setAttribute('aria-label', '目标教材');
+    for (const meta of readyBooks) {
+      nextBookSelect.add(new Option(`${meta.shortTitle} · ${meta.title}`, meta.id));
+    }
+    nextBookSelect.value = defaultNextBook.id;
+    nextBookLabel.append(nextBookSelect);
+
+    const promoteNameField = field('新班级名称', 'promote-class-name', 'text', 40);
+    promoteNameField.input.value = suggestPromotedName(item.name, curBookId, nextBookSelect.value);
+    let nameEdited = false;
+    promoteNameField.input.addEventListener('input', () => { nameEdited = true; });
+    nextBookSelect.addEventListener('change', () => {
+      if (!nameEdited) promoteNameField.input.value = suggestPromotedName(item.name, curBookId, nextBookSelect.value);
+    });
+
+    const copyWrap = make('label', '', 'study-check');
+    const copyInput = make('input');
+    copyInput.type = 'checkbox';
+    copyInput.checked = true;
+    copyWrap.append(copyInput, make('span', `继承原班全部学生名单与 8 位学生码（共 ${studentCount} 人）`));
+
+    const archiveOldWrap = make('label', '', 'study-check');
+    const archiveOldInput = make('input');
+    archiveOldInput.type = 'checkbox';
+    archiveOldInput.checked = true;
+    archiveOldWrap.append(archiveOldInput, make('span', '升班后自动归档当前旧班级（保留上学期全部历史）'));
+
+    const promoteButton = make('button', '一键升班', 'primary');
+    promoteButton.type = 'submit';
+    const promoteFeedback = status();
+    promoteForm.append(nextBookLabel, promoteNameField.wrapper, copyWrap, archiveOldWrap,
+      make('div', null, 'study-actions'), promoteFeedback);
+    promoteForm.querySelector('.study-actions').append(promoteButton);
+
+    promoteForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const targetName = promoteNameField.input.value.trim();
+      const targetMeta = EcholyBooks.getMeta(nextBookSelect.value);
+      if (!targetName) {
+        promoteFeedback.textContent = '请输入新班级名称。';
+        return;
+      }
+      const ok = await confirmAction({
+        title: '确认一键升班',
+        message: `将从「${item.name}」创建新班级「${targetName}」（教材：${targetMeta?.title || nextBookSelect.value}）`
+          + (copyInput.checked ? `，并迁移 ${studentCount} 名学生及 8 位学生码` : '')
+          + (archiveOldInput.checked ? '，原班级将自动归档留存历史。' : '。'),
+        confirmLabel: '确认升班',
+      });
+      if (!ok) return;
+      promoteButton.disabled = true;
+      promoteFeedback.textContent = '正在创建新班级并迁移名单…';
+      try {
+        const created = await request(`classes/${item.code}/promote`, {
+          name: targetName,
+          bookId: nextBookSelect.value,
+          copyStudents: copyInput.checked,
+          archiveOld: archiveOldInput.checked,
+        }, 'POST');
+        if (created.oldArchived) item.archived = true;
+        const newItem = { code: created.code, name: created.name, bookId: created.bookId, archived: false };
+        classes.push(newItem);
+        render(newItem);
+      } catch (error) {
+        if (error.status === 401) return login(error.message);
+        promoteFeedback.textContent = error.message || '暂时无法完成升班。';
+        promoteButton.disabled = false;
+      }
+    });
 
     const renameForm = make('form', null, 'study-form');
     const nameField = field('修改班级名称', 'class-name', 'text', 40);
@@ -422,7 +528,7 @@
       }
     });
 
-    details.append(renameForm);
+    details.append(promoteForm, make('hr'), renameForm);
     section.append(details);
     return section;
   }
@@ -1120,7 +1226,7 @@
             overview(students),
             todaySummaryPanel(students, () => drawTab('students')),
             inviteLink(item),
-            manageClassPanel(item),
+            manageClassPanel(item, students.length),
           );
         } else if (nextTab === 'students') {
           tabBody.replaceChildren(roster(students, item));
