@@ -47,7 +47,8 @@ globalThis.EcholyQuiz = (() => {
 
     function picture(item, describe) {
       const wrapper = node('div', '', 'quiz-picture');
-      const label = node('span', describe || item.chinese);
+      const hideCaption = Boolean(item.illustration);
+      const label = node('span', describe || (hideCaption ? '教材配图' : item.chinese));
       if (item.illustration) {
         const image = node('img');
         image.alt = describe || '教材配图';
@@ -59,7 +60,7 @@ globalThis.EcholyQuiz = (() => {
         }, { once: true });
         image.src = item.illustration;
         wrapper.append(image);
-        if (describe) label.className = 'quiz-a11y';
+        label.className = 'quiz-a11y';
       } else {
         label.textContent = item.chinese;
       }

@@ -121,6 +121,14 @@
         updateRecoveryCode?.();
         if (activeView === 'today') show('today', false);
       },
+      async onBookChange(serverBookId) {
+        if (!serverBookId || serverBookId === book.id) return;
+        try {
+          await switchBook(serverBookId);
+          show(activeView, false);
+          startSync();
+        } catch {}
+      },
     });
     classroomSync.flush();
   }
@@ -846,6 +854,16 @@
     }
     const complete = button(isReview ? '已掌握' : '完成跟读', () => finish(true), true);
     complete.dataset.completeStudy = '';
+    const skipRecord = button('设备无麦克风，跳过录音完成', () => {
+      if (completed) return;
+      recorded = true;
+      complete.disabled = false;
+      skipRecord.hidden = true;
+      message.textContent = '已跳过录音，点击「完成跟读」即可继续。';
+      complete.focus();
+    });
+    skipRecord.dataset.skipRecord = '';
+    skipRecord.hidden = true;
     if (!isReview) {
       complete.disabled = true;
       message.textContent = recordGateHint;
@@ -938,15 +956,20 @@
         })),
         syllableStatus, recorderPanel]),
         ...(isReview ? [reviewQuestion] : []), ...(manual ? [writing] : []),
-        actions(complete, next, returnButton), message, syncStatus));
+        actions(complete, skipRecord, next, returnButton), message, syncStatus));
     disposeRecorder = mountEcholyRecorder(recorderPanel, entry.english, {
       onReady(ready) {
         if (isReview) return;
         recorded = Boolean(ready);
         if (completed) return;
         complete.disabled = !recorded;
+        if (recorded) skipRecord.hidden = true;
         if (recorded && message.textContent === recordGateHint) message.textContent = '';
         else if (!recorded && !message.textContent) message.textContent = recordGateHint;
+      },
+      onUnavailable() {
+        if (isReview || completed || recorded) return;
+        skipRecord.hidden = false;
       },
     });
   }
@@ -1261,6 +1284,14 @@
         const res = await fetch(`api/study-tasks/${encodeURIComponent(classCode)}`);
         if (res.ok) {
           const info = await res.json();
+          taskList = {
+            loading: false, loaded: true, error: '',
+            className: info.className || '', today: info.today || dateKey(),
+            tasks: Array.isArray(info.tasks) ? info.tasks : [],
+          };
+          if (currentTaskId && !assignment) {
+            assignment = taskList.tasks.find((item) => item.id === currentTaskId) || null;
+          }
           if (info.bookId) await switchBook(info.bookId);
         }
       } catch {}

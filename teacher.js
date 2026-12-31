@@ -397,80 +397,101 @@
     const curIdx = readyBooks.findIndex((b) => b.id === curBookId);
     const defaultNextBook = (curIdx >= 0 && curIdx + 1 < readyBooks.length ? readyBooks[curIdx + 1] : readyBooks[Math.max(0, curIdx)]) || readyBooks[0];
 
-    const promoteForm = make('form', null, 'study-form');
-    promoteForm.append(make('h3', '升班 / 换新学期'));
-    promoteForm.append(make('p', '创建新学期班级并切换教材；可一键继承全部学生名单与 8 位学生码，旧班自动归档保留上学期全部记录。', 'muted study-hint'));
-    const nextBookLabel = make('label', '目标教材', 'study-field');
-    const nextBookSelect = make('select');
-    nextBookSelect.setAttribute('aria-label', '目标教材');
-    for (const meta of readyBooks) {
-      nextBookSelect.add(new Option(`${meta.shortTitle} · ${meta.title}`, meta.id));
-    }
-    nextBookSelect.value = defaultNextBook.id;
-    nextBookLabel.append(nextBookSelect);
-
-    const promoteNameField = field('新班级名称', 'promote-class-name', 'text', 40);
-    promoteNameField.input.value = suggestPromotedName(item.name, curBookId, nextBookSelect.value);
-    let nameEdited = false;
-    promoteNameField.input.addEventListener('input', () => { nameEdited = true; });
-    nextBookSelect.addEventListener('change', () => {
-      if (!nameEdited) promoteNameField.input.value = suggestPromotedName(item.name, curBookId, nextBookSelect.value);
-    });
-
-    const copyWrap = make('label', '', 'study-check');
-    const copyInput = make('input');
-    copyInput.type = 'checkbox';
-    copyInput.checked = true;
-    copyWrap.append(copyInput, make('span', `继承原班全部学生名单与 8 位学生码（共 ${studentCount} 人）`));
-
-    const archiveOldWrap = make('label', '', 'study-check');
-    const archiveOldInput = make('input');
-    archiveOldInput.type = 'checkbox';
-    archiveOldInput.checked = true;
-    archiveOldWrap.append(archiveOldInput, make('span', '升班后自动归档当前旧班级（保留上学期全部历史）'));
-
-    const promoteButton = make('button', '一键升班', 'primary');
-    promoteButton.type = 'submit';
-    const promoteFeedback = status();
-    promoteForm.append(nextBookLabel, promoteNameField.wrapper, copyWrap, archiveOldWrap,
-      make('div', null, 'study-actions'), promoteFeedback);
-    promoteForm.querySelector('.study-actions').append(promoteButton);
-
-    promoteForm.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      const targetName = promoteNameField.input.value.trim();
-      const targetMeta = EcholyBooks.getMeta(nextBookSelect.value);
-      if (!targetName) {
-        promoteFeedback.textContent = '请输入新班级名称。';
-        return;
+    let promoteBlock;
+    if (item.archived) {
+      promoteBlock = make('p', '该班级已归档为只读状态，不可再次升班。如需继续操作请切换到新学期班级，或在下方取消归档。', 'muted study-hint');
+    } else {
+      const promoteForm = make('form', null, 'study-form');
+      promoteForm.append(make('h3', '升班 / 换新学期'));
+      promoteForm.append(make('p', '创建新学期班级并切换教材；可一键继承全部学生名单与 8 位学生码（学生点新班链接输入原姓名或学生码即可自动认领，不会重复建档），旧班自动归档保留上学期全部记录。', 'muted study-hint'));
+      const nextBookLabel = make('label', '目标教材', 'study-field');
+      const nextBookSelect = make('select');
+      nextBookSelect.setAttribute('aria-label', '目标教材');
+      for (const meta of readyBooks) {
+        nextBookSelect.add(new Option(`${meta.shortTitle} · ${meta.title}`, meta.id));
       }
-      const ok = await confirmAction({
-        title: '确认一键升班',
-        message: `将从「${item.name}」创建新班级「${targetName}」（教材：${targetMeta?.title || nextBookSelect.value}）`
-          + (copyInput.checked ? `，并迁移 ${studentCount} 名学生及 8 位学生码` : '')
-          + (archiveOldInput.checked ? '，原班级将自动归档留存历史。' : '。'),
-        confirmLabel: '确认升班',
+      nextBookSelect.value = defaultNextBook.id;
+      nextBookLabel.append(nextBookSelect);
+
+      const sameBookWarn = make('p', '', 'classroom-warning');
+      const updateSameBookWarn = () => {
+        const same = nextBookSelect.value === curBookId;
+        sameBookWarn.hidden = !same;
+        if (same) {
+          const isLast = curIdx === readyBooks.length - 1;
+          sameBookWarn.textContent = isLast
+            ? '提示：下一册教材尚未上线，当前目标教材与原班级相同。继续升班将创建一个同教材的新学期班级。'
+            : '提示：目标教材与当前班级相同，确认是否需要切换为下一册教材。';
+        }
+      };
+      updateSameBookWarn();
+
+      const promoteNameField = field('新班级名称', 'promote-class-name', 'text', 40);
+      promoteNameField.input.value = suggestPromotedName(item.name, curBookId, nextBookSelect.value);
+      let nameEdited = false;
+      promoteNameField.input.addEventListener('input', () => { nameEdited = true; });
+      nextBookSelect.addEventListener('change', () => {
+        updateSameBookWarn();
+        if (!nameEdited) promoteNameField.input.value = suggestPromotedName(item.name, curBookId, nextBookSelect.value);
       });
-      if (!ok) return;
-      promoteButton.disabled = true;
-      promoteFeedback.textContent = '正在创建新班级并迁移名单…';
-      try {
-        const created = await request(`classes/${item.code}/promote`, {
-          name: targetName,
-          bookId: nextBookSelect.value,
-          copyStudents: copyInput.checked,
-          archiveOld: archiveOldInput.checked,
-        }, 'POST');
-        if (created.oldArchived) item.archived = true;
-        const newItem = { code: created.code, name: created.name, bookId: created.bookId, archived: false };
-        classes.push(newItem);
-        render(newItem);
-      } catch (error) {
-        if (error.status === 401) return login(error.message);
-        promoteFeedback.textContent = error.message || '暂时无法完成升班。';
-        promoteButton.disabled = false;
-      }
-    });
+
+      const copyWrap = make('label', '', 'study-check');
+      const copyInput = make('input');
+      copyInput.type = 'checkbox';
+      copyInput.checked = true;
+      copyWrap.append(copyInput, make('span', `继承原班全部学生名单与 8 位学生码（共 ${studentCount} 人）`));
+
+      const archiveOldWrap = make('label', '', 'study-check');
+      const archiveOldInput = make('input');
+      archiveOldInput.type = 'checkbox';
+      archiveOldInput.checked = true;
+      archiveOldWrap.append(archiveOldInput, make('span', '升班后自动归档当前旧班级（保留上学期全部历史）'));
+
+      const promoteButton = make('button', '一键升班', 'primary');
+      promoteButton.type = 'submit';
+      const promoteFeedback = status();
+      promoteForm.append(nextBookLabel, sameBookWarn, promoteNameField.wrapper, copyWrap, archiveOldWrap,
+        make('div', null, 'study-actions'), promoteFeedback);
+      promoteForm.querySelector('.study-actions').append(promoteButton);
+
+      promoteForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const targetName = promoteNameField.input.value.trim();
+        const targetMeta = EcholyBooks.getMeta(nextBookSelect.value);
+        if (!targetName) {
+          promoteFeedback.textContent = '请输入新班级名称。';
+          return;
+        }
+        const ok = await confirmAction({
+          title: '确认一键升班',
+          message: `将从「${item.name}」创建新班级「${targetName}」（教材：${targetMeta?.title || nextBookSelect.value}）`
+            + (nextBookSelect.value === curBookId ? '（注意：目标教材与当前班级相同）' : '')
+            + (copyInput.checked ? `，并迁移 ${studentCount} 名学生及 8 位学生码` : '')
+            + (archiveOldInput.checked ? '，原班级将自动归档留存历史。' : '。'),
+          confirmLabel: '确认升班',
+        });
+        if (!ok) return;
+        promoteButton.disabled = true;
+        promoteFeedback.textContent = '正在创建新班级并迁移名单…';
+        try {
+          const created = await request(`classes/${item.code}/promote`, {
+            name: targetName,
+            bookId: nextBookSelect.value,
+            copyStudents: copyInput.checked,
+            archiveOld: archiveOldInput.checked,
+          }, 'POST');
+          if (created.oldArchived) item.archived = true;
+          const newItem = { code: created.code, name: created.name, bookId: created.bookId, archived: false };
+          classes.push(newItem);
+          render(newItem);
+        } catch (error) {
+          if (error.status === 401) return login(error.message);
+          promoteFeedback.textContent = error.message || '暂时无法完成升班。';
+          promoteButton.disabled = false;
+        }
+      });
+      promoteBlock = promoteForm;
+    }
 
     const renameForm = make('form', null, 'study-form');
     const nameField = field('修改班级名称', 'class-name', 'text', 40);
@@ -528,12 +549,12 @@
       }
     });
 
-    details.append(promoteForm, make('hr'), renameForm);
+    details.append(promoteBlock, make('hr'), renameForm);
     section.append(details);
     return section;
   }
 
-  function assignmentPanel(item, received, classBook) {
+  function assignmentPanel(item, received, classBook, onTasksChange) {
     const { quizModes } = EcholyProgress;
     const units = classBook.units;
     const section = make('section', null, 'glass classroom-panel');
@@ -680,6 +701,7 @@
           try {
             await request(`classes/${item.code}/tasks/${task.id}`, null, 'DELETE');
             received.tasks = received.tasks.filter((entry) => entry.id !== task.id);
+            onTasksChange?.(received.tasks);
             draw(received.tasks);
           } catch (error) {
             if (error.status === 401) return login(error.message);
@@ -703,6 +725,7 @@
           try {
             const { task: updated } = await request(`classes/${item.code}/tasks/${task.id}`, { due: nextDue.input.value }, 'PATCH');
             received.tasks = received.tasks.map((entry) => entry.id === task.id ? updated : entry);
+            onTasksChange?.(received.tasks);
             draw(received.tasks);
           } catch (error) {
             if (error.status === 401) return login(error.message);
@@ -782,12 +805,16 @@
         }
 
         const controls = make('div', null, 'study-actions');
-        controls.append(copy, withdraw);
+        if (item.archived) {
+          controls.append(copy);
+        } else {
+          controls.append(copy, withdraw);
+        }
         row.append(
           make('h3', `${unitName} · ${quizModes[task.mode]}`),
           make('p', `${task.items.length} 题${task.shuffle ? ' · 随机题序' : ''} · 截止 ${task.due} · 已完成 ${task.completed} / ${task.total} 人`, 'study-hint'),
           ...(task.note ? [make('p', `说明：${task.note}`, 'classroom-task-note')] : []),
-          wrapper, controls, detailsBox, editDue, ...(copyClassBox ? [copyClassBox] : []), feedback,
+          wrapper, controls, detailsBox, ...(item.archived ? [] : [editDue]), ...(copyClassBox ? [copyClassBox] : []), feedback,
         );
         list.append(row);
       }
@@ -809,25 +836,39 @@
           ...(shuffleInput.checked && { shuffle: true }),
         };
         const extraTargets = crossClassChecks.filter((box) => box.checked).map((box) => box.value);
-        const [{ task }] = await Promise.all([
-          request(`classes/${item.code}/tasks`, payload),
-          ...extraTargets.map((code) => request(`classes/${code}/tasks`, payload)),
-        ]);
+        const { task } = await request(`classes/${item.code}/tasks`, payload);
         const pendingStudents = (received.studentList ?? []).map((student) => ({
           id: student.id, name: student.name, code: student.code || null, done: 0, total: task.items.length,
         }));
         received.tasks = [{ ...task, total: received.students, completed: 0, details: { completedStudents: [], pendingStudents } }, ...received.tasks];
+        onTasksChange?.(received.tasks);
         draw(received.tasks);
         noteField.input.value = '';
         shuffleInput.checked = false;
+        let extraFailed = 0;
+        if (extraTargets.length) {
+          const settled = await Promise.allSettled(extraTargets.map((code) => request(`classes/${code}/tasks`, payload)));
+          extraFailed = settled.filter((r) => r.status === 'rejected').length;
+          if (settled.some((r) => r.status === 'rejected' && r.reason?.status === 401)) {
+            return login('请重新登录教师账号。');
+          }
+        }
         for (const box of crossClassChecks) box.checked = false;
-        message.textContent = extraTargets.length ? `作业已同步发布到 ${extraTargets.length + 1} 个班级。` : '作业已发布。';
+        message.textContent = !extraTargets.length
+          ? '作业已发布。'
+          : extraFailed
+            ? `本班作业已发布；同步到其他班级时有 ${extraFailed} / ${extraTargets.length} 个失败，请切换到对应班级检查。`
+            : `作业已同步发布到 ${extraTargets.length + 1} 个班级。`;
       } catch (error) {
         if (error.status === 401) return login(error.message);
         message.textContent = error.message;
       } finally { publish.disabled = false; }
     });
-    section.append(make('h2', '班级作业'), create, list);
+    if (item.archived) {
+      section.append(make('h2', '班级作业（已归档 · 只读）'), make('p', '已归档班级仅可查看历史作业与完成明细，不可布置或修改作业。', 'muted study-hint'), list);
+    } else {
+      section.append(make('h2', '班级作业'), create, list);
+    }
     return section;
   }
 
@@ -1041,7 +1082,9 @@
     filter.addEventListener('change', () => draw(false));
     sortSelect.addEventListener('change', () => draw(false));
     draw(true);
-    section.append(controls, count, table, detail);
+    const tableWrap = make('div', null, 'table-wrap');
+    tableWrap.append(table);
+    section.append(controls, count, tableWrap, detail);
     return section;
   }
 
@@ -1067,7 +1110,9 @@
       row.insertCell().textContent = entry.wrong + ' 次';
       row.insertCell().textContent = entry.errorRate + '%';
     }
-    section.append(table);
+    const tableWrap = make('div', null, 'table-wrap');
+    tableWrap.append(table);
+    section.append(tableWrap);
     return section;
   }
 
@@ -1114,7 +1159,9 @@
       row.insertCell().textContent = student.sentences + ' 题';
       row.insertCell().textContent = student.sentenceAttempts ? Math.round(student.sentenceCorrect / student.sentenceAttempts * 100) + '%' : '—';
     }
-    section.append(table);
+    const tableWrap = make('div', null, 'table-wrap');
+    tableWrap.append(table);
+    section.append(tableWrap);
     return section;
   }
 
@@ -1139,7 +1186,9 @@
       const { classes: comparisons } = await request('classes/compare');
       if (ownRevision !== revision) return;
       const maximum = Math.max(1, ...comparisons.map((item) => item.average || 0));
-      message.textContent = comparisons.length ? '' : '创建班级后可查看对比。';
+      message.textContent = comparisons.length
+        ? ''
+        : classes.length ? '当前班级均已归档，暂无活跃班级可对比。' : '创建班级后可查看对比。';
       for (const item of comparisons.sort((a, b) => (b.average ?? -1) - (a.average ?? -1))) {
         const row = make('div', null, 'classroom-compare');
         const progress = make('progress');
@@ -1222,16 +1271,24 @@
           btn.setAttribute('aria-pressed', String(btn.dataset.tab === nextTab));
         }
         if (nextTab === 'overview') {
+          const archivedBanner = item.archived
+            ? make('p', '该班级已归档为只读状态，保留全部历史学习与作业数据；学生端无法再向此班级提交新记录。', 'classroom-warning')
+            : null;
           tabBody.replaceChildren(
+            ...(archivedBanner ? [archivedBanner] : []),
             overview(students),
             todaySummaryPanel(students, () => drawTab('students')),
-            inviteLink(item),
+            ...(item.archived ? [] : [inviteLink(item)]),
             manageClassPanel(item, students.length),
           );
         } else if (nextTab === 'students') {
           tabBody.replaceChildren(roster(students, item));
         } else if (nextTab === 'tasks') {
-          tabBody.replaceChildren(assignmentPanel(item, { ...assignments, students: students.length, studentList: students }, classBook));
+          tabBody.replaceChildren(assignmentPanel(item, { ...assignments, students: students.length, studentList: students }, classBook, (nextTasks) => {
+            assignments.tasks = nextTasks;
+            const taskTabBtn = [...tabBar.children].find((b) => b.dataset.tab === 'tasks');
+            if (taskTabBtn) taskTabBtn.textContent = `作业 (${nextTasks.length})`;
+          }));
         } else {
           tabBody.replaceChildren(mistakesReport(mistakes), ranking(students), sentenceReport(students));
         }
@@ -1249,9 +1306,14 @@
     } catch (error) {
       if (ownRevision !== revision) return;
       if (error.status === 401) return login(error.message);
-      syncMeta.textContent = '同步失败';
-      message.textContent = error.message || '暂时无法读取学习记录。';
-      if (silent) main.append(message);
+      const errText = error.message || '暂时无法读取学习记录。';
+      if (silent) {
+        const liveMeta = main.querySelector('.classroom-sync-time');
+        if (liveMeta) liveMeta.textContent = `${classBookTitle(item.bookId)} · 自动刷新失败（${errText}）`;
+      } else {
+        syncMeta.textContent = '同步失败';
+        message.textContent = errText;
+      }
     } finally {
       refresh.disabled = false;
     }
@@ -1285,5 +1347,15 @@
       render(selected, { silent: true });
     }
   });
-  loadClasses().catch((error) => login(error.status === 401 ? '' : error.message));
+  loadClasses().catch((error) => {
+    if (error.status === 401) return login('');
+    const panel = make('section', null, 'glass classroom-panel');
+    panel.append(
+      make('h1', '暂时无法加载班级'),
+      make('p', error.message || '网络连接异常，请稍后重试。', 'muted'),
+      make('div', null, 'study-actions'),
+    );
+    panel.querySelector('.study-actions').append(button('重新加载', () => loadClasses().catch((err) => err.status === 401 && login('')), 'primary'));
+    main.replaceChildren(panel);
+  });
 })();

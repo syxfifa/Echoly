@@ -36,7 +36,7 @@ globalThis.scoreEcholyRecording = function scoreEcholyRecording(samples, sampleR
   return { stars, seconds, groups, expected, hint };
 };
 
-globalThis.mountEcholyRecorder = function mountEcholyRecorder(panel, phrase, { onReady } = {}) {
+globalThis.mountEcholyRecorder = function mountEcholyRecorder(panel, phrase, { onReady, onUnavailable } = {}) {
   const start = panel.querySelector('[data-record]');
   const file = panel.querySelector('[type="file"]');
   const playbackLabel = panel.querySelector('[data-record-playback]');
@@ -105,8 +105,13 @@ globalThis.mountEcholyRecorder = function mountEcholyRecorder(panel, phrase, { o
 
   start.disabled = !canRecord;
   onReady?.(false);
-  if (!window.isSecureContext) status.textContent = '当前地址无法调用麦克风。可用 HTTPS 打开，或选择已有录音。';
-  else if (!canRecord) status.textContent = '当前浏览器不支持网页录音。可以选择已有录音。';
+  if (!window.isSecureContext) {
+    status.textContent = '当前地址无法调用麦克风。可用 HTTPS 打开，或选择已有录音。';
+    onUnavailable?.('insecure');
+  } else if (!canRecord) {
+    status.textContent = '当前浏览器不支持网页录音。可以选择已有录音。';
+    onUnavailable?.('unsupported');
+  }
 
   async function toggleRecording() {
     if (recorder && recorder.state !== 'inactive') {
@@ -175,6 +180,7 @@ globalThis.mountEcholyRecorder = function mountEcholyRecorder(panel, phrase, { o
         status.textContent = '麦克风未授权。请在浏览器的站点权限中允许麦克风，再试一次。';
       } else if (error.name === 'NotFoundError' || error.name === 'NotReadableError') {
         status.textContent = '麦克风不可用。请检查设备或关闭占用麦克风的应用，也可以选择录音文件。';
+        onUnavailable?.('no-mic');
       } else {
         status.textContent = '录音未能开始，可以重试或选择录音文件。';
       }
@@ -197,6 +203,9 @@ globalThis.mountEcholyRecorder = function mountEcholyRecorder(panel, phrase, { o
     generation += 1;
     resetButton();
     showAudio(selected);
+  });
+  audio.addEventListener('play', () => {
+    globalThis.EcholySpeech?.stop();
   });
   audio.addEventListener('error', () => {
     if (!url) return;

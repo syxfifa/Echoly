@@ -90,7 +90,7 @@ globalThis.restoreEcholyStudent = async function restoreEcholyStudent(store, cla
   return { name: resolvedName, bookId: resolvedBookId, studentCode: effectiveCode || '', duplicateName: Boolean(duplicateName), progress };
 };
 
-globalThis.createEcholyStudentSync = function createEcholyStudentSync({ store, classCode, bookId = 'grade4-upper', name, progress, setStatus, onMerge, onMeta }) {
+globalThis.createEcholyStudentSync = function createEcholyStudentSync({ store, classCode, bookId = 'grade4-upper', name, progress, setStatus, onMerge, onMeta, onBookChange }) {
   const sent = new Set();
   const key = echolyDeviceKey(classCode, name, bookId);
   const codeKey = echolyStudentCodeKey(classCode, name, bookId);
@@ -136,15 +136,21 @@ globalThis.createEcholyStudentSync = function createEcholyStudentSync({ store, c
           }),
           signal: controller.signal,
         });
-        if (response.status === 404 || response.status === 409) {
+        if (response.status === 403 || response.status === 404 || response.status === 409) {
           const failure = await response.json().catch(() => ({}));
-          setStatus(response.status === 409
-            ? (failure.error || '班级学习档案与当前昵称不匹配。')
-            : `${(failure.error || '班级链接无效').replace(/。$/, '')}，学习记录仍保存在本机。`);
+          setStatus(response.status === 403
+            ? (failure.error || '该班级已归档，请联系老师获取新学期链接。')
+            : response.status === 409
+              ? (failure.error || '班级学习档案与当前昵称不匹配。')
+              : `${(failure.error || '班级链接无效').replace(/。$/, '')}，学习记录仍保存在本机。`);
           return;
         }
         if (!response.ok) throw new Error('Could not sync study progress.');
         const result = await response.json();
+        if (classCode && result.bookId && result.bookId !== bookId) {
+          onBookChange?.(result.bookId);
+          return;
+        }
         rejectedTasks ||= result.rejectedTasks === true;
         className = result.className;
         registered = true;

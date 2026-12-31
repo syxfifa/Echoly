@@ -412,6 +412,9 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
     const result = await data.change((state) => {
       const classroom = containerFor(state);
       if (!classroom) throw new RequestError(404, '班级链接无效。');
+      if (classroom.archived) {
+        throw new RequestError(403, '该班级已归档，无法继续提交新学习记录。请联系老师获取新学期班级链接。');
+      }
       const resolvedBookId = classCode ? classBookId(classroom) : requestedBookId;
       const targetBook = bookForId(resolvedBookId);
       if (!events.every((event) => validEvent(event, targetBook))) {
@@ -421,8 +424,20 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
       if (studentCode) {
         student = classroom.students.find((entry) => entry.code === studentCode);
         if (!student) throw new RequestError(404, '学生码无效，请核对后重试。');
+        if (student.migrated) {
+          student.identity = identity;
+          delete student.migrated;
+        }
       } else {
         student = classroom.students.find((entry) => entry.identity === identity && (classCode || studentBookId(entry) === resolvedBookId));
+        if (!student && classCode && name) {
+          const migratedMatches = classroom.students.filter((entry) => entry.migrated && entry.name === name);
+          if (migratedMatches.length === 1) {
+            student = migratedMatches[0];
+            student.identity = identity;
+            delete student.migrated;
+          }
+        }
       }
       if (!student) {
         student = {
@@ -492,6 +507,7 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
       if (!classroom) throw new RequestError(404, '没有找到这个班级的作业。');
       return json(response, 200, {
         className: classroom.name, bookId: classBookId(classroom),
+        archived: Boolean(classroom.archived),
         today: dateKey(now()), tasks: classroom.tasks ?? [],
       });
     }
@@ -608,19 +624,20 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
       const promoted = await data.change((state) => {
         const source = state.classes.find((item) => item.code === sourceCode && item.owner === username);
         if (!source) throw new RequestError(404, '没有找到可升班的班级。');
+        if (source.archived) throw new RequestError(400, '该班级已归档，请在新班级中操作升班。');
         if (state.classes.some((item) => item.owner === username && item.name === nextName)) {
           throw new RequestError(409, '你已经有同名的班级了，请换一个新班级名称。');
         }
         const nextStudents = [];
         if (copyStudents) {
           for (const student of source.students) {
-            const transferredCode = student.code || uniqueStudentCode(state);
-            if (student.code) delete student.code;
+            if (!student.code) student.code = uniqueStudentCode(state);
             nextStudents.push({
               id: student.id,
               name: student.name,
-              code: transferredCode,
+              code: student.code,
               ...(student.identity ? { identity: student.identity } : {}),
+              migrated: true,
               events: {},
               updatedAt: nowIso,
               ...(student.goal ? { goal: structuredClone(student.goal) } : {}),
@@ -655,6 +672,7 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
         await data.change(({ classes }) => {
           const classroom = classes.find((item) => item.code === targetCode && item.owner === username);
           if (!classroom) throw new RequestError(404, '没有找到可管理的班级。');
+          if (classroom.archived) throw new RequestError(400, '已归档班级为只读状态，无法撤回作业。');
           const index = (classroom.tasks ?? []).findIndex((item) => item.id === targetTaskId);
           if (index === -1) throw new RequestError(404, '没有找到这份班级作业。');
           classroom.tasks.splice(index, 1);
@@ -669,6 +687,7 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
       const updated = await data.change(({ classes }) => {
         const classroom = classes.find((item) => item.code === targetCode && item.owner === username);
         if (!classroom) throw new RequestError(404, '没有找到可管理的班级。');
+        if (classroom.archived) throw new RequestError(400, '已归档班级为只读状态，无法修改截止日期。');
         const task = (classroom.tasks ?? []).find((item) => item.id === targetTaskId);
         if (!task) throw new RequestError(404, '没有找到这份班级作业。');
         if (due < task.created) throw new RequestError(400, '截止日期不能早于作业发布日期。');
@@ -750,6 +769,7 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
       };
       await data.change(({ classes }) => {
         const selected = classes.find(({ code }) => code === classroom.code);
+        if (selected.archived) throw new RequestError(400, '已归档班级为只读状态，无法布置新作业。');
         (selected.tasks ??= []).unshift(task);
       });
       return json(response, 201, { task });

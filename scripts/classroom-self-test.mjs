@@ -371,6 +371,27 @@ export async function checkClassroom() {
     assert.equal(recoveredPromoted.events.length, 0);
     const { content: oldClassReport } = await request(`/api/classes/${tempClass.code}/students`, { cookie: alpha });
     assert.equal(oldClassReport.students[0].learned.length, 1);
+    assert.equal(oldClassReport.students[0].code, tempSync.studentCode, 'Archived class must preserve student code');
+    // Archived class must block new syncs, task creation, and re-promotion
+    await request('/api/student/sync', {
+      payload: { classCode: tempClass.code, deviceKey: '7'.repeat(64), name: '新生', events: [] },
+      status: 403,
+    });
+    await request(`/api/classes/${tempClass.code}/tasks`, {
+      payload: { unit: 'U1', mode: 'wordMeaning', due: '2026-12-31', count: 3 },
+      cookie: alpha, status: 400,
+    });
+    await request(`/api/classes/${tempClass.code}/promote`, {
+      payload: { name: '重复升班', bookId: 'grade3-lower' },
+      cookie: alpha, status: 400,
+    });
+    // Promoted student joining new class by name on new device must auto-claim without duplicating
+    const { content: claimedByName } = await request('/api/student/sync', {
+      payload: { classCode: promoted.code, deviceKey: '6'.repeat(64), name: '升班同学', events: [] },
+    });
+    assert.equal(claimedByName.studentCode, tempSync.studentCode);
+    const { content: promotedReport } = await request(`/api/classes/${promoted.code}/students`, { cookie: alpha });
+    assert.equal(promotedReport.students.length, 1, 'Auto-claiming migrated student must not create duplicate');
     const { content: allClassesAfterPromote } = await request('/api/classes', { cookie: alpha });
     assert.equal(allClassesAfterPromote.classes.find((c) => c.code === tempClass.code)?.archived, true);
     await request(`/api/classes/${promoted.code}`, { method: 'DELETE', cookie: alpha });
