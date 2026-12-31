@@ -841,6 +841,9 @@
       message.textContent = recordGateHint;
     }
     const longPhrase = EcholyPhonics.isLongPhrase(entry.english);
+    const syllableCount = EcholyPhonics.parts(entry.english, 'syllables').flat().filter((part) => part.sound).length;
+    const splitMode = syllableCount <= 1 ? 'phonics' : 'syllables';
+    const splitLabel = longPhrase ? '慢速整句朗读' : splitMode === 'phonics' ? '逐音素拆读' : '逐音节听';
     const syllableStatus = status();
     const word = sample(entry);
     const reviewQuestion = node('div', '', 'quiz-body');
@@ -892,18 +895,18 @@
     }
     main.append(page(title, `${unit.id} · ${unit.titleZh} · 任务单第 ${entry.day} 天`),
       panel(...(kind === 'new' ? [phonicsLesson(entry, recorderPanel)] : [word, ...speechControls(entry.english),
-        actions(button(longPhrase ? '慢速整句朗读' : '逐音节听', () => {
+        actions(button(splitLabel, () => {
           if (longPhrase) {
             EcholySpeech.play(entry.english, syllableStatus, entry.audio, { rate: EcholyPhonics.wholeRate });
             return;
           }
-          const hasBundledSyllables = book.id === EcholyBooks.defaultBookId
+          const hasBundledSplit = book.id === EcholyBooks.defaultBookId
             || Boolean(globalThis.ECHOLY_SPLIT_TIMINGS_BY_BOOK?.[book.id]);
-          if (hasBundledSyllables) {
-            EcholySpeech.play('', syllableStatus, EcholyPhonics.sequence(entry.id, 'syllables'), { deviceFallback: false });
+          if (hasBundledSplit) {
+            EcholySpeech.play('', syllableStatus, EcholyPhonics.sequence(entry.id, splitMode), { deviceFallback: false });
             return;
           }
-          const steps = EcholyPhonics.parts(entry.english, 'syllables')
+          const steps = EcholyPhonics.parts(entry.english, splitMode)
             .flat()
             .filter((part) => part.sound)
             .map((part) => ({
@@ -912,7 +915,7 @@
               fallbackPauseMs: 55,
               text: '',
               deviceFallback: false,
-              pauseMs: 320,
+              pauseMs: splitMode === 'syllables' ? 320 : 260,
             }));
           steps.push({
             clip: entry.audio,
