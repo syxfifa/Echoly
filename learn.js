@@ -266,8 +266,18 @@
     const word = node('p', entry.english, 'word');
     word.lang = 'en';
     wrapper.append(word, node('p', entry.chinese));
-    if (entry.phonics?.length) {
-      const phonics = node('p', entry.phonics.join(' · '), 'phonics');
+    const syllableParts = EcholyPhonics.parts(entry.english, 'syllables');
+    const syllableCount = syllableParts.flat().filter((part) => part.sound).length;
+    const displayWords = syllableCount > 1
+      ? syllableParts
+      : EcholyPhonics.parts(entry.english, 'phonics');
+    const displayGroups = displayWords
+      .map((tokens) => tokens.filter((part) => part.sound).map((part) => part.text).join(' · '))
+      .filter(Boolean);
+    const fallbackText = entry.phonics?.length ? entry.phonics.join(' · ') : '';
+    const splitText = displayGroups.length ? displayGroups.join('   ') : fallbackText;
+    if (splitText) {
+      const phonics = node('p', splitText, 'phonics');
       phonics.lang = 'en';
       wrapper.append(phonics);
     }
