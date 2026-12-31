@@ -1,6 +1,6 @@
 'use strict';
 
-const cacheName = 'echoly-shell-1.25.0';
+const cacheName = 'echoly-shell-1.26.0';
 const assets = [
   'index.html', 'learn.html', 'teacher.html', 'catalog.css', 'learn.css', 'teacher.css', 'playful.css', 'theme.js', 'design/preview.css',
   'data/books.js', 'data/grade4-upper.js', 'data/phonics.js', 'catalog.js', 'learn.js', 'teacher.js', 'speech.js', 'recorder.js', 'progress.js',
@@ -25,7 +25,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== scope.origin) return;
   if (url.pathname === scope.pathname) url.pathname += 'index.html';
-  const dynamicBookAsset = /\/data\/(?:books\/[a-z0-9-]+\.js|audio\/[a-z0-9-]+-timing\.js)$/.test(url.pathname);
+  const dynamicBookAsset = /\/(?:data\/(?:books\/[a-z0-9-]+\.js|audio\/[a-z0-9-]+-timing\.js)|illustrations\/[a-z0-9-]+\/[a-z0-9-]+\.webp)$/.test(url.pathname);
   if (!cached.has(url.pathname) && !dynamicBookAsset) return;
   url.search = '';
   event.respondWith(fetch(request).then(async (response) => {

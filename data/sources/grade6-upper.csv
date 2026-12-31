@@ -1,140 +1,140 @@
-unit,unitTitle,unitTitleZh,day,kind,english,chinese,syllables,keyword
-U1,Unit 1,储蓄与消费,1,word,save,储蓄，存（钱）,save,
-U1,Unit 1,储蓄与消费,1,word,spend,用（钱），花费,spend,
-U1,Unit 1,储蓄与消费,1,phrase,pocket money,零花钱,po · cket-mo · ney,
-U1,Unit 1,储蓄与消费,1,word,shopkeeper,店主,shop · kee · per,
-U1,Unit 1,储蓄与消费,2,phrase,golden touch,点石成金,gol · den-touch,
-U1,Unit 1,储蓄与消费,2,word,gold,黄金；黄金制品,gold,
-U1,Unit 1,储蓄与消费,2,word,everything,每件事物；所有事物,eve · ry · thing,
-U1,Unit 1,储蓄与消费,2,word,smile,微笑,smile,
-U1,Unit 1,储蓄与消费,3,word,clang,叮当声,clang,
-U1,Unit 1,储蓄与消费,3,word,saving,存钱,sa · ving,
-U1,Unit 1,储蓄与消费,3,word,crayon,彩色蜡笔,cray · on,
-U1,Unit 1,储蓄与消费,3,word,surprised,吃惊的,sur · prised,
-U2,Unit 2,事实与观点,1,word,opinion,意见，看法，主张,o · pi · nion,
-U2,Unit 2,事实与观点,1,word,fact,事实；真相,fact,
-U2,Unit 2,事实与观点,1,word,peel,（水果和蔬菜的）外皮,peel,
-U2,Unit 2,事实与观点,1,word,health,健康（状况）,health,
-U2,Unit 2,事实与观点,2,word,than,比（用于两个事物的比较，引出第二个事物）,than,
-U2,Unit 2,事实与观点,2,word,grey,灰色；灰色的,grey,
-U2,Unit 2,事实与观点,2,word,dinosaur,恐龙,di · no · saur,
-U2,Unit 2,事实与观点,2,word,line,线，线条,line,
-U2,Unit 2,事实与观点,3,word,debate,讨论，辩论,de · bate,
-U2,Unit 2,事实与观点,3,phrase,fairy tale,童话；神话,fai · ry-tale,
-U2,Unit 2,事实与观点,3,word,explore,探讨，探究,ex · plore,
-U2,Unit 2,事实与观点,3,word,truth,事实，真相，实情,truth,
-U2,Unit 2,事实与观点,3,word,reason,原因，理由,rea · son,
-U3,Unit 3,自然奇观,1,word,desert,沙漠，荒漠,de · sert,
-U3,Unit 3,自然奇观,1,word,grassland,草原,grass · land,
-U3,Unit 3,自然奇观,1,word,lake,湖，湖泊,lake,
-U3,Unit 3,自然奇观,1,word,natural,自然的，天然的,na · tu · ral,
-U3,Unit 3,自然奇观,1,word,wonder,奇迹，奇观,won · der,
-U3,Unit 3,自然奇观,2,phrase,square kilometre,平方千米,square-ki · lo · me · tre,
-U3,Unit 3,自然奇观,2,word,deep,深的,deep,
-U3,Unit 3,自然奇观,2,word,plateau,高原,pla · teau,
-U3,Unit 3,自然奇观,2,word,waterfall,瀑布,wa · ter · fall,
-U3,Unit 3,自然奇观,2,word,wide,……宽的,wide,
-U3,Unit 3,自然奇观,3,word,famous,著名的，出名的,fa · mous,
-U3,Unit 3,自然奇观,3,word,traveller,旅客，旅行者；经常旅行的人,tra · vel · ler,
-U3,Unit 3,自然奇观,3,word,interested,感兴趣的,in · te · res · ted,
-U3,Unit 3,自然奇观,3,word,young,年幼的；年轻的,young,
-U4,Unit 4,发明与制作,1,word,invention,发明（物）,in · ven · tion,
-U4,Unit 4,发明与制作,1,word,wheelchair,轮椅,wheel · chair,
-U4,Unit 4,发明与制作,1,word,phone,电话,phone,
-U4,Unit 4,发明与制作,1,word,tooth,牙，牙齿（复数 teeth）,tooth,
-U4,Unit 4,发明与制作,1,word,easily,容易地，轻易地,ea · si · ly,
-U4,Unit 4,发明与制作,2,word,inventor,发明者，发明家,in · ven · tor,
-U4,Unit 4,发明与制作,2,word,middle,中间，中部,mid · dle,
-U4,Unit 4,发明与制作,2,word,bottom,底部；下端,bot · tom,
-U4,Unit 4,发明与制作,2,word,fine,健康的；好的,fine,
-U4,Unit 4,发明与制作,2,word,window,窗户,win · dow,
-U4,Unit 4,发明与制作,3,phrase,bird feeder,鸟食罐,bird-fee · der,
-U4,Unit 4,发明与制作,3,word,cloth,布料,cloth,
-U4,Unit 4,发明与制作,3,word,string,线，细绳，带子,string,
-U4,Unit 4,发明与制作,3,word,glue,黏合，粘贴,glue,
-U4,Unit 4,发明与制作,3,word,fold,折叠,fold,
-U4,Unit 4,发明与制作,4,word,fan,扇子,fan,
-U4,Unit 4,发明与制作,4,word,instrument,乐器,in · stru · ment,
-U4,Unit 4,发明与制作,4,word,material,材料（如木材、塑料、金属等）,ma · te · ri · al,
-U4,Unit 4,发明与制作,4,word,drum,鼓,drum,
-U5,Unit 5,健康与防护,1,word,matter,重要，要紧，有关系,mat · ter,
-U5,Unit 5,健康与防护,1,word,fever,发烧，发热,fe · ver,
-U5,Unit 5,健康与防护,1,word,runny,流鼻涕的,run · ny,
-U5,Unit 5,健康与防护,1,word,sore,疼痛的,sore,
-U5,Unit 5,健康与防护,2,word,throat,喉咙，咽喉,throat,
-U5,Unit 5,健康与防护,2,word,headache,头痛,head · ache,
-U5,Unit 5,健康与防护,2,word,toothache,牙痛,tooth · ache,
-U5,Unit 5,健康与防护,2,word,flu,流行性感冒，流感,flu,
-U5,Unit 5,健康与防护,3,word,virus,病毒,vi · rus,
-U5,Unit 5,健康与防护,3,word,blackboard,黑板,black · board,
-U5,Unit 5,健康与防护,3,word,dark,昏暗的；暗处,dark,
-U5,Unit 5,健康与防护,3,word,gladly,高兴地，快乐地,glad · ly,
-U6,Unit 6,文化与风景,1,word,view,视野；视线,view,
-U6,Unit 6,文化与风景,1,word,bridge,桥，桥梁,bridge,
-U6,Unit 6,文化与风景,1,word,neck,颈，脖子,neck,
-U6,Unit 6,文化与风景,1,word,luck,好运，幸运,luck,
-U6,Unit 6,文化与风景,1,word,speak,会说，会讲（某种语言）,speak,
-U6,Unit 6,文化与风景,2,word,April,四月,A · pril,
-U6,Unit 6,文化与风景,2,word,splash,溅湿，往……上泼,splash,
-U6,Unit 6,文化与风景,2,word,cultural,文化的；文化上的,cul · tu · ral,
-U6,Unit 6,文化与风景,2,word,pretty,好看的,pret · ty,
-U1,Unit 1,储蓄与消费,1,sentence,I save my pocket money carefully.,我仔细地存好我的零花钱。,,pocket money
-U1,Unit 1,储蓄与消费,1,sentence,Do not spend all your money today.,今天不要把钱全花光。,,spend
-U1,Unit 1,储蓄与消费,1,sentence,The kind shopkeeper smiled at us.,友善的店主朝我们微笑。,,shopkeeper
-U1,Unit 1,储蓄与消费,2,sentence,The king wished for the golden touch.,国王想要点石成金的能力。,,golden touch
-U1,Unit 1,储蓄与消费,2,sentence,Everything he touched turned to gold.,他碰到的每件事物都变成了黄金。,,gold
-U1,Unit 1,储蓄与消费,2,sentence,Coins fell down with a loud clang.,硬币叮当一声掉了下来。,,clang
-U1,Unit 1,储蓄与消费,3,sentence,Saving money is a good habit.,存钱是一个好习惯。,,saving
-U1,Unit 1,储蓄与消费,3,sentence,I bought a box of colourful crayons.,我买了一盒彩色蜡笔。,,crayon
-U1,Unit 1,储蓄与消费,3,sentence,She was very surprised at the gift.,她对这份礼物非常吃惊。,,surprised
-U1,Unit 1,储蓄与消费,3,sentence,A warm smile costs nothing at all.,一个温暖的微笑不需要任何花费。,,smile
-U2,Unit 2,事实与观点,1,sentence,Can you tell a fact from an opinion?,你能区分事实和观点吗？,,opinion
-U2,Unit 2,事实与观点,1,sentence,Fruit peel is good for your health.,水果外皮对你的健康有益。,,health
-U2,Unit 2,事实与观点,1,sentence,This grey dinosaur is taller than that.,这只灰色恐龙比那只更高。,,dinosaur
-U2,Unit 2,事实与观点,2,sentence,We will have a class debate today.,我们今天将举行一场班级辩论。,,debate
-U2,Unit 2,事实与观点,2,sentence,This story is a classic fairy tale.,这个故事是一篇经典童话。,,fairy tale
-U2,Unit 2,事实与观点,2,sentence,Draw a straight line on the paper.,在纸上画一条直线。,,line
-U2,Unit 2,事实与观点,3,sentence,Scientists explore the world for truth.,科学家探索世界寻找真相。,,explore
-U2,Unit 2,事实与观点,3,sentence,Please give a clear reason for it.,请为此给出一个清楚的理由。,,reason
-U2,Unit 2,事实与观点,3,sentence,Always check the facts before you speak.,发言前总是先核实事实。,,fact
-U2,Unit 2,事实与观点,3,sentence,Apples are healthier than sweet candy.,苹果比甜糖果更健康。,,than
-U3,Unit 3,自然奇观,1,sentence,The desert is dry and wide.,沙漠又干燥又宽广。,,desert
-U3,Unit 3,自然奇观,1,sentence,Horses run across the green grassland.,马儿在绿色的草原上奔跑。,,grassland
-U3,Unit 3,自然奇观,1,sentence,This deep lake is a natural wonder.,这座深湖是一处自然奇观。,,natural
-U3,Unit 3,自然奇观,2,sentence,The waterfall is famous around the world.,这座瀑布闻名世界。,,waterfall
-U3,Unit 3,自然奇观,2,sentence,The plateau is high and wide.,这片高原又高又辽阔。,,plateau
-U3,Unit 3,自然奇观,2,sentence,The park covers many square kilometres.,这座公园占地许多平方公里。,,square kilometre
-U3,Unit 3,自然奇观,3,sentence,The young traveller loves taking photos.,这位年轻的旅行者喜欢拍照。,,traveller
-U3,Unit 3,自然奇观,3,sentence,I am interested in natural wonders.,我对自然奇观很感兴趣。,,interested
-U3,Unit 3,自然奇观,3,sentence,This river is very wide and deep.,这条河又宽又深。,,deep
-U3,Unit 3,自然奇观,3,sentence,Nature gives us so many wonders.,大自然赐予了我们如此多的奇观。,,wonder
-U4,Unit 4,发明与制作,1,sentence,The phone is a great invention.,电话是一项伟大的发明。,,invention
-U4,Unit 4,发明与制作,1,sentence,A smart wheelchair helps people move easily.,智能轮椅帮助人们轻松移动。,,wheelchair
-U4,Unit 4,发明与制作,2,sentence,The clever inventor had a fine idea.,这位聪明的发明家有一个好主意。,,inventor
-U4,Unit 4,发明与制作,2,sentence,Brush every tooth carefully every day.,每天认真刷好每一颗牙齿。,,tooth
-U4,Unit 4,发明与制作,3,sentence,Put the hole in the middle.,把洞开在中间。,,middle
-U4,Unit 4,发明与制作,3,sentence,Glue the cloth at the bottom.,把布粘在底部。,,bottom
-U4,Unit 4,发明与制作,3,sentence,Hang the bird feeder near the window.,把喂鸟器挂在窗户附近。,,bird feeder
-U4,Unit 4,发明与制作,4,sentence,Tie the bottle with a strong string.,用结实的细绳把瓶子系紧。,,string
-U4,Unit 4,发明与制作,4,sentence,Use glue and cloth to make crafts.,用胶水和布料制作手工艺品。,,glue
-U4,Unit 4,发明与制作,4,sentence,Good tools help us work easily.,好工具能帮我们轻松工作。,,easily
-U5,Unit 5,健康与防护,1,sentence,What is the matter with you?,你怎么了？,,matter
-U5,Unit 5,健康与防护,1,sentence,He has a high fever today.,他今天发高烧了。,,fever
-U5,Unit 5,健康与防护,1,sentence,She has a runny nose and flu.,她流鼻涕并且得了流感。,,runny
-U5,Unit 5,健康与防护,2,sentence,I have a sore throat now.,我现在喉咙痛。,,throat
-U5,Unit 5,健康与防护,2,sentence,Drink warm water for a headache.,头痛时喝点温水。,,headache
-U5,Unit 5,健康与防护,2,sentence,Do not eat candy with a toothache.,牙痛时不要吃糖果。,,toothache
-U5,Unit 5,健康与防护,3,sentence,Wash hands often to stop the virus.,勤洗手以阻断病毒传播。,,virus
-U5,Unit 5,健康与防护,3,sentence,Look at the words on the blackboard.,看黑板上的单词。,,blackboard
-U5,Unit 5,健康与防护,3,sentence,Do not read in a dark room.,不要在昏暗的房间里看书。,,dark
-U5,Unit 5,健康与防护,3,sentence,I will gladly help my sick friend.,我很乐意帮助生病的朋友。,,gladly
-U6,Unit 6,文化与风景,1,sentence,What a pretty view from the bridge!,从桥上看到的风景真美啊！,,view
-U6,Unit 6,文化与风景,1,sentence,The stone bridge crosses the clear river.,这座石桥横跨清澈的河流。,,bridge
-U6,Unit 6,文化与风景,1,sentence,A giraffe has a very long neck.,长颈鹿有非常长的脖子。,,neck
-U6,Unit 6,文化与风景,1,sentence,Good luck with your English speech!,祝你的英语演讲好运！,,luck
-U6,Unit 6,文化与风景,1,sentence,She can speak English very well.,她英语说得非常好。,,speak
-U6,Unit 6,文化与风景,2,sentence,Water festival comes in warm April.,泼水节在温暖的四月到来。,,April
-U6,Unit 6,文化与风景,2,sentence,People splash water for good luck.,人们泼水祈求好运。,,splash
-U6,Unit 6,文化与风景,2,sentence,We visited a famous cultural town.,我们参观了一座著名的文化古镇。,,cultural
-U6,Unit 6,文化与风景,2,sentence,The flowers look so pretty in April.,四月的花朵看起来如此漂亮。,,pretty
-U6,Unit 6,文化与风景,2,sentence,We enjoy the cultural view together.,我们一起欣赏这处文化风景。,,view
+unit,unitTitle,unitTitleZh,day,kind,english,chinese,syllables,keyword,illustration
+U1,Unit 1,储蓄与消费,1,word,save,储蓄，存（钱）,save,,illustrations/grade6-upper/001-save.webp
+U1,Unit 1,储蓄与消费,1,word,spend,用（钱），花费,spend,,illustrations/grade6-upper/002-spend.webp
+U1,Unit 1,储蓄与消费,1,phrase,pocket money,零花钱,po · cket-mo · ney,,illustrations/grade6-upper/003-pocket-money.webp
+U1,Unit 1,储蓄与消费,1,word,shopkeeper,店主,shop · kee · per,,illustrations/grade6-upper/004-shopkeeper.webp
+U1,Unit 1,储蓄与消费,2,phrase,golden touch,点石成金,gol · den-touch,,illustrations/grade6-upper/005-golden-touch.webp
+U1,Unit 1,储蓄与消费,2,word,gold,黄金；黄金制品,gold,,illustrations/grade6-upper/006-gold.webp
+U1,Unit 1,储蓄与消费,2,word,everything,每件事物；所有事物,eve · ry · thing,,illustrations/grade6-upper/007-everything.webp
+U1,Unit 1,储蓄与消费,2,word,smile,微笑,smile,,illustrations/grade6-upper/008-smile.webp
+U1,Unit 1,储蓄与消费,3,word,clang,叮当声,clang,,illustrations/grade6-upper/009-clang.webp
+U1,Unit 1,储蓄与消费,3,word,saving,存钱,sa · ving,,illustrations/grade6-upper/010-saving.webp
+U1,Unit 1,储蓄与消费,3,word,crayon,彩色蜡笔,cray · on,,illustrations/grade6-upper/011-crayon.webp
+U1,Unit 1,储蓄与消费,3,word,surprised,吃惊的,sur · prised,,illustrations/grade6-upper/012-surprised.webp
+U2,Unit 2,事实与观点,1,word,opinion,意见，看法，主张,o · pi · nion,,illustrations/grade6-upper/013-opinion.webp
+U2,Unit 2,事实与观点,1,word,fact,事实；真相,fact,,illustrations/grade6-upper/014-fact.webp
+U2,Unit 2,事实与观点,1,word,peel,（水果和蔬菜的）外皮,peel,,illustrations/grade6-upper/015-peel.webp
+U2,Unit 2,事实与观点,1,word,health,健康（状况）,health,,illustrations/grade6-upper/016-health.webp
+U2,Unit 2,事实与观点,2,word,than,比（用于两个事物的比较，引出第二个事物）,than,,illustrations/grade6-upper/017-than.webp
+U2,Unit 2,事实与观点,2,word,grey,灰色；灰色的,grey,,illustrations/grade6-upper/018-grey.webp
+U2,Unit 2,事实与观点,2,word,dinosaur,恐龙,di · no · saur,,illustrations/grade6-upper/019-dinosaur.webp
+U2,Unit 2,事实与观点,2,word,line,线，线条,line,,illustrations/grade6-upper/020-line.webp
+U2,Unit 2,事实与观点,3,word,debate,讨论，辩论,de · bate,,illustrations/grade6-upper/021-debate.webp
+U2,Unit 2,事实与观点,3,phrase,fairy tale,童话；神话,fai · ry-tale,,illustrations/grade6-upper/022-fairy-tale.webp
+U2,Unit 2,事实与观点,3,word,explore,探讨，探究,ex · plore,,illustrations/grade6-upper/023-explore.webp
+U2,Unit 2,事实与观点,3,word,truth,事实，真相，实情,truth,,illustrations/grade6-upper/024-truth.webp
+U2,Unit 2,事实与观点,3,word,reason,原因，理由,rea · son,,illustrations/grade6-upper/025-reason.webp
+U3,Unit 3,自然奇观,1,word,desert,沙漠，荒漠,de · sert,,illustrations/grade6-upper/026-desert.webp
+U3,Unit 3,自然奇观,1,word,grassland,草原,grass · land,,illustrations/grade6-upper/027-grassland.webp
+U3,Unit 3,自然奇观,1,word,lake,湖，湖泊,lake,,illustrations/grade6-upper/028-lake.webp
+U3,Unit 3,自然奇观,1,word,natural,自然的，天然的,na · tu · ral,,illustrations/grade6-upper/029-natural.webp
+U3,Unit 3,自然奇观,1,word,wonder,奇迹，奇观,won · der,,illustrations/grade6-upper/030-wonder.webp
+U3,Unit 3,自然奇观,2,phrase,square kilometre,平方千米,square-ki · lo · me · tre,,illustrations/grade6-upper/031-square-kilometre.webp
+U3,Unit 3,自然奇观,2,word,deep,深的,deep,,illustrations/grade6-upper/032-deep.webp
+U3,Unit 3,自然奇观,2,word,plateau,高原,pla · teau,,illustrations/grade6-upper/033-plateau.webp
+U3,Unit 3,自然奇观,2,word,waterfall,瀑布,wa · ter · fall,,illustrations/grade6-upper/034-waterfall.webp
+U3,Unit 3,自然奇观,2,word,wide,……宽的,wide,,illustrations/grade6-upper/035-wide.webp
+U3,Unit 3,自然奇观,3,word,famous,著名的，出名的,fa · mous,,illustrations/grade6-upper/036-famous.webp
+U3,Unit 3,自然奇观,3,word,traveller,旅客，旅行者；经常旅行的人,tra · vel · ler,,illustrations/grade6-upper/037-traveller.webp
+U3,Unit 3,自然奇观,3,word,interested,感兴趣的,in · te · res · ted,,illustrations/grade6-upper/038-interested.webp
+U3,Unit 3,自然奇观,3,word,young,年幼的；年轻的,young,,illustrations/grade6-upper/039-young.webp
+U4,Unit 4,发明与制作,1,word,invention,发明（物）,in · ven · tion,,illustrations/grade6-upper/040-invention.webp
+U4,Unit 4,发明与制作,1,word,wheelchair,轮椅,wheel · chair,,illustrations/grade6-upper/041-wheelchair.webp
+U4,Unit 4,发明与制作,1,word,phone,电话,phone,,illustrations/grade6-upper/042-phone.webp
+U4,Unit 4,发明与制作,1,word,tooth,牙，牙齿（复数 teeth）,tooth,,illustrations/grade6-upper/043-tooth.webp
+U4,Unit 4,发明与制作,1,word,easily,容易地，轻易地,ea · si · ly,,illustrations/grade6-upper/044-easily.webp
+U4,Unit 4,发明与制作,2,word,inventor,发明者，发明家,in · ven · tor,,illustrations/grade6-upper/045-inventor.webp
+U4,Unit 4,发明与制作,2,word,middle,中间，中部,mid · dle,,illustrations/grade6-upper/046-middle.webp
+U4,Unit 4,发明与制作,2,word,bottom,底部；下端,bot · tom,,illustrations/grade6-upper/047-bottom.webp
+U4,Unit 4,发明与制作,2,word,fine,健康的；好的,fine,,illustrations/grade6-upper/048-fine.webp
+U4,Unit 4,发明与制作,2,word,window,窗户,win · dow,,illustrations/grade6-upper/049-window.webp
+U4,Unit 4,发明与制作,3,phrase,bird feeder,鸟食罐,bird-fee · der,,illustrations/grade6-upper/050-bird-feeder.webp
+U4,Unit 4,发明与制作,3,word,cloth,布料,cloth,,illustrations/grade6-upper/051-cloth.webp
+U4,Unit 4,发明与制作,3,word,string,线，细绳，带子,string,,illustrations/grade6-upper/052-string.webp
+U4,Unit 4,发明与制作,3,word,glue,黏合，粘贴,glue,,illustrations/grade6-upper/053-glue.webp
+U4,Unit 4,发明与制作,3,word,fold,折叠,fold,,illustrations/grade6-upper/054-fold.webp
+U4,Unit 4,发明与制作,4,word,fan,扇子,fan,,illustrations/grade6-upper/055-fan.webp
+U4,Unit 4,发明与制作,4,word,instrument,乐器,in · stru · ment,,illustrations/grade6-upper/056-instrument.webp
+U4,Unit 4,发明与制作,4,word,material,材料（如木材、塑料、金属等）,ma · te · ri · al,,illustrations/grade6-upper/057-material.webp
+U4,Unit 4,发明与制作,4,word,drum,鼓,drum,,illustrations/grade6-upper/058-drum.webp
+U5,Unit 5,健康与防护,1,word,matter,重要，要紧，有关系,mat · ter,,illustrations/grade6-upper/059-matter.webp
+U5,Unit 5,健康与防护,1,word,fever,发烧，发热,fe · ver,,illustrations/grade6-upper/060-fever.webp
+U5,Unit 5,健康与防护,1,word,runny,流鼻涕的,run · ny,,illustrations/grade6-upper/061-runny.webp
+U5,Unit 5,健康与防护,1,word,sore,疼痛的,sore,,illustrations/grade6-upper/062-sore.webp
+U5,Unit 5,健康与防护,2,word,throat,喉咙，咽喉,throat,,illustrations/grade6-upper/063-throat.webp
+U5,Unit 5,健康与防护,2,word,headache,头痛,head · ache,,illustrations/grade6-upper/064-headache.webp
+U5,Unit 5,健康与防护,2,word,toothache,牙痛,tooth · ache,,illustrations/grade6-upper/065-toothache.webp
+U5,Unit 5,健康与防护,2,word,flu,流行性感冒，流感,flu,,illustrations/grade6-upper/066-flu.webp
+U5,Unit 5,健康与防护,3,word,virus,病毒,vi · rus,,illustrations/grade6-upper/067-virus.webp
+U5,Unit 5,健康与防护,3,word,blackboard,黑板,black · board,,illustrations/grade6-upper/068-blackboard.webp
+U5,Unit 5,健康与防护,3,word,dark,昏暗的；暗处,dark,,illustrations/grade6-upper/069-dark.webp
+U5,Unit 5,健康与防护,3,word,gladly,高兴地，快乐地,glad · ly,,illustrations/grade6-upper/070-gladly.webp
+U6,Unit 6,文化与风景,1,word,view,视野；视线,view,,illustrations/grade6-upper/071-view.webp
+U6,Unit 6,文化与风景,1,word,bridge,桥，桥梁,bridge,,illustrations/grade6-upper/072-bridge.webp
+U6,Unit 6,文化与风景,1,word,neck,颈，脖子,neck,,illustrations/grade6-upper/073-neck.webp
+U6,Unit 6,文化与风景,1,word,luck,好运，幸运,luck,,illustrations/grade6-upper/074-luck.webp
+U6,Unit 6,文化与风景,1,word,speak,会说，会讲（某种语言）,speak,,illustrations/grade6-upper/075-speak.webp
+U6,Unit 6,文化与风景,2,word,April,四月,A · pril,,illustrations/grade6-upper/076-april.webp
+U6,Unit 6,文化与风景,2,word,splash,溅湿，往……上泼,splash,,illustrations/grade6-upper/077-splash.webp
+U6,Unit 6,文化与风景,2,word,cultural,文化的；文化上的,cul · tu · ral,,illustrations/grade6-upper/078-cultural.webp
+U6,Unit 6,文化与风景,2,word,pretty,好看的,pret · ty,,illustrations/grade6-upper/079-pretty.webp
+U1,Unit 1,储蓄与消费,1,sentence,I save my pocket money carefully.,我仔细地存好我的零花钱。,,pocket money,
+U1,Unit 1,储蓄与消费,1,sentence,Do not spend all your money today.,今天不要把钱全花光。,,spend,
+U1,Unit 1,储蓄与消费,1,sentence,The kind shopkeeper smiled at us.,友善的店主朝我们微笑。,,shopkeeper,
+U1,Unit 1,储蓄与消费,2,sentence,The king wished for the golden touch.,国王想要点石成金的能力。,,golden touch,
+U1,Unit 1,储蓄与消费,2,sentence,Everything he touched turned to gold.,他碰到的每件事物都变成了黄金。,,gold,
+U1,Unit 1,储蓄与消费,2,sentence,Coins fell down with a loud clang.,硬币叮当一声掉了下来。,,clang,
+U1,Unit 1,储蓄与消费,3,sentence,Saving money is a good habit.,存钱是一个好习惯。,,saving,
+U1,Unit 1,储蓄与消费,3,sentence,I bought a box of colourful crayons.,我买了一盒彩色蜡笔。,,crayon,
+U1,Unit 1,储蓄与消费,3,sentence,She was very surprised at the gift.,她对这份礼物非常吃惊。,,surprised,
+U1,Unit 1,储蓄与消费,3,sentence,A warm smile costs nothing at all.,一个温暖的微笑不需要任何花费。,,smile,
+U2,Unit 2,事实与观点,1,sentence,Can you tell a fact from an opinion?,你能区分事实和观点吗？,,opinion,
+U2,Unit 2,事实与观点,1,sentence,Fruit peel is good for your health.,水果外皮对你的健康有益。,,health,
+U2,Unit 2,事实与观点,1,sentence,This grey dinosaur is taller than that.,这只灰色恐龙比那只更高。,,dinosaur,
+U2,Unit 2,事实与观点,2,sentence,We will have a class debate today.,我们今天将举行一场班级辩论。,,debate,
+U2,Unit 2,事实与观点,2,sentence,This story is a classic fairy tale.,这个故事是一篇经典童话。,,fairy tale,
+U2,Unit 2,事实与观点,2,sentence,Draw a straight line on the paper.,在纸上画一条直线。,,line,
+U2,Unit 2,事实与观点,3,sentence,Scientists explore the world for truth.,科学家探索世界寻找真相。,,explore,
+U2,Unit 2,事实与观点,3,sentence,Please give a clear reason for it.,请为此给出一个清楚的理由。,,reason,
+U2,Unit 2,事实与观点,3,sentence,Always check the facts before you speak.,发言前总是先核实事实。,,fact,
+U2,Unit 2,事实与观点,3,sentence,Apples are healthier than sweet candy.,苹果比甜糖果更健康。,,than,
+U3,Unit 3,自然奇观,1,sentence,The desert is dry and wide.,沙漠又干燥又宽广。,,desert,
+U3,Unit 3,自然奇观,1,sentence,Horses run across the green grassland.,马儿在绿色的草原上奔跑。,,grassland,
+U3,Unit 3,自然奇观,1,sentence,This deep lake is a natural wonder.,这座深湖是一处自然奇观。,,natural,
+U3,Unit 3,自然奇观,2,sentence,The waterfall is famous around the world.,这座瀑布闻名世界。,,waterfall,
+U3,Unit 3,自然奇观,2,sentence,The plateau is high and wide.,这片高原又高又辽阔。,,plateau,
+U3,Unit 3,自然奇观,2,sentence,The park covers many square kilometres.,这座公园占地许多平方公里。,,square kilometre,
+U3,Unit 3,自然奇观,3,sentence,The young traveller loves taking photos.,这位年轻的旅行者喜欢拍照。,,traveller,
+U3,Unit 3,自然奇观,3,sentence,I am interested in natural wonders.,我对自然奇观很感兴趣。,,interested,
+U3,Unit 3,自然奇观,3,sentence,This river is very wide and deep.,这条河又宽又深。,,deep,
+U3,Unit 3,自然奇观,3,sentence,Nature gives us so many wonders.,大自然赐予了我们如此多的奇观。,,wonder,
+U4,Unit 4,发明与制作,1,sentence,The phone is a great invention.,电话是一项伟大的发明。,,invention,
+U4,Unit 4,发明与制作,1,sentence,A smart wheelchair helps people move easily.,智能轮椅帮助人们轻松移动。,,wheelchair,
+U4,Unit 4,发明与制作,2,sentence,The clever inventor had a fine idea.,这位聪明的发明家有一个好主意。,,inventor,
+U4,Unit 4,发明与制作,2,sentence,Brush every tooth carefully every day.,每天认真刷好每一颗牙齿。,,tooth,
+U4,Unit 4,发明与制作,3,sentence,Put the hole in the middle.,把洞开在中间。,,middle,
+U4,Unit 4,发明与制作,3,sentence,Glue the cloth at the bottom.,把布粘在底部。,,bottom,
+U4,Unit 4,发明与制作,3,sentence,Hang the bird feeder near the window.,把喂鸟器挂在窗户附近。,,bird feeder,
+U4,Unit 4,发明与制作,4,sentence,Tie the bottle with a strong string.,用结实的细绳把瓶子系紧。,,string,
+U4,Unit 4,发明与制作,4,sentence,Use glue and cloth to make crafts.,用胶水和布料制作手工艺品。,,glue,
+U4,Unit 4,发明与制作,4,sentence,Good tools help us work easily.,好工具能帮我们轻松工作。,,easily,
+U5,Unit 5,健康与防护,1,sentence,What is the matter with you?,你怎么了？,,matter,
+U5,Unit 5,健康与防护,1,sentence,He has a high fever today.,他今天发高烧了。,,fever,
+U5,Unit 5,健康与防护,1,sentence,She has a runny nose and flu.,她流鼻涕并且得了流感。,,runny,
+U5,Unit 5,健康与防护,2,sentence,I have a sore throat now.,我现在喉咙痛。,,throat,
+U5,Unit 5,健康与防护,2,sentence,Drink warm water for a headache.,头痛时喝点温水。,,headache,
+U5,Unit 5,健康与防护,2,sentence,Do not eat candy with a toothache.,牙痛时不要吃糖果。,,toothache,
+U5,Unit 5,健康与防护,3,sentence,Wash hands often to stop the virus.,勤洗手以阻断病毒传播。,,virus,
+U5,Unit 5,健康与防护,3,sentence,Look at the words on the blackboard.,看黑板上的单词。,,blackboard,
+U5,Unit 5,健康与防护,3,sentence,Do not read in a dark room.,不要在昏暗的房间里看书。,,dark,
+U5,Unit 5,健康与防护,3,sentence,I will gladly help my sick friend.,我很乐意帮助生病的朋友。,,gladly,
+U6,Unit 6,文化与风景,1,sentence,What a pretty view from the bridge!,从桥上看到的风景真美啊！,,view,
+U6,Unit 6,文化与风景,1,sentence,The stone bridge crosses the clear river.,这座石桥横跨清澈的河流。,,bridge,
+U6,Unit 6,文化与风景,1,sentence,A giraffe has a very long neck.,长颈鹿有非常长的脖子。,,neck,
+U6,Unit 6,文化与风景,1,sentence,Good luck with your English speech!,祝你的英语演讲好运！,,luck,
+U6,Unit 6,文化与风景,1,sentence,She can speak English very well.,她英语说得非常好。,,speak,
+U6,Unit 6,文化与风景,2,sentence,Water festival comes in warm April.,泼水节在温暖的四月到来。,,April,
+U6,Unit 6,文化与风景,2,sentence,People splash water for good luck.,人们泼水祈求好运。,,splash,
+U6,Unit 6,文化与风景,2,sentence,We visited a famous cultural town.,我们参观了一座著名的文化古镇。,,cultural,
+U6,Unit 6,文化与风景,2,sentence,The flowers look so pretty in April.,四月的花朵看起来如此漂亮。,,pretty,
+U6,Unit 6,文化与风景,2,sentence,We enjoy the cultural view together.,我们一起欣赏这处文化风景。,,view,

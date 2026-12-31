@@ -1,279 +1,279 @@
-unit,unitTitle,unitTitleZh,day,kind,english,chinese,syllables,keyword
-Welcome,Welcome to school,欢迎来到学校,1,word,welcome,欢迎,wel · come,
-Welcome,Welcome to school,欢迎来到学校,1,word,to,（用于动词、名词或形容词后，使意思完整）；向，到，往,to,
-Welcome,Welcome to school,欢迎来到学校,1,word,school,学校,school,
-Welcome,Welcome to school,欢迎来到学校,1,word,hi,嘿，喂，你好,hi,
-Welcome,Welcome to school,欢迎来到学校,1,word,I,我,I,
-Welcome,Welcome to school,欢迎来到学校,2,word,be,是（am / is / are）,be,
-Welcome,Welcome to school,欢迎来到学校,2,word,what,什么,what,
-Welcome,Welcome to school,欢迎来到学校,2,word,your,你的；你们的,your,
-Welcome,Welcome to school,欢迎来到学校,2,word,name,名字,name,
-Welcome,Welcome to school,欢迎来到学校,2,word,hello,喂，哈啰，你好,hel · lo,
-Welcome,Welcome to school,欢迎来到学校,3,word,my,我的,my,
-Welcome,Welcome to school,欢迎来到学校,3,word,goodbye,再见,good · bye,
-Welcome,Welcome to school,欢迎来到学校,3,word,have,有，拥有,have,
-Welcome,Welcome to school,欢迎来到学校,3,word,a,一（个）（元音音素前用 an）,a,
-Welcome,Welcome to school,欢迎来到学校,3,word,nice,令人愉快的,nice,
-Welcome,Welcome to school,欢迎来到学校,4,word,day,一天,day,
-Welcome,Welcome to school,欢迎来到学校,4,word,good,好的,good,
-Welcome,Welcome to school,欢迎来到学校,4,word,morning,早晨，上午,mor · ning,
-Welcome,Welcome to school,欢迎来到学校,4,word,Ms,女士,Ms,
-Welcome,Welcome to school,欢迎来到学校,4,word,stand,站立,stand,
-Welcome,Welcome to school,欢迎来到学校,5,phrase,stand up,站起来,stand-up,
-Welcome,Welcome to school,欢迎来到学校,5,word,sit,坐,sit,
-Welcome,Welcome to school,欢迎来到学校,5,phrase,sit down,坐下,sit-down,
-Welcome,Welcome to school,欢迎来到学校,5,word,open,打开,o · pen,
-Welcome,Welcome to school,欢迎来到学校,5,word,book,书,book,
-Welcome,Welcome to school,欢迎来到学校,6,word,close,合上,close,
-Welcome,Welcome to school,欢迎来到学校,6,word,point,指,point,
-Welcome,Welcome to school,欢迎来到学校,6,word,say,说,say,
-Welcome,Welcome to school,欢迎来到学校,6,word,read,阅读,read,
-Welcome,Welcome to school,欢迎来到学校,6,word,listen,听,lis · ten,
-Welcome,Welcome to school,欢迎来到学校,6,word,write,写,write,
-U1,Let's be friends!,交朋友,1,word,let's,让我们（= let us）,let's,
-U1,Let's be friends!,交朋友,1,word,friend,朋友,friend,
-U1,Let's be friends!,交朋友,1,word,meet,认识，结识,meet,
-U1,Let's be friends!,交朋友,1,word,you,你；你们,you,
-U1,Let's be friends!,交朋友,1,word,play,玩，玩耍,play,
-U1,Let's be friends!,交朋友,2,word,happy,高兴的，快乐的,hap · py,
-U1,Let's be friends!,交朋友,2,word,new,新的,new,
-U1,Let's be friends!,交朋友,2,word,do,（构成疑问句或否定句）；做,do,
-U1,Let's be friends!,交朋友,2,word,they,他们,they,
-U1,Let's be friends!,交朋友,2,word,everyone,每个人，人人,eve · ry · one,
-U1,Let's be friends!,交朋友,3,word,nine,九,nine,
-U1,Let's be friends!,交朋友,3,word,she,她,she,
-U1,Let's be friends!,交朋友,3,word,too,也,too,
-U1,Let's be friends!,交朋友,3,word,we,我们,we,
-U1,Let's be friends!,交朋友,3,word,from,从,from,
-U1,Let's be friends!,交朋友,4,word,the,这，那（指已提到或特定的人或物）,the,
-U1,Let's be friends!,交朋友,4,word,twin,双胞胎中的一个,twin,
-U1,Let's be friends!,交朋友,4,word,he,他,he,
-U1,Let's be friends!,交朋友,4,word,come,来；来到,come,
-U1,Let's be friends!,交朋友,4,word,and,然后，接着；和,and,
-U1,Let's be friends!,交朋友,5,word,oh,噢,oh,
-U1,Let's be friends!,交朋友,5,word,no,不，不行,no,
-U1,Let's be friends!,交朋友,5,word,help,帮助，帮忙,help,
-U1,Let's be friends!,交朋友,5,word,here,在这里,here,
-U1,Let's be friends!,交朋友,5,phrase,here you are,给你,here-you-are,
-U1,Let's be friends!,交朋友,6,word,thank,感谢，向……表示谢意,thank,
-U1,Let's be friends!,交朋友,6,word,together,一起，一块儿,to · ge · ther,
-U1,Let's be friends!,交朋友,6,word,OK,行，可以,O · K,
-U1,Let's be friends!,交朋友,6,word,great,极棒的，极好的,great,
-U1,Let's be friends!,交朋友,6,word,age,年龄,age,
-U1,Let's be friends!,交朋友,7,word,song,歌曲,song,
-U1,Let's be friends!,交朋友,7,word,dear,亲爱的,dear,
-U1,Let's be friends!,交朋友,7,word,sing,唱，歌唱,sing,
-U1,Let's be friends!,交朋友,7,word,now,现在,now,
-U1,Let's be friends!,交朋友,7,word,know,认识；知道，了解,know,
-U1,Let's be friends!,交朋友,8,word,our,我们的,our,
-U1,Let's be friends!,交朋友,8,word,everybody,每个人，人人,eve · ry · bo · dy,
-U1,Let's be friends!,交朋友,8,word,with,和……一起,with,
-U1,Let's be friends!,交朋友,8,word,me,我,me,
-U2,My school things,我的学习用品,1,word,thing,东西,thing,
-U2,My school things,我的学习用品,1,word,pack,收拾好,pack,
-U2,My school things,我的学习用品,1,word,pen,钢笔,pen,
-U2,My school things,我的学习用品,1,word,pencil,铅笔,pen · cil,
-U2,My school things,我的学习用品,1,phrase,pencil case,笔袋；铅笔盒,pen · cil-case,
-U2,My school things,我的学习用品,2,word,bag,袋；包,bag,
-U2,My school things,我的学习用品,2,word,for,为了,for,
-U2,My school things,我的学习用品,2,word,ruler,尺子，直尺,ru · ler,
-U2,My school things,我的学习用品,2,word,eraser,橡皮,e · ra · ser,
-U2,My school things,我的学习用品,2,word,this,这，这个,this,
-U2,My school things,我的学习用品,3,word,in,在……里,in,
-U2,My school things,我的学习用品,3,word,schoolbag,书包,school · bag,
-U2,My school things,我的学习用品,3,word,it,它,it,
-U2,My school things,我的学习用品,3,word,not,不，不是,not,
-U2,My school things,我的学习用品,3,word,that,那，那个,that,
-U2,My school things,我的学习用品,4,word,yes,是，对,yes,
-U2,My school things,我的学习用品,4,word,guess,猜，猜测,guess,
-U2,My school things,我的学习用品,4,word,find,发现，找到,find,
-U2,My school things,我的学习用品,4,phrase,lost and found,失物招领,lost-and-found,
-U2,My school things,我的学习用品,4,word,bye,再见，拜拜,bye,
-U2,My school things,我的学习用品,5,word,kid,小孩，儿童,kid,
-U2,My school things,我的学习用品,5,phrase,take care of,照看（照料）某人/某物,take-care-of,
-U2,My school things,我的学习用品,5,word,there,在那里,there,
-U2,My school things,我的学习用品,5,word,please,请,please,
-U2,My school things,我的学习用品,6,word,back,回到原处,back,
-U2,My school things,我的学习用品,6,phrase,come back,回来,come-back,
-U2,My school things,我的学习用品,6,word,look,看，瞧，望,look,
-U2,My school things,我的学习用品,6,phrase,look at,看某人/某物,look-at,
-U3,It's a colourful world!,多彩的世界,1,word,colourful,颜色鲜艳的，色彩丰富的,co · lour · ful,
-U3,It's a colourful world!,多彩的世界,1,word,world,世界,world,
-U3,It's a colourful world!,多彩的世界,1,word,hooray,好哇,hoo · ray,
-U3,It's a colourful world!,多彩的世界,1,word,umbrella,伞；雨伞,um · brel · la,
-U3,It's a colourful world!,多彩的世界,1,word,clothes,衣服,clothes,
-U3,It's a colourful world!,多彩的世界,2,word,red,红色（的）,red,
-U3,It's a colourful world!,多彩的世界,2,word,pink,粉红色（的）,pink,
-U3,It's a colourful world!,多彩的世界,2,word,green,绿色（的）,green,
-U3,It's a colourful world!,多彩的世界,2,word,yellow,黄色（的）,yel · low,
-U3,It's a colourful world!,多彩的世界,2,word,orange,橙色（的）,or · ange,
-U3,It's a colourful world!,多彩的世界,3,word,blue,蓝色（的）,blue,
-U3,It's a colourful world!,多彩的世界,3,word,purple,紫色（的）,pur · ple,
-U3,It's a colourful world!,多彩的世界,3,word,rainbow,彩虹,rain · bow,
-U3,It's a colourful world!,多彩的世界,3,word,want,想要,want,
-U3,It's a colourful world!,多彩的世界,3,word,balloon,气球,bal · loon,
-U3,It's a colourful world!,多彩的世界,4,word,colour,颜色,co · lour,
-U3,It's a colourful world!,多彩的世界,4,word,can,能，会,can,
-U3,It's a colourful world!,多彩的世界,4,word,see,看见，看到,see,
-U3,It's a colourful world!,多彩的世界,4,word,right,正确的，对的,right,
-U3,It's a colourful world!,多彩的世界,4,word,first,第一的,first,
-U3,It's a colourful world!,多彩的世界,5,word,magical,神奇的；有魔力的,ma · gi · cal,
-U3,It's a colourful world!,多彩的世界,5,word,fun,有趣的，逗乐的,fun,
-U3,It's a colourful world!,多彩的世界,5,word,black,黑色（的）,black,
-U3,It's a colourful world!,多彩的世界,5,word,so,这么，如此,so,
-U3,It's a colourful world!,多彩的世界,6,word,many,许多；大量,ma · ny,
-U3,It's a colourful world!,多彩的世界,6,word,picture,画，图画,pic · ture,
-U3,It's a colourful world!,多彩的世界,6,word,today,今天,to · day,
-U3,It's a colourful world!,多彩的世界,6,word,paint,画，作画,paint,
-U4,Fun with numbers,有趣的数字,1,word,number,数，数字,num · ber,
-U4,Fun with numbers,有趣的数字,1,word,count,数数,count,
-U4,Fun with numbers,有趣的数字,1,word,how,多少；怎样，如何,how,
-U4,Fun with numbers,有趣的数字,1,word,bird,鸟,bird,
-U4,Fun with numbers,有趣的数字,1,word,one,一,one,
-U4,Fun with numbers,有趣的数字,2,word,two,二,two,
-U4,Fun with numbers,有趣的数字,2,word,three,三,three,
-U4,Fun with numbers,有趣的数字,2,word,four,四,four,
-U4,Fun with numbers,有趣的数字,2,word,five,五,five,
-U4,Fun with numbers,有趣的数字,2,word,six,六,six,
-U4,Fun with numbers,有趣的数字,3,word,seven,七,se · ven,
-U4,Fun with numbers,有趣的数字,3,word,eight,八,eight,
-U4,Fun with numbers,有趣的数字,3,word,ten,十,ten,
-U4,Fun with numbers,有趣的数字,3,word,eleven,十一,e · le · ven,
-U4,Fun with numbers,有趣的数字,3,word,twelve,十二,twelve,
-U4,Fun with numbers,有趣的数字,4,word,rope,绳,rope,
-U4,Fun with numbers,有趣的数字,4,word,who,谁，什么人,who,
-U4,Fun with numbers,有趣的数字,4,word,make,制作,make,
-U4,Fun with numbers,有趣的数字,4,phrase,Chinese knot,中国结,Chi · nese-knot,
-U4,Fun with numbers,有趣的数字,4,word,beautiful,美丽的,beau · ti · ful,
-U4,Fun with numbers,有趣的数字,5,word,only,仅仅,on · ly,
-U4,Fun with numbers,有趣的数字,5,word,show,给……看,show,
-U4,Fun with numbers,有趣的数字,5,word,baby,幼崽；雏鸟,ba · by,
-U4,Fun with numbers,有趣的数字,5,word,cheep,吱吱（或唧唧）的叫声,cheep,
-U4,Fun with numbers,有趣的数字,5,word,egg,蛋,egg,
-U4,Fun with numbers,有趣的数字,6,word,hungry,饥饿的,hun · gry,
-U4,Fun with numbers,有趣的数字,6,word,around,环绕，在……周围,a · round,
-U4,Fun with numbers,有趣的数字,6,word,us,我们,us,
-U4,Fun with numbers,有趣的数字,6,word,all,全部，所有,all,
-U4,Fun with numbers,有趣的数字,7,phrase,all around,处处，到处,all-a · round,
-U4,Fun with numbers,有趣的数字,7,word,big,大的,big,
-U4,Fun with numbers,有趣的数字,7,word,little,小的,lit · tle,
-U4,Fun with numbers,有趣的数字,7,word,everywhere,在各个地方；处处,eve · ry · where,
-U5,We're family,我们是一家人,1,word,family,家庭；家人,fa · mi · ly,
-U5,We're family,我们是一家人,1,word,dad,爸爸（= father）,dad,
-U5,We're family,我们是一家人,1,word,mum,妈妈（= mother）,mum,
-U5,We're family,我们是一家人,1,word,brother,哥哥；弟弟,bro · ther,
-U5,We're family,我们是一家人,1,word,sister,姐姐；妹妹,sis · ter,
-U5,We're family,我们是一家人,2,word,grandpa,祖父；外祖父（= grandfather）,grand · pa,
-U5,We're family,我们是一家人,2,word,grandma,祖母；外祖母（= grandmother）,grand · ma,
-U5,We're family,我们是一家人,2,word,but,但是，然而,but,
-U5,We're family,我们是一家人,2,word,people,人；人们,peo · ple,
-U5,We're family,我们是一家人,2,word,story,故事,sto · ry,
-U5,We're family,我们是一家人,3,word,cap,帽子,cap,
-U5,We're family,我们是一家人,3,word,worry,担心,wor · ry,
-U5,We're family,我们是一家人,3,word,on,在……上面,on,
-U5,We're family,我们是一家人,3,phrase,come on,快点；加油,come-on,
-U5,We're family,我们是一家人,3,word,photo,照片，相片,pho · to,
-U5,We're family,我们是一家人,4,word,love,爱，关爱,love,
-U5,We're family,我们是一家人,4,word,daddy,爸爸,dad · dy,
-U5,We're family,我们是一家人,4,word,mummy,妈妈,mum · my,
-U5,We're family,我们是一家人,4,word,where,在哪里,where,
-U5,We're family,我们是一家人,4,word,dog,狗,dog,
-U5,We're family,我们是一家人,4,word,box,盒；箱,box,
-U6,My sweet home,我温馨的家,1,word,sweet,甜蜜的,sweet,
-U6,My sweet home,我温馨的家,1,word,home,家,home,
-U6,My sweet home,我温馨的家,1,word,game,游戏,game,
-U6,My sweet home,我温馨的家,1,word,room,房间,room,
-U6,My sweet home,我温馨的家,1,phrase,living room,客厅,li · ving-room,
-U6,My sweet home,我温馨的家,2,word,bedroom,卧室,bed · room,
-U6,My sweet home,我温馨的家,2,word,bathroom,浴室，卫生间,bath · room,
-U6,My sweet home,我温馨的家,2,word,kitchen,厨房,kit · chen,
-U6,My sweet home,我温馨的家,2,phrase,dining room,餐厅,di · ning-room,
-U6,My sweet home,我温馨的家,2,word,door,门,door,
-U6,My sweet home,我温馨的家,3,word,chair,椅子,chair,
-U6,My sweet home,我温馨的家,3,word,think,想，认为,think,
-U6,My sweet home,我温馨的家,3,word,under,在……下面；在……底下,un · der,
-U6,My sweet home,我温馨的家,3,word,bed,床,bed,
-U6,My sweet home,我温馨的家,3,word,toy,玩具,toy,
-U6,My sweet home,我温馨的家,4,word,miaow,咪，喵（猫叫声）,mi · aow,
-U6,My sweet home,我温馨的家,4,word,table,桌子,ta · ble,
-U6,My sweet home,我温馨的家,4,word,cat,猫,cat,
-U6,My sweet home,我温馨的家,4,word,ball,球,ball,
-U6,My sweet home,我温馨的家,4,word,their,他们的,their,
-U6,My sweet home,我温馨的家,5,word,apple,苹果,ap · ple,
-U6,My sweet home,我温馨的家,5,word,share,共用；分享,share,
-U6,My sweet home,我温馨的家,5,word,put,放,put,
-U6,My sweet home,我温馨的家,5,word,cooking,做饭,coo · king,
-U6,My sweet home,我温馨的家,6,word,sun,太阳,sun,
-U6,My sweet home,我温馨的家,6,word,like,喜欢,like,
-U6,My sweet home,我温馨的家,6,word,run,跑,run,
-U6,My sweet home,我温馨的家,6,word,lucky,幸运的,luc · ky,
-Welcome,Welcome to school,欢迎来到学校,1,sentence,Welcome to our school!,欢迎来到我们的学校！,,welcome
-Welcome,Welcome to school,欢迎来到学校,1,sentence,"Hi, I am Sam.",嗨，我是萨姆。,,hi
-Welcome,Welcome to school,欢迎来到学校,2,sentence,What is your name?,你叫什么名字？,,name
-Welcome,Welcome to school,欢迎来到学校,2,sentence,"Hello, my name is Amy.",你好，我的名字叫埃米。,,hello
-Welcome,Welcome to school,欢迎来到学校,3,sentence,Have a nice day!,祝你今天愉快！,,nice
-Welcome,Welcome to school,欢迎来到学校,4,sentence,"Good morning, Ms Smart.",早上好，斯马特女士。,,morning
-Welcome,Welcome to school,欢迎来到学校,5,sentence,Please stand up now.,现在请起立。,,stand up
-Welcome,Welcome to school,欢迎来到学校,5,sentence,Please sit down and open your book.,请坐下并打开你的书。,,sit down
-Welcome,Welcome to school,欢迎来到学校,6,sentence,Close your book and listen.,合上书，认真听。,,close
-Welcome,Welcome to school,欢迎来到学校,6,sentence,Point and read the word.,指一指并读出这个词。,,read
-U1,Let's be friends!,交朋友,1,sentence,Let's be good friends.,让我们成为好朋友吧。,,let's
-U1,Let's be friends!,交朋友,1,sentence,Nice to meet you!,很高兴认识你！,,meet
-U1,Let's be friends!,交朋友,2,sentence,We are happy to play.,我们玩得很开心。,,happy
-U1,Let's be friends!,交朋友,3,sentence,She is nine years old.,她九岁了。,,nine
-U1,Let's be friends!,交朋友,4,sentence,He is from China.,他来自中国。,,from
-U1,Let's be friends!,交朋友,5,sentence,Can you help me?,你能帮帮我吗？,,help
-U1,Let's be friends!,交朋友,5,sentence,"Here you are, thank you.",给你，谢谢你。,,here you are
-U1,Let's be friends!,交朋友,6,sentence,Let's play together now.,我们现在一起玩吧。,,together
-U1,Let's be friends!,交朋友,7,sentence,Let's sing a happy song.,让我们唱一首快乐的歌吧。,,song
-U1,Let's be friends!,交朋友,8,sentence,Come and play with me.,来和我一起玩吧。,,with
-U2,My school things,我的学习用品,1,sentence,Pack your school things now.,现在收拾好你的学习用品。,,pack
-U2,My school things,我的学习用品,1,sentence,This is my new pen.,这是我的新钢笔。,,pen
-U2,My school things,我的学习用品,1,sentence,My pencil is in the pencil case.,我的铅笔在笔袋里。,,pencil case
-U2,My school things,我的学习用品,2,sentence,I have a long ruler.,我有一把长直尺。,,ruler
-U2,My school things,我的学习用品,2,sentence,Is this your eraser?,这是你的橡皮吗？,,eraser
-U2,My school things,我的学习用品,3,sentence,Put it in your schoolbag.,把它放进你的书包里。,,schoolbag
-U2,My school things,我的学习用品,3,sentence,"No, it is not my bag.",不，它不是我的包。,,not
-U2,My school things,我的学习用品,4,sentence,Can you find my ruler?,你能找到我的尺子吗？,,find
-U2,My school things,我的学习用品,5,sentence,Take care of your school things.,照看好你的学习用品。,,take care of
-U2,My school things,我的学习用品,6,sentence,Come back and look at this.,回来瞧瞧这个。,,look at
-U3,It's a colourful world!,多彩的世界,1,sentence,It's a colourful world!,这是一个多彩的世界！,,colourful
-U3,It's a colourful world!,多彩的世界,1,sentence,I have a red umbrella.,我有一把红色的雨伞。,,umbrella
-U3,It's a colourful world!,多彩的世界,2,sentence,I like pink and green.,我喜欢粉红色和绿色。,,pink
-U3,It's a colourful world!,多彩的世界,2,sentence,The yellow flower is nice.,这朵黄色的花很漂亮。,,yellow
-U3,It's a colourful world!,多彩的世界,3,sentence,Look at the blue balloon.,看那个蓝色的气球。,,balloon
-U3,It's a colourful world!,多彩的世界,3,sentence,I can see a rainbow.,我能看见一道彩虹。,,rainbow
-U3,It's a colourful world!,多彩的世界,4,sentence,What colour do you want?,你想要什么颜色？,,colour
-U3,It's a colourful world!,多彩的世界,5,sentence,The black hat is fun.,这顶黑色的帽子很有趣。,,black
-U3,It's a colourful world!,多彩的世界,6,sentence,I see so many colours.,我看到这么多颜色。,,many
-U3,It's a colourful world!,多彩的世界,6,sentence,Let's paint a picture today.,我们今天来画一幅画吧。,,paint
-U4,Fun with numbers,有趣的数字,1,sentence,Let us count the birds.,让我们数一数这些鸟。,,count
-U4,Fun with numbers,有趣的数字,1,sentence,How many birds can you see?,你能看见多少只鸟？,,bird
-U4,Fun with numbers,有趣的数字,2,sentence,I have three red books.,我有三本红色的书。,,three
-U4,Fun with numbers,有趣的数字,2,sentence,There are five blue balloons.,有五个蓝色的气球。,,five
-U4,Fun with numbers,有趣的数字,3,sentence,I can count to twelve.,我能数到十二。,,twelve
-U4,Fun with numbers,有趣的数字,4,sentence,Who can make a Chinese knot?,谁会做中国结？,,Chinese knot
-U4,Fun with numbers,有趣的数字,4,sentence,This rope is very beautiful.,这根绳子非常漂亮。,,beautiful
-U4,Fun with numbers,有趣的数字,5,sentence,Look at the baby bird.,看那只雏鸟。,,baby
-U4,Fun with numbers,有趣的数字,6,sentence,The little bird is hungry.,这只小鸟饿了。,,hungry
-U4,Fun with numbers,有趣的数字,7,sentence,Flowers are all around us.,我们四周到处都是花。,,all around
-U5,We're family,我们是一家人,1,sentence,This is my happy family.,这是我幸福的一家人。,,family
-U5,We're family,我们是一家人,1,sentence,My dad and mum love me.,我的爸爸和妈妈爱我。,,dad
-U5,We're family,我们是一家人,1,sentence,I have a little sister.,我有一个小妹妹。,,sister
-U5,We're family,我们是一家人,2,sentence,My grandpa tells a story.,我爷爷讲了一个故事。,,story
-U5,We're family,我们是一家人,2,sentence,My grandma is very nice.,我奶奶非常好。,,grandma
-U5,We're family,我们是一家人,3,sentence,My cap is on the box.,我的帽子在箱子上面。,,cap
-U5,We're family,我们是一家人,3,sentence,"Don't worry, come on!",别担心，加油！,,come on
-U5,We're family,我们是一家人,3,sentence,Look at our family photo.,看我们的全家福照片。,,photo
-U5,We're family,我们是一家人,4,sentence,Where is my little dog?,我的小狗在哪里？,,where
-U5,We're family,我们是一家人,4,sentence,I love my mummy and daddy.,我爱我的妈妈和爸爸。,,love
-U6,My sweet home,我温馨的家,1,sentence,Welcome to my sweet home.,欢迎来到我温馨的家。,,home
-U6,My sweet home,我温馨的家,1,sentence,We play games in the living room.,我们在客厅玩游戏。,,living room
-U6,My sweet home,我温馨的家,2,sentence,My bed is in the bedroom.,我的床在卧室里。,,bedroom
-U6,My sweet home,我温馨的家,2,sentence,Mum is cooking in the kitchen.,妈妈正在厨房做饭。,,kitchen
-U6,My sweet home,我温馨的家,2,sentence,Please open the door.,请把门打开。,,door
-U6,My sweet home,我温馨的家,3,sentence,The toy is under the chair.,玩具在椅子下面。,,under
-U6,My sweet home,我温馨的家,4,sentence,The cat is on the table.,猫在桌子上。,,table
-U6,My sweet home,我温馨的家,4,sentence,That is their new ball.,那是他们的新球。,,ball
-U6,My sweet home,我温馨的家,5,sentence,We share a big red apple.,我们分享一个大红苹果。,,share
-U6,My sweet home,我温馨的家,6,sentence,I like to run in the sun.,我喜欢在阳光下奔跑。,,sun
+unit,unitTitle,unitTitleZh,day,kind,english,chinese,syllables,keyword,illustration
+Welcome,Welcome to school,欢迎来到学校,1,word,welcome,欢迎,wel · come,,illustrations/grade3-upper/001-welcome.webp
+Welcome,Welcome to school,欢迎来到学校,1,word,to,（用于动词、名词或形容词后，使意思完整）；向，到，往,to,,illustrations/grade3-upper/002-to.webp
+Welcome,Welcome to school,欢迎来到学校,1,word,school,学校,school,,illustrations/grade3-upper/003-school.webp
+Welcome,Welcome to school,欢迎来到学校,1,word,hi,嘿，喂，你好,hi,,illustrations/grade3-upper/004-hi.webp
+Welcome,Welcome to school,欢迎来到学校,1,word,I,我,I,,illustrations/grade3-upper/005-i.webp
+Welcome,Welcome to school,欢迎来到学校,2,word,be,是（am / is / are）,be,,illustrations/grade3-upper/006-be.webp
+Welcome,Welcome to school,欢迎来到学校,2,word,what,什么,what,,illustrations/grade3-upper/007-what.webp
+Welcome,Welcome to school,欢迎来到学校,2,word,your,你的；你们的,your,,illustrations/grade3-upper/008-your.webp
+Welcome,Welcome to school,欢迎来到学校,2,word,name,名字,name,,illustrations/grade3-upper/009-name.webp
+Welcome,Welcome to school,欢迎来到学校,2,word,hello,喂，哈啰，你好,hel · lo,,illustrations/grade3-upper/010-hello.webp
+Welcome,Welcome to school,欢迎来到学校,3,word,my,我的,my,,illustrations/grade3-upper/011-my.webp
+Welcome,Welcome to school,欢迎来到学校,3,word,goodbye,再见,good · bye,,illustrations/grade3-upper/012-goodbye.webp
+Welcome,Welcome to school,欢迎来到学校,3,word,have,有，拥有,have,,illustrations/grade3-upper/013-have.webp
+Welcome,Welcome to school,欢迎来到学校,3,word,a,一（个）（元音音素前用 an）,a,,illustrations/grade3-upper/014-a.webp
+Welcome,Welcome to school,欢迎来到学校,3,word,nice,令人愉快的,nice,,illustrations/grade3-upper/015-nice.webp
+Welcome,Welcome to school,欢迎来到学校,4,word,day,一天,day,,illustrations/grade3-upper/016-day.webp
+Welcome,Welcome to school,欢迎来到学校,4,word,good,好的,good,,illustrations/grade3-upper/017-good.webp
+Welcome,Welcome to school,欢迎来到学校,4,word,morning,早晨，上午,mor · ning,,illustrations/grade3-upper/018-morning.webp
+Welcome,Welcome to school,欢迎来到学校,4,word,Ms,女士,Ms,,illustrations/grade3-upper/019-ms.webp
+Welcome,Welcome to school,欢迎来到学校,4,word,stand,站立,stand,,illustrations/grade3-upper/020-stand.webp
+Welcome,Welcome to school,欢迎来到学校,5,phrase,stand up,站起来,stand-up,,illustrations/grade3-upper/021-stand-up.webp
+Welcome,Welcome to school,欢迎来到学校,5,word,sit,坐,sit,,illustrations/grade3-upper/022-sit.webp
+Welcome,Welcome to school,欢迎来到学校,5,phrase,sit down,坐下,sit-down,,illustrations/grade3-upper/023-sit-down.webp
+Welcome,Welcome to school,欢迎来到学校,5,word,open,打开,o · pen,,illustrations/grade3-upper/024-open.webp
+Welcome,Welcome to school,欢迎来到学校,5,word,book,书,book,,illustrations/grade3-upper/025-book.webp
+Welcome,Welcome to school,欢迎来到学校,6,word,close,合上,close,,illustrations/grade3-upper/026-close.webp
+Welcome,Welcome to school,欢迎来到学校,6,word,point,指,point,,illustrations/grade3-upper/027-point.webp
+Welcome,Welcome to school,欢迎来到学校,6,word,say,说,say,,illustrations/grade3-upper/028-say.webp
+Welcome,Welcome to school,欢迎来到学校,6,word,read,阅读,read,,illustrations/grade3-upper/029-read.webp
+Welcome,Welcome to school,欢迎来到学校,6,word,listen,听,lis · ten,,illustrations/grade3-upper/030-listen.webp
+Welcome,Welcome to school,欢迎来到学校,6,word,write,写,write,,illustrations/grade3-upper/031-write.webp
+U1,Let's be friends!,交朋友,1,word,let's,让我们（= let us）,let's,,illustrations/grade3-upper/032-let-s.webp
+U1,Let's be friends!,交朋友,1,word,friend,朋友,friend,,illustrations/grade3-upper/033-friend.webp
+U1,Let's be friends!,交朋友,1,word,meet,认识，结识,meet,,illustrations/grade3-upper/034-meet.webp
+U1,Let's be friends!,交朋友,1,word,you,你；你们,you,,illustrations/grade3-upper/035-you.webp
+U1,Let's be friends!,交朋友,1,word,play,玩，玩耍,play,,illustrations/grade3-upper/036-play.webp
+U1,Let's be friends!,交朋友,2,word,happy,高兴的，快乐的,hap · py,,illustrations/grade3-upper/037-happy.webp
+U1,Let's be friends!,交朋友,2,word,new,新的,new,,illustrations/grade3-upper/038-new.webp
+U1,Let's be friends!,交朋友,2,word,do,（构成疑问句或否定句）；做,do,,illustrations/grade3-upper/039-do.webp
+U1,Let's be friends!,交朋友,2,word,they,他们,they,,illustrations/grade3-upper/040-they.webp
+U1,Let's be friends!,交朋友,2,word,everyone,每个人，人人,eve · ry · one,,illustrations/grade3-upper/041-everyone.webp
+U1,Let's be friends!,交朋友,3,word,nine,九,nine,,illustrations/grade3-upper/042-nine.webp
+U1,Let's be friends!,交朋友,3,word,she,她,she,,illustrations/grade3-upper/043-she.webp
+U1,Let's be friends!,交朋友,3,word,too,也,too,,illustrations/grade3-upper/044-too.webp
+U1,Let's be friends!,交朋友,3,word,we,我们,we,,illustrations/grade3-upper/045-we.webp
+U1,Let's be friends!,交朋友,3,word,from,从,from,,illustrations/grade3-upper/046-from.webp
+U1,Let's be friends!,交朋友,4,word,the,这，那（指已提到或特定的人或物）,the,,illustrations/grade3-upper/047-the.webp
+U1,Let's be friends!,交朋友,4,word,twin,双胞胎中的一个,twin,,illustrations/grade3-upper/048-twin.webp
+U1,Let's be friends!,交朋友,4,word,he,他,he,,illustrations/grade3-upper/049-he.webp
+U1,Let's be friends!,交朋友,4,word,come,来；来到,come,,illustrations/grade3-upper/050-come.webp
+U1,Let's be friends!,交朋友,4,word,and,然后，接着；和,and,,illustrations/grade3-upper/051-and.webp
+U1,Let's be friends!,交朋友,5,word,oh,噢,oh,,illustrations/grade3-upper/052-oh.webp
+U1,Let's be friends!,交朋友,5,word,no,不，不行,no,,illustrations/grade3-upper/053-no.webp
+U1,Let's be friends!,交朋友,5,word,help,帮助，帮忙,help,,illustrations/grade3-upper/054-help.webp
+U1,Let's be friends!,交朋友,5,word,here,在这里,here,,illustrations/grade3-upper/055-here.webp
+U1,Let's be friends!,交朋友,5,phrase,here you are,给你,here-you-are,,illustrations/grade3-upper/056-here-you-are.webp
+U1,Let's be friends!,交朋友,6,word,thank,感谢，向……表示谢意,thank,,illustrations/grade3-upper/057-thank.webp
+U1,Let's be friends!,交朋友,6,word,together,一起，一块儿,to · ge · ther,,illustrations/grade3-upper/058-together.webp
+U1,Let's be friends!,交朋友,6,word,OK,行，可以,O · K,,illustrations/grade3-upper/059-ok.webp
+U1,Let's be friends!,交朋友,6,word,great,极棒的，极好的,great,,illustrations/grade3-upper/060-great.webp
+U1,Let's be friends!,交朋友,6,word,age,年龄,age,,illustrations/grade3-upper/061-age.webp
+U1,Let's be friends!,交朋友,7,word,song,歌曲,song,,illustrations/grade3-upper/062-song.webp
+U1,Let's be friends!,交朋友,7,word,dear,亲爱的,dear,,illustrations/grade3-upper/063-dear.webp
+U1,Let's be friends!,交朋友,7,word,sing,唱，歌唱,sing,,illustrations/grade3-upper/064-sing.webp
+U1,Let's be friends!,交朋友,7,word,now,现在,now,,illustrations/grade3-upper/065-now.webp
+U1,Let's be friends!,交朋友,7,word,know,认识；知道，了解,know,,illustrations/grade3-upper/066-know.webp
+U1,Let's be friends!,交朋友,8,word,our,我们的,our,,illustrations/grade3-upper/067-our.webp
+U1,Let's be friends!,交朋友,8,word,everybody,每个人，人人,eve · ry · bo · dy,,illustrations/grade3-upper/068-everybody.webp
+U1,Let's be friends!,交朋友,8,word,with,和……一起,with,,illustrations/grade3-upper/069-with.webp
+U1,Let's be friends!,交朋友,8,word,me,我,me,,illustrations/grade3-upper/070-me.webp
+U2,My school things,我的学习用品,1,word,thing,东西,thing,,illustrations/grade3-upper/071-thing.webp
+U2,My school things,我的学习用品,1,word,pack,收拾好,pack,,illustrations/grade3-upper/072-pack.webp
+U2,My school things,我的学习用品,1,word,pen,钢笔,pen,,illustrations/grade3-upper/073-pen.webp
+U2,My school things,我的学习用品,1,word,pencil,铅笔,pen · cil,,illustrations/grade3-upper/074-pencil.webp
+U2,My school things,我的学习用品,1,phrase,pencil case,笔袋；铅笔盒,pen · cil-case,,illustrations/grade3-upper/075-pencil-case.webp
+U2,My school things,我的学习用品,2,word,bag,袋；包,bag,,illustrations/grade3-upper/076-bag.webp
+U2,My school things,我的学习用品,2,word,for,为了,for,,illustrations/grade3-upper/077-for.webp
+U2,My school things,我的学习用品,2,word,ruler,尺子，直尺,ru · ler,,illustrations/grade3-upper/078-ruler.webp
+U2,My school things,我的学习用品,2,word,eraser,橡皮,e · ra · ser,,illustrations/grade3-upper/079-eraser.webp
+U2,My school things,我的学习用品,2,word,this,这，这个,this,,illustrations/grade3-upper/080-this.webp
+U2,My school things,我的学习用品,3,word,in,在……里,in,,illustrations/grade3-upper/081-in.webp
+U2,My school things,我的学习用品,3,word,schoolbag,书包,school · bag,,illustrations/grade3-upper/082-schoolbag.webp
+U2,My school things,我的学习用品,3,word,it,它,it,,illustrations/grade3-upper/083-it.webp
+U2,My school things,我的学习用品,3,word,not,不，不是,not,,illustrations/grade3-upper/084-not.webp
+U2,My school things,我的学习用品,3,word,that,那，那个,that,,illustrations/grade3-upper/085-that.webp
+U2,My school things,我的学习用品,4,word,yes,是，对,yes,,illustrations/grade3-upper/086-yes.webp
+U2,My school things,我的学习用品,4,word,guess,猜，猜测,guess,,illustrations/grade3-upper/087-guess.webp
+U2,My school things,我的学习用品,4,word,find,发现，找到,find,,illustrations/grade3-upper/088-find.webp
+U2,My school things,我的学习用品,4,phrase,lost and found,失物招领,lost-and-found,,illustrations/grade3-upper/089-lost-and-found.webp
+U2,My school things,我的学习用品,4,word,bye,再见，拜拜,bye,,illustrations/grade3-upper/090-bye.webp
+U2,My school things,我的学习用品,5,word,kid,小孩，儿童,kid,,illustrations/grade3-upper/091-kid.webp
+U2,My school things,我的学习用品,5,phrase,take care of,照看（照料）某人/某物,take-care-of,,illustrations/grade3-upper/092-take-care-of.webp
+U2,My school things,我的学习用品,5,word,there,在那里,there,,illustrations/grade3-upper/093-there.webp
+U2,My school things,我的学习用品,5,word,please,请,please,,illustrations/grade3-upper/094-please.webp
+U2,My school things,我的学习用品,6,word,back,回到原处,back,,illustrations/grade3-upper/095-back.webp
+U2,My school things,我的学习用品,6,phrase,come back,回来,come-back,,illustrations/grade3-upper/096-come-back.webp
+U2,My school things,我的学习用品,6,word,look,看，瞧，望,look,,illustrations/grade3-upper/097-look.webp
+U2,My school things,我的学习用品,6,phrase,look at,看某人/某物,look-at,,illustrations/grade3-upper/098-look-at.webp
+U3,It's a colourful world!,多彩的世界,1,word,colourful,颜色鲜艳的，色彩丰富的,co · lour · ful,,illustrations/grade3-upper/099-colourful.webp
+U3,It's a colourful world!,多彩的世界,1,word,world,世界,world,,illustrations/grade3-upper/100-world.webp
+U3,It's a colourful world!,多彩的世界,1,word,hooray,好哇,hoo · ray,,illustrations/grade3-upper/101-hooray.webp
+U3,It's a colourful world!,多彩的世界,1,word,umbrella,伞；雨伞,um · brel · la,,illustrations/grade3-upper/102-umbrella.webp
+U3,It's a colourful world!,多彩的世界,1,word,clothes,衣服,clothes,,illustrations/grade3-upper/103-clothes.webp
+U3,It's a colourful world!,多彩的世界,2,word,red,红色（的）,red,,illustrations/grade3-upper/104-red.webp
+U3,It's a colourful world!,多彩的世界,2,word,pink,粉红色（的）,pink,,illustrations/grade3-upper/105-pink.webp
+U3,It's a colourful world!,多彩的世界,2,word,green,绿色（的）,green,,illustrations/grade3-upper/106-green.webp
+U3,It's a colourful world!,多彩的世界,2,word,yellow,黄色（的）,yel · low,,illustrations/grade3-upper/107-yellow.webp
+U3,It's a colourful world!,多彩的世界,2,word,orange,橙色（的）,or · ange,,illustrations/grade3-upper/108-orange.webp
+U3,It's a colourful world!,多彩的世界,3,word,blue,蓝色（的）,blue,,illustrations/grade3-upper/109-blue.webp
+U3,It's a colourful world!,多彩的世界,3,word,purple,紫色（的）,pur · ple,,illustrations/grade3-upper/110-purple.webp
+U3,It's a colourful world!,多彩的世界,3,word,rainbow,彩虹,rain · bow,,illustrations/grade3-upper/111-rainbow.webp
+U3,It's a colourful world!,多彩的世界,3,word,want,想要,want,,illustrations/grade3-upper/112-want.webp
+U3,It's a colourful world!,多彩的世界,3,word,balloon,气球,bal · loon,,illustrations/grade3-upper/113-balloon.webp
+U3,It's a colourful world!,多彩的世界,4,word,colour,颜色,co · lour,,illustrations/grade3-upper/114-colour.webp
+U3,It's a colourful world!,多彩的世界,4,word,can,能，会,can,,illustrations/grade3-upper/115-can.webp
+U3,It's a colourful world!,多彩的世界,4,word,see,看见，看到,see,,illustrations/grade3-upper/116-see.webp
+U3,It's a colourful world!,多彩的世界,4,word,right,正确的，对的,right,,illustrations/grade3-upper/117-right.webp
+U3,It's a colourful world!,多彩的世界,4,word,first,第一的,first,,illustrations/grade3-upper/118-first.webp
+U3,It's a colourful world!,多彩的世界,5,word,magical,神奇的；有魔力的,ma · gi · cal,,illustrations/grade3-upper/119-magical.webp
+U3,It's a colourful world!,多彩的世界,5,word,fun,有趣的，逗乐的,fun,,illustrations/grade3-upper/120-fun.webp
+U3,It's a colourful world!,多彩的世界,5,word,black,黑色（的）,black,,illustrations/grade3-upper/121-black.webp
+U3,It's a colourful world!,多彩的世界,5,word,so,这么，如此,so,,illustrations/grade3-upper/122-so.webp
+U3,It's a colourful world!,多彩的世界,6,word,many,许多；大量,ma · ny,,illustrations/grade3-upper/123-many.webp
+U3,It's a colourful world!,多彩的世界,6,word,picture,画，图画,pic · ture,,illustrations/grade3-upper/124-picture.webp
+U3,It's a colourful world!,多彩的世界,6,word,today,今天,to · day,,illustrations/grade3-upper/125-today.webp
+U3,It's a colourful world!,多彩的世界,6,word,paint,画，作画,paint,,illustrations/grade3-upper/126-paint.webp
+U4,Fun with numbers,有趣的数字,1,word,number,数，数字,num · ber,,illustrations/grade3-upper/127-number.webp
+U4,Fun with numbers,有趣的数字,1,word,count,数数,count,,illustrations/grade3-upper/128-count.webp
+U4,Fun with numbers,有趣的数字,1,word,how,多少；怎样，如何,how,,illustrations/grade3-upper/129-how.webp
+U4,Fun with numbers,有趣的数字,1,word,bird,鸟,bird,,illustrations/grade3-upper/130-bird.webp
+U4,Fun with numbers,有趣的数字,1,word,one,一,one,,illustrations/grade3-upper/131-one.webp
+U4,Fun with numbers,有趣的数字,2,word,two,二,two,,illustrations/grade3-upper/132-two.webp
+U4,Fun with numbers,有趣的数字,2,word,three,三,three,,illustrations/grade3-upper/133-three.webp
+U4,Fun with numbers,有趣的数字,2,word,four,四,four,,illustrations/grade3-upper/134-four.webp
+U4,Fun with numbers,有趣的数字,2,word,five,五,five,,illustrations/grade3-upper/135-five.webp
+U4,Fun with numbers,有趣的数字,2,word,six,六,six,,illustrations/grade3-upper/136-six.webp
+U4,Fun with numbers,有趣的数字,3,word,seven,七,se · ven,,illustrations/grade3-upper/137-seven.webp
+U4,Fun with numbers,有趣的数字,3,word,eight,八,eight,,illustrations/grade3-upper/138-eight.webp
+U4,Fun with numbers,有趣的数字,3,word,ten,十,ten,,illustrations/grade3-upper/139-ten.webp
+U4,Fun with numbers,有趣的数字,3,word,eleven,十一,e · le · ven,,illustrations/grade3-upper/140-eleven.webp
+U4,Fun with numbers,有趣的数字,3,word,twelve,十二,twelve,,illustrations/grade3-upper/141-twelve.webp
+U4,Fun with numbers,有趣的数字,4,word,rope,绳,rope,,illustrations/grade3-upper/142-rope.webp
+U4,Fun with numbers,有趣的数字,4,word,who,谁，什么人,who,,illustrations/grade3-upper/143-who.webp
+U4,Fun with numbers,有趣的数字,4,word,make,制作,make,,illustrations/grade3-upper/144-make.webp
+U4,Fun with numbers,有趣的数字,4,phrase,Chinese knot,中国结,Chi · nese-knot,,illustrations/grade3-upper/145-chinese-knot.webp
+U4,Fun with numbers,有趣的数字,4,word,beautiful,美丽的,beau · ti · ful,,illustrations/grade3-upper/146-beautiful.webp
+U4,Fun with numbers,有趣的数字,5,word,only,仅仅,on · ly,,illustrations/grade3-upper/147-only.webp
+U4,Fun with numbers,有趣的数字,5,word,show,给……看,show,,illustrations/grade3-upper/148-show.webp
+U4,Fun with numbers,有趣的数字,5,word,baby,幼崽；雏鸟,ba · by,,illustrations/grade3-upper/149-baby.webp
+U4,Fun with numbers,有趣的数字,5,word,cheep,吱吱（或唧唧）的叫声,cheep,,illustrations/grade3-upper/150-cheep.webp
+U4,Fun with numbers,有趣的数字,5,word,egg,蛋,egg,,illustrations/grade3-upper/151-egg.webp
+U4,Fun with numbers,有趣的数字,6,word,hungry,饥饿的,hun · gry,,illustrations/grade3-upper/152-hungry.webp
+U4,Fun with numbers,有趣的数字,6,word,around,环绕，在……周围,a · round,,illustrations/grade3-upper/153-around.webp
+U4,Fun with numbers,有趣的数字,6,word,us,我们,us,,illustrations/grade3-upper/154-us.webp
+U4,Fun with numbers,有趣的数字,6,word,all,全部，所有,all,,illustrations/grade3-upper/155-all.webp
+U4,Fun with numbers,有趣的数字,7,phrase,all around,处处，到处,all-a · round,,illustrations/grade3-upper/156-all-around.webp
+U4,Fun with numbers,有趣的数字,7,word,big,大的,big,,illustrations/grade3-upper/157-big.webp
+U4,Fun with numbers,有趣的数字,7,word,little,小的,lit · tle,,illustrations/grade3-upper/158-little.webp
+U4,Fun with numbers,有趣的数字,7,word,everywhere,在各个地方；处处,eve · ry · where,,illustrations/grade3-upper/159-everywhere.webp
+U5,We're family,我们是一家人,1,word,family,家庭；家人,fa · mi · ly,,illustrations/grade3-upper/160-family.webp
+U5,We're family,我们是一家人,1,word,dad,爸爸（= father）,dad,,illustrations/grade3-upper/161-dad.webp
+U5,We're family,我们是一家人,1,word,mum,妈妈（= mother）,mum,,illustrations/grade3-upper/162-mum.webp
+U5,We're family,我们是一家人,1,word,brother,哥哥；弟弟,bro · ther,,illustrations/grade3-upper/163-brother.webp
+U5,We're family,我们是一家人,1,word,sister,姐姐；妹妹,sis · ter,,illustrations/grade3-upper/164-sister.webp
+U5,We're family,我们是一家人,2,word,grandpa,祖父；外祖父（= grandfather）,grand · pa,,illustrations/grade3-upper/165-grandpa.webp
+U5,We're family,我们是一家人,2,word,grandma,祖母；外祖母（= grandmother）,grand · ma,,illustrations/grade3-upper/166-grandma.webp
+U5,We're family,我们是一家人,2,word,but,但是，然而,but,,illustrations/grade3-upper/167-but.webp
+U5,We're family,我们是一家人,2,word,people,人；人们,peo · ple,,illustrations/grade3-upper/168-people.webp
+U5,We're family,我们是一家人,2,word,story,故事,sto · ry,,illustrations/grade3-upper/169-story.webp
+U5,We're family,我们是一家人,3,word,cap,帽子,cap,,illustrations/grade3-upper/170-cap.webp
+U5,We're family,我们是一家人,3,word,worry,担心,wor · ry,,illustrations/grade3-upper/171-worry.webp
+U5,We're family,我们是一家人,3,word,on,在……上面,on,,illustrations/grade3-upper/172-on.webp
+U5,We're family,我们是一家人,3,phrase,come on,快点；加油,come-on,,illustrations/grade3-upper/173-come-on.webp
+U5,We're family,我们是一家人,3,word,photo,照片，相片,pho · to,,illustrations/grade3-upper/174-photo.webp
+U5,We're family,我们是一家人,4,word,love,爱，关爱,love,,illustrations/grade3-upper/175-love.webp
+U5,We're family,我们是一家人,4,word,daddy,爸爸,dad · dy,,illustrations/grade3-upper/176-daddy.webp
+U5,We're family,我们是一家人,4,word,mummy,妈妈,mum · my,,illustrations/grade3-upper/177-mummy.webp
+U5,We're family,我们是一家人,4,word,where,在哪里,where,,illustrations/grade3-upper/178-where.webp
+U5,We're family,我们是一家人,4,word,dog,狗,dog,,illustrations/grade3-upper/179-dog.webp
+U5,We're family,我们是一家人,4,word,box,盒；箱,box,,illustrations/grade3-upper/180-box.webp
+U6,My sweet home,我温馨的家,1,word,sweet,甜蜜的,sweet,,illustrations/grade3-upper/181-sweet.webp
+U6,My sweet home,我温馨的家,1,word,home,家,home,,illustrations/grade3-upper/182-home.webp
+U6,My sweet home,我温馨的家,1,word,game,游戏,game,,illustrations/grade3-upper/183-game.webp
+U6,My sweet home,我温馨的家,1,word,room,房间,room,,illustrations/grade3-upper/184-room.webp
+U6,My sweet home,我温馨的家,1,phrase,living room,客厅,li · ving-room,,illustrations/grade3-upper/185-living-room.webp
+U6,My sweet home,我温馨的家,2,word,bedroom,卧室,bed · room,,illustrations/grade3-upper/186-bedroom.webp
+U6,My sweet home,我温馨的家,2,word,bathroom,浴室，卫生间,bath · room,,illustrations/grade3-upper/187-bathroom.webp
+U6,My sweet home,我温馨的家,2,word,kitchen,厨房,kit · chen,,illustrations/grade3-upper/188-kitchen.webp
+U6,My sweet home,我温馨的家,2,phrase,dining room,餐厅,di · ning-room,,illustrations/grade3-upper/189-dining-room.webp
+U6,My sweet home,我温馨的家,2,word,door,门,door,,illustrations/grade3-upper/190-door.webp
+U6,My sweet home,我温馨的家,3,word,chair,椅子,chair,,illustrations/grade3-upper/191-chair.webp
+U6,My sweet home,我温馨的家,3,word,think,想，认为,think,,illustrations/grade3-upper/192-think.webp
+U6,My sweet home,我温馨的家,3,word,under,在……下面；在……底下,un · der,,illustrations/grade3-upper/193-under.webp
+U6,My sweet home,我温馨的家,3,word,bed,床,bed,,illustrations/grade3-upper/194-bed.webp
+U6,My sweet home,我温馨的家,3,word,toy,玩具,toy,,illustrations/grade3-upper/195-toy.webp
+U6,My sweet home,我温馨的家,4,word,miaow,咪，喵（猫叫声）,mi · aow,,illustrations/grade3-upper/196-miaow.webp
+U6,My sweet home,我温馨的家,4,word,table,桌子,ta · ble,,illustrations/grade3-upper/197-table.webp
+U6,My sweet home,我温馨的家,4,word,cat,猫,cat,,illustrations/grade3-upper/198-cat.webp
+U6,My sweet home,我温馨的家,4,word,ball,球,ball,,illustrations/grade3-upper/199-ball.webp
+U6,My sweet home,我温馨的家,4,word,their,他们的,their,,illustrations/grade3-upper/200-their.webp
+U6,My sweet home,我温馨的家,5,word,apple,苹果,ap · ple,,illustrations/grade3-upper/201-apple.webp
+U6,My sweet home,我温馨的家,5,word,share,共用；分享,share,,illustrations/grade3-upper/202-share.webp
+U6,My sweet home,我温馨的家,5,word,put,放,put,,illustrations/grade3-upper/203-put.webp
+U6,My sweet home,我温馨的家,5,word,cooking,做饭,coo · king,,illustrations/grade3-upper/204-cooking.webp
+U6,My sweet home,我温馨的家,6,word,sun,太阳,sun,,illustrations/grade3-upper/205-sun.webp
+U6,My sweet home,我温馨的家,6,word,like,喜欢,like,,illustrations/grade3-upper/206-like.webp
+U6,My sweet home,我温馨的家,6,word,run,跑,run,,illustrations/grade3-upper/207-run.webp
+U6,My sweet home,我温馨的家,6,word,lucky,幸运的,luc · ky,,illustrations/grade3-upper/208-lucky.webp
+Welcome,Welcome to school,欢迎来到学校,1,sentence,Welcome to our school!,欢迎来到我们的学校！,,welcome,
+Welcome,Welcome to school,欢迎来到学校,1,sentence,"Hi, I am Sam.",嗨，我是萨姆。,,hi,
+Welcome,Welcome to school,欢迎来到学校,2,sentence,What is your name?,你叫什么名字？,,name,
+Welcome,Welcome to school,欢迎来到学校,2,sentence,"Hello, my name is Amy.",你好，我的名字叫埃米。,,hello,
+Welcome,Welcome to school,欢迎来到学校,3,sentence,Have a nice day!,祝你今天愉快！,,nice,
+Welcome,Welcome to school,欢迎来到学校,4,sentence,"Good morning, Ms Smart.",早上好，斯马特女士。,,morning,
+Welcome,Welcome to school,欢迎来到学校,5,sentence,Please stand up now.,现在请起立。,,stand up,
+Welcome,Welcome to school,欢迎来到学校,5,sentence,Please sit down and open your book.,请坐下并打开你的书。,,sit down,
+Welcome,Welcome to school,欢迎来到学校,6,sentence,Close your book and listen.,合上书，认真听。,,close,
+Welcome,Welcome to school,欢迎来到学校,6,sentence,Point and read the word.,指一指并读出这个词。,,read,
+U1,Let's be friends!,交朋友,1,sentence,Let's be good friends.,让我们成为好朋友吧。,,let's,
+U1,Let's be friends!,交朋友,1,sentence,Nice to meet you!,很高兴认识你！,,meet,
+U1,Let's be friends!,交朋友,2,sentence,We are happy to play.,我们玩得很开心。,,happy,
+U1,Let's be friends!,交朋友,3,sentence,She is nine years old.,她九岁了。,,nine,
+U1,Let's be friends!,交朋友,4,sentence,He is from China.,他来自中国。,,from,
+U1,Let's be friends!,交朋友,5,sentence,Can you help me?,你能帮帮我吗？,,help,
+U1,Let's be friends!,交朋友,5,sentence,"Here you are, thank you.",给你，谢谢你。,,here you are,
+U1,Let's be friends!,交朋友,6,sentence,Let's play together now.,我们现在一起玩吧。,,together,
+U1,Let's be friends!,交朋友,7,sentence,Let's sing a happy song.,让我们唱一首快乐的歌吧。,,song,
+U1,Let's be friends!,交朋友,8,sentence,Come and play with me.,来和我一起玩吧。,,with,
+U2,My school things,我的学习用品,1,sentence,Pack your school things now.,现在收拾好你的学习用品。,,pack,
+U2,My school things,我的学习用品,1,sentence,This is my new pen.,这是我的新钢笔。,,pen,
+U2,My school things,我的学习用品,1,sentence,My pencil is in the pencil case.,我的铅笔在笔袋里。,,pencil case,
+U2,My school things,我的学习用品,2,sentence,I have a long ruler.,我有一把长直尺。,,ruler,
+U2,My school things,我的学习用品,2,sentence,Is this your eraser?,这是你的橡皮吗？,,eraser,
+U2,My school things,我的学习用品,3,sentence,Put it in your schoolbag.,把它放进你的书包里。,,schoolbag,
+U2,My school things,我的学习用品,3,sentence,"No, it is not my bag.",不，它不是我的包。,,not,
+U2,My school things,我的学习用品,4,sentence,Can you find my ruler?,你能找到我的尺子吗？,,find,
+U2,My school things,我的学习用品,5,sentence,Take care of your school things.,照看好你的学习用品。,,take care of,
+U2,My school things,我的学习用品,6,sentence,Come back and look at this.,回来瞧瞧这个。,,look at,
+U3,It's a colourful world!,多彩的世界,1,sentence,It's a colourful world!,这是一个多彩的世界！,,colourful,
+U3,It's a colourful world!,多彩的世界,1,sentence,I have a red umbrella.,我有一把红色的雨伞。,,umbrella,
+U3,It's a colourful world!,多彩的世界,2,sentence,I like pink and green.,我喜欢粉红色和绿色。,,pink,
+U3,It's a colourful world!,多彩的世界,2,sentence,The yellow flower is nice.,这朵黄色的花很漂亮。,,yellow,
+U3,It's a colourful world!,多彩的世界,3,sentence,Look at the blue balloon.,看那个蓝色的气球。,,balloon,
+U3,It's a colourful world!,多彩的世界,3,sentence,I can see a rainbow.,我能看见一道彩虹。,,rainbow,
+U3,It's a colourful world!,多彩的世界,4,sentence,What colour do you want?,你想要什么颜色？,,colour,
+U3,It's a colourful world!,多彩的世界,5,sentence,The black hat is fun.,这顶黑色的帽子很有趣。,,black,
+U3,It's a colourful world!,多彩的世界,6,sentence,I see so many colours.,我看到这么多颜色。,,many,
+U3,It's a colourful world!,多彩的世界,6,sentence,Let's paint a picture today.,我们今天来画一幅画吧。,,paint,
+U4,Fun with numbers,有趣的数字,1,sentence,Let us count the birds.,让我们数一数这些鸟。,,count,
+U4,Fun with numbers,有趣的数字,1,sentence,How many birds can you see?,你能看见多少只鸟？,,bird,
+U4,Fun with numbers,有趣的数字,2,sentence,I have three red books.,我有三本红色的书。,,three,
+U4,Fun with numbers,有趣的数字,2,sentence,There are five blue balloons.,有五个蓝色的气球。,,five,
+U4,Fun with numbers,有趣的数字,3,sentence,I can count to twelve.,我能数到十二。,,twelve,
+U4,Fun with numbers,有趣的数字,4,sentence,Who can make a Chinese knot?,谁会做中国结？,,Chinese knot,
+U4,Fun with numbers,有趣的数字,4,sentence,This rope is very beautiful.,这根绳子非常漂亮。,,beautiful,
+U4,Fun with numbers,有趣的数字,5,sentence,Look at the baby bird.,看那只雏鸟。,,baby,
+U4,Fun with numbers,有趣的数字,6,sentence,The little bird is hungry.,这只小鸟饿了。,,hungry,
+U4,Fun with numbers,有趣的数字,7,sentence,Flowers are all around us.,我们四周到处都是花。,,all around,
+U5,We're family,我们是一家人,1,sentence,This is my happy family.,这是我幸福的一家人。,,family,
+U5,We're family,我们是一家人,1,sentence,My dad and mum love me.,我的爸爸和妈妈爱我。,,dad,
+U5,We're family,我们是一家人,1,sentence,I have a little sister.,我有一个小妹妹。,,sister,
+U5,We're family,我们是一家人,2,sentence,My grandpa tells a story.,我爷爷讲了一个故事。,,story,
+U5,We're family,我们是一家人,2,sentence,My grandma is very nice.,我奶奶非常好。,,grandma,
+U5,We're family,我们是一家人,3,sentence,My cap is on the box.,我的帽子在箱子上面。,,cap,
+U5,We're family,我们是一家人,3,sentence,"Don't worry, come on!",别担心，加油！,,come on,
+U5,We're family,我们是一家人,3,sentence,Look at our family photo.,看我们的全家福照片。,,photo,
+U5,We're family,我们是一家人,4,sentence,Where is my little dog?,我的小狗在哪里？,,where,
+U5,We're family,我们是一家人,4,sentence,I love my mummy and daddy.,我爱我的妈妈和爸爸。,,love,
+U6,My sweet home,我温馨的家,1,sentence,Welcome to my sweet home.,欢迎来到我温馨的家。,,home,
+U6,My sweet home,我温馨的家,1,sentence,We play games in the living room.,我们在客厅玩游戏。,,living room,
+U6,My sweet home,我温馨的家,2,sentence,My bed is in the bedroom.,我的床在卧室里。,,bedroom,
+U6,My sweet home,我温馨的家,2,sentence,Mum is cooking in the kitchen.,妈妈正在厨房做饭。,,kitchen,
+U6,My sweet home,我温馨的家,2,sentence,Please open the door.,请把门打开。,,door,
+U6,My sweet home,我温馨的家,3,sentence,The toy is under the chair.,玩具在椅子下面。,,under,
+U6,My sweet home,我温馨的家,4,sentence,The cat is on the table.,猫在桌子上。,,table,
+U6,My sweet home,我温馨的家,4,sentence,That is their new ball.,那是他们的新球。,,ball,
+U6,My sweet home,我温馨的家,5,sentence,We share a big red apple.,我们分享一个大红苹果。,,share,
+U6,My sweet home,我温馨的家,6,sentence,I like to run in the sun.,我喜欢在阳光下奔跑。,,sun,

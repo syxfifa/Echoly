@@ -335,6 +335,13 @@ export async function checkClassroom() {
       assert.notDeepEqual(bytes, g4BreakBytes, `${bid} break-phonics-1.mp3 must not bleed from grade4-upper`);
       assert.equal((await fetch(`${origin}/pronunciation/${bid}/break-syllables-1.mp3`)).status, 200);
     }
+    const g3uIllust = await fetch(`${origin}/illustrations/grade3-upper/001-welcome.webp`);
+    assert.equal(g3uIllust.status, 200);
+    assert.equal(g3uIllust.headers.get('content-type'), 'image/webp');
+    assert.ok((await g3uIllust.arrayBuffer()).byteLength > 256);
+    assert.equal((await fetch(`${origin}/illustrations/grade6-upper/001-save.webp`)).status, 200);
+    assert.equal((await fetch(`${origin}/illustrations/../books.js`)).status, 404);
+    assert.equal((await fetch(`${origin}/illustrations/grade3-upper/nonexistent.webp`)).status, 404);
     assert.equal((await fetch(`${origin}/pronunciation/grade6-lower/break-phonics-1.mp3`)).status, 404);
     assert.equal((await fetch(`${origin}/pronunciation/grade3-upper/slow-run-fast-7a58d7.mp3`)).status, 404);
     assert.equal((await fetch(`${origin}/pronunciation/grade3-upper/point-sound-77.mp3`)).status, 200);

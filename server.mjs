@@ -55,6 +55,7 @@ const fileTypes = {
   '.js': 'text/javascript; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.webp': 'image/webp',
   '.webmanifest': 'application/manifest+json',
 };
 const files = new Set([
@@ -108,6 +109,24 @@ function servePronunciation(request, response, rawPath) {
   headers['Content-Length'] = end - start + 1;
   response.writeHead(request.headers.range ? 206 : 200, headers);
   response.end(request.method === 'HEAD' ? undefined : packEntry.pack.subarray(offset + start, offset + end + 1));
+}
+
+async function serveIllustration(request, response, rawPath) {
+  if (!['GET', 'HEAD'].includes(request.method) || !/^[a-z0-9-]+\/[a-z0-9-]+\.webp$/.test(rawPath)) {
+    throw new RequestError(404, '找不到请求的配图。');
+  }
+  try {
+    const contents = await readFile(new URL(`data/illustrations/${rawPath}`, import.meta.url));
+    response.writeHead(200, {
+      'Content-Type': 'image/webp',
+      'Content-Length': contents.length,
+      'Cache-Control': 'public, max-age=86400',
+    });
+    response.end(request.method === 'HEAD' ? undefined : contents);
+  } catch (error) {
+    if (error?.code === 'ENOENT') throw new RequestError(404, '找不到请求的配图。');
+    throw error;
+  }
 }
 const kinds = new Set(['learn', 'review', 'spelling', 'sentence', 'attempt-spelling', 'attempt-sentence', 'assignment']);
 for (const mode of Object.keys(quizModes)) {
@@ -755,6 +774,7 @@ export async function createApp({ teachers = {}, dataPath, tls, secureCookies = 
       if (path === '/healthz' && request.method === 'GET') return json(response, 200, { status: 'ok', version });
       if (path.startsWith('/api/')) return await api(request, response, path);
       if (path.startsWith('/pronunciation/')) return servePronunciation(request, response, path.slice('/pronunciation/'.length));
+  if (path.startsWith('/illustrations/')) return await serveIllustration(request, response, path.slice('/illustrations/'.length));
       const file = path === '/' ? 'index.html' : path.slice(1);
       if (!files.has(file) || !['HEAD', 'GET'].includes(request.method)) throw new RequestError(404, '找不到请求的页面。');
       const contents = await readFile(new URL(file, import.meta.url));

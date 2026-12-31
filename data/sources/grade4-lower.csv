@@ -1,172 +1,172 @@
-unit,unitTitle,unitTitleZh,day,kind,english,chinese,syllables,keyword
-U1,Unit 1,职业与工作,1,word,doctor,医生，大夫,doc · tor,
-U1,Unit 1,职业与工作,1,word,fireman,消防队员,fire · man,
-U1,Unit 1,职业与工作,1,word,farmer,农民；农场主；养殖场主,far · mer,
-U1,Unit 1,职业与工作,1,word,cook,厨师，炊事员,cook,
-U1,Unit 1,职业与工作,1,word,police,警察,po · lice,
-U1,Unit 1,职业与工作,2,phrase,police officer,警察，警官,po · lice-of · fi · cer,
-U1,Unit 1,职业与工作,2,word,station,所；站；台；局,sta · tion,
-U1,Unit 1,职业与工作,2,phrase,police station,警察（分）局，派出所,po · lice-sta · tion,
-U1,Unit 1,职业与工作,2,word,often,经常，时常，多次,of · ten,
-U1,Unit 1,职业与工作,2,word,field,田地，田野,field,
-U1,Unit 1,职业与工作,3,word,painter,画家,pain · ter,
-U1,Unit 1,职业与工作,3,word,use,用，使用,use,
-U1,Unit 1,职业与工作,3,word,brush,刷子；毛刷,brush,
-U1,Unit 1,职业与工作,3,word,scientist,科学家,sci · en · tist,
-U1,Unit 1,职业与工作,3,word,writer,作家；作者,wri · ter,
-U1,Unit 1,职业与工作,4,word,worker,工人,wor · ker,
-U1,Unit 1,职业与工作,4,word,aunt,姑母；姨母,aunt,
-U1,Unit 1,职业与工作,4,word,night,夜晚，夜间,night,
-U1,Unit 1,职业与工作,4,word,owl,猫头鹰,owl,
-U1,Unit 1,职业与工作,4,phrase,night owl,夜猫子，喜欢熬夜的人,night-owl,
-U1,Unit 1,职业与工作,5,word,driver,司机，驾驶员,dri · ver,
-U1,Unit 1,职业与工作,5,word,taxi,出租车，计程车,ta · xi,
-U1,Unit 1,职业与工作,5,word,safe,安全的，没有危险的,safe,
-U1,Unit 1,职业与工作,5,word,nurse,护士,nurse,
-U1,Unit 1,职业与工作,5,word,light,照亮,light,
-U1,Unit 1,职业与工作,6,word,uncle,叔叔，伯伯,un · cle,
-U1,Unit 1,职业与工作,6,word,bake,烘，烤，焙,bake,
-U1,Unit 1,职业与工作,6,word,bee,蜜蜂,bee,
-U1,Unit 1,职业与工作,6,word,same,相同的，完全相同的，一模一样的,same,
-U1,Unit 1,职业与工作,7,word,sound,声，声音,sound,
-U1,Unit 1,职业与工作,7,word,postman,邮递员,post · man,
-U1,Unit 1,职业与工作,7,word,life,生活,life,
-U1,Unit 1,职业与工作,7,word,mountain,高山,moun · tain,
-U2,Unit 2,情绪与感受,1,word,laugh,发出笑声，（大）笑,laugh,
-U2,Unit 2,情绪与感受,1,word,sad,不愉快的，伤心的，难过的,sad,
-U2,Unit 2,情绪与感受,1,word,scared,害怕的，恐惧的；紧张的,scared,
-U2,Unit 2,情绪与感受,1,word,angry,发怒的，生气的，气愤的,an · gry,
-U2,Unit 2,情绪与感受,1,word,excited,兴奋的，激动的,ex · ci · ted,
-U2,Unit 2,情绪与感受,2,word,opera,歌剧,o · pe · ra,
-U2,Unit 2,情绪与感受,2,word,next,（时间）紧接着的；下次的,next,
-U2,Unit 2,情绪与感受,2,word,cough,咳嗽，咳,cough,
-U2,Unit 2,情绪与感受,2,word,better,（健康状况）好转的；（疼痛、伤势等）减轻的,bet · ter,
-U2,Unit 2,情绪与感受,2,word,gift,礼物,gift,
-U2,Unit 2,情绪与感受,3,word,model,（尤指可拼装的）模型,mo · del,
-U2,Unit 2,情绪与感受,3,word,shout,大声说，喊叫，呼喊,shout,
-U2,Unit 2,情绪与感受,3,word,should,应当，应该,should,
-U2,Unit 2,情绪与感受,3,word,feeling,感觉，感触,fee · ling,
-U2,Unit 2,情绪与感受,4,word,huge,巨大的,huge,
-U2,Unit 2,情绪与感受,4,word,worried,担心的，焦虑的,wor · ried,
-U2,Unit 2,情绪与感受,4,word,street,大街，街道,street,
-U2,Unit 2,情绪与感受,4,word,hit,撞击，碰撞,hit,
-U3,Unit 3,才艺与表演,1,word,talent,天资，天赋，才能,ta · lent,
-U3,Unit 3,才艺与表演,1,word,act,演出；扮演,act,
-U3,Unit 3,才艺与表演,1,word,magic,魔术，戏法,ma · gic,
-U3,Unit 3,才艺与表演,1,word,shine,表现突出，出众,shine,
-U3,Unit 3,才艺与表演,1,word,puzzle,拼图游戏,puz · zle,
-U3,Unit 3,才艺与表演,2,word,dancer,舞蹈演员,dan · cer,
-U3,Unit 3,才艺与表演,2,word,win,获胜，赢,win,
-U3,Unit 3,才艺与表演,2,word,just,就，只是,just,
-U3,Unit 3,才艺与表演,2,word,boy,男孩；儿子,boy,
-U3,Unit 3,才艺与表演,2,word,slowly,缓慢地，慢慢地,slow · ly,
-U4,Unit 4,植物与生长,1,word,seed,种子，籽,seed,
-U4,Unit 4,植物与生长,1,word,earth,泥土，土壤,earth,
-U4,Unit 4,植物与生长,1,word,root,根,root,
-U4,Unit 4,植物与生长,1,word,stem,（植物的）茎，梗，柄,stem,
-U4,Unit 4,植物与生长,1,word,thin,细的,thin,
-U4,Unit 4,植物与生长,2,word,leaf,叶，叶子,leaf,
-U4,Unit 4,植物与生长,2,word,dig,挖，掘,dig,
-U4,Unit 4,植物与生长,2,word,sunflower,向日葵,sun · flo · wer,
-U4,Unit 4,植物与生长,2,word,plant,种植，栽种；播（种）,plant,
-U4,Unit 4,植物与生长,2,word,dream,梦想，愿望，理想,dream,
-U4,Unit 4,植物与生长,3,word,sleep,睡，睡觉,sleep,
-U4,Unit 4,植物与生长,3,word,will,将，会，要,will,
-U4,Unit 4,植物与生长,3,word,true,真的，真实的,true,
-U4,Unit 4,植物与生长,3,phrase,come true,实现,come-true,
-U4,Unit 4,植物与生长,3,word,paper,纸,pa · per,
-U5,Unit 5,戏剧与文化,1,word,drama,戏剧,dra · ma,
-U5,Unit 5,戏剧与文化,1,word,trip,旅游；旅行，出行,trip,
-U5,Unit 5,戏剧与文化,1,word,fair,集市；义卖会；户外游艺会,fair,
-U5,Unit 5,戏剧与文化,1,word,festival,节，节庆，汇演,fes · ti · val,
-U5,Unit 5,戏剧与文化,1,word,horn,角,horn,
-U5,Unit 5,戏剧与文化,2,word,dot,点，小圆点,dot,
-U5,Unit 5,戏剧与文化,2,word,raindrop,雨点，雨滴,rain · drop,
-U5,Unit 5,戏剧与文化,2,word,more,更多的,more,
-U5,Unit 5,戏剧与文化,2,word,special,特殊的，特别的,spe · cial,
-U5,Unit 5,戏剧与文化,2,word,keeper,看守人，保管人,kee · per,
-U5,Unit 5,戏剧与文化,3,word,hey,嘿，喂,hey,
-U5,Unit 5,戏剧与文化,3,word,lovely,美好的；令人愉快的；可爱的,love · ly,
-U5,Unit 5,戏剧与文化,3,word,student,学生,stu · dent,
-U5,Unit 5,戏剧与文化,3,word,culture,文化,cul · ture,
-U5,Unit 5,戏剧与文化,3,word,hour,小时,hour,
-U5,Unit 5,戏剧与文化,4,word,note,笔记，记录,note,
-U5,Unit 5,戏剧与文化,4,word,vote,选票,vote,
-U5,Unit 5,戏剧与文化,4,word,design,设计,de · sign,
-U5,Unit 5,戏剧与文化,4,word,hometown,家乡，故乡,home · town,
-U6,Unit 6,服装与穿搭,1,word,T-shirt,T恤（衫）,T-shirt,
-U6,Unit 6,服装与穿搭,1,word,skirt,半身裙，裙子,skirt,
-U6,Unit 6,服装与穿搭,1,word,shorts,短裤,shorts,
-U6,Unit 6,服装与穿搭,1,word,shirt,衬衫,shirt,
-U6,Unit 6,服装与穿搭,2,word,trousers,裤子,trou · sers,
-U6,Unit 6,服装与穿搭,2,word,scarf,围巾,scarf,
-U6,Unit 6,服装与穿搭,2,word,sweater,毛线衣，羊毛衫，针织衫,swea · ter,
-U6,Unit 6,服装与穿搭,2,word,dress,连衣裙,dress,
-U6,Unit 6,服装与穿搭,3,word,party,聚会，宴会,par · ty,
-U6,Unit 6,服装与穿搭,3,word,dressmaker,裁缝,dress · ma · ker,
-U6,Unit 6,服装与穿搭,3,word,wrong,不正确的，错误的,wrong,
-U6,Unit 6,服装与穿搭,3,word,clever,聪明的,cle · ver,
-U6,Unit 6,服装与穿搭,4,word,whale,鲸,whale,
-U6,Unit 6,服装与穿搭,4,word,Mr,先生,Mr,
-U6,Unit 6,服装与穿搭,4,word,uniform,制服,u · ni · form,
-U6,Unit 6,服装与穿搭,4,word,robe,长袍,robe,
-U1,Unit 1,职业与工作,1,sentence,My uncle is a good doctor.,我叔叔是一名好医生。,,doctor
-U1,Unit 1,职业与工作,1,sentence,The fireman is very brave.,消防队员非常勇敢。,,fireman
-U1,Unit 1,职业与工作,2,sentence,The farmer works in the field.,农民在田地里干活。,,farmer
-U1,Unit 1,职业与工作,2,sentence,My dad is a great cook.,我爸爸是一位很棒的厨师。,,cook
-U1,Unit 1,职业与工作,3,sentence,The police officer helps people.,警察帮助人们。,,police officer
-U1,Unit 1,职业与工作,4,sentence,That is the police station.,那是警察局。,,police station
-U1,Unit 1,职业与工作,5,sentence,The painter uses a new brush.,画家用一支新画笔。,,brush
-U1,Unit 1,职业与工作,6,sentence,She wants to be a scientist.,她想成为一名科学家。,,scientist
-U1,Unit 1,职业与工作,6,sentence,He often works very hard.,他经常工作非常努力。,,often
-U1,Unit 1,职业与工作,7,sentence,Every job is very useful.,每份工作都很有用。,,painter
-U2,Unit 2,情绪与感受,1,sentence,Do not be sad today.,今天不要难过。,,sad
-U2,Unit 2,情绪与感受,1,sentence,We laugh and play together.,我们一起大笑、一起玩耍。,,laugh
-U2,Unit 2,情绪与感受,2,sentence,The boy is scared of dogs.,这个男孩害怕狗。,,scared
-U2,Unit 2,情绪与感受,2,sentence,Do not shout when you are angry.,生气时不要大喊大叫。,,angry
-U2,Unit 2,情绪与感受,3,sentence,I am excited about the gift.,我对这份礼物很兴奋。,,excited
-U2,Unit 2,情绪与感受,3,sentence,He makes a nice plane model.,他做了一个漂亮的飞机模型。,,model
-U2,Unit 2,情绪与感受,3,sentence,I feel much better today.,我今天感觉好多了。,,better
-U2,Unit 2,情绪与感受,4,sentence,You should share your feelings.,你应该分享你的感受。,,feeling
-U2,Unit 2,情绪与感受,4,sentence,We will watch an opera next.,我们接下来要看一场歌剧。,,opera
-U2,Unit 2,情绪与感受,4,sentence,Drink warm water for a cough.,咳嗽时喝点温水。,,cough
-U3,Unit 3,才艺与表演,1,sentence,Everyone has a special talent.,每个人都有特别的才艺。,,talent
-U3,Unit 3,才艺与表演,1,sentence,She is a great young dancer.,她是一名很棒的年轻舞者。,,dancer
-U3,Unit 3,才艺与表演,1,sentence,The boy can do magic tricks.,这个男孩会变魔术。,,magic
-U3,Unit 3,才艺与表演,1,sentence,He can act very well.,他表演得非常好。,,act
-U3,Unit 3,才艺与表演,1,sentence,Stars shine in the night sky.,星星在夜空中闪耀。,,shine
-U3,Unit 3,才艺与表演,2,sentence,I like to solve this puzzle.,我喜欢解这个谜题。,,puzzle
-U3,Unit 3,才艺与表演,2,sentence,Work hard and you will win.,努力就会获胜。,,win
-U3,Unit 3,才艺与表演,2,sentence,Walk slowly on the wet floor.,在湿滑的地面上慢慢走。,,slowly
-U3,Unit 3,才艺与表演,2,sentence,Just try your best on stage.,在舞台上只要尽最大努力。,,just
-U3,Unit 3,才艺与表演,2,sentence,The boy shines in the show.,这个男孩在演出中大放异彩。,,boy
-U4,Unit 4,植物与生长,1,sentence,Put the seed in the earth.,把种子埋进泥土里。,,seed
-U4,Unit 4,植物与生长,1,sentence,Dig a small hole for the plant.,为植物挖一个小坑。,,dig
-U4,Unit 4,植物与生长,2,sentence,The root grows under the earth.,根在泥土下面生长。,,root
-U4,Unit 4,植物与生长,2,sentence,This plant has a thin stem.,这株植物有细细的茎。,,stem
-U4,Unit 4,植物与生长,2,sentence,Look at the big green leaf.,看那片绿色的大叶子。,,leaf
-U4,Unit 4,植物与生长,2,sentence,The yellow sunflower faces the sun.,黄色的向日葵面向太阳。,,sunflower
-U4,Unit 4,植物与生长,3,sentence,Water the plant every day.,每天给植物浇水。,,plant
-U4,Unit 4,植物与生长,3,sentence,I have a sweet dream tonight.,我今晚做了一个美梦。,,dream
-U4,Unit 4,植物与生长,3,sentence,Go to sleep early at night.,晚上早点睡觉。,,sleep
-U4,Unit 4,植物与生长,3,sentence,Your dream will come true.,你的梦想将会实现。,,come true
-U5,Unit 5,戏剧与文化,1,sentence,We have a school drama show.,我们有一场校园戏剧演出。,,drama
-U5,Unit 5,戏剧与文化,1,sentence,We go on a fun trip.,我们去进行一次有趣的旅行。,,trip
-U5,Unit 5,戏剧与文化,2,sentence,There is a book fair today.,今天有一场图书集市。,,fair
-U5,Unit 5,戏剧与文化,2,sentence,We love the spring art festival.,我们喜欢春季艺术节。,,festival
-U5,Unit 5,戏剧与文化,2,sentence,Look at the tiny raindrop.,看那颗小小的雨滴。,,raindrop
-U5,Unit 5,戏剧与文化,3,sentence,This is a special culture day.,这是一个特别的文化日。,,culture
-U5,Unit 5,戏剧与文化,3,sentence,The zoo keeper is very kind.,动物园饲养员非常友善。,,keeper
-U5,Unit 5,戏剧与文化,3,sentence,Every student makes a lovely card.,每位学生都做了一张可爱的卡片。,,student
-U5,Unit 5,戏剧与文化,4,sentence,We want to learn more stories.,我们想了解更多故事。,,more
-U5,Unit 5,戏剧与文化,4,sentence,"Hey, look at this lovely horn.",嘿，看这个可爱的角。,,lovely
-U6,Unit 6,服装与穿搭,1,sentence,I wear a white T-shirt today.,我今天穿一件白色T恤衫。,,T-shirt
-U6,Unit 6,服装与穿搭,1,sentence,She likes her pink skirt.,她喜欢她的粉色短裙。,,skirt
-U6,Unit 6,服装与穿搭,2,sentence,He wears blue shorts in summer.,他夏天穿蓝色短裤。,,shorts
-U6,Unit 6,服装与穿搭,2,sentence,My dad wears a clean shirt.,我爸爸穿着一件干净的衬衫。,,shirt
-U6,Unit 6,服装与穿搭,2,sentence,These black trousers are new.,这条黑色长裤是新的。,,trousers
-U6,Unit 6,服装与穿搭,3,sentence,Wear a warm scarf in winter.,冬天戴一条暖和的围巾。,,scarf
-U6,Unit 6,服装与穿搭,3,sentence,This red sweater is very soft.,这件红色毛衣很柔软。,,sweater
-U6,Unit 6,服装与穿搭,3,sentence,She wears a pretty party dress.,她穿着一条漂亮的派对连衣裙。,,dress
-U6,Unit 6,服装与穿搭,4,sentence,The clever dressmaker makes nice clothes.,聪明的裁缝做了漂亮的衣服。,,dressmaker
-U6,Unit 6,服装与穿搭,4,sentence,Mr Li draws a big whale.,李先生画了一头大鲸鱼。,,whale
+unit,unitTitle,unitTitleZh,day,kind,english,chinese,syllables,keyword,illustration
+U1,Unit 1,职业与工作,1,word,doctor,医生，大夫,doc · tor,,illustrations/grade4-lower/001-doctor.webp
+U1,Unit 1,职业与工作,1,word,fireman,消防队员,fire · man,,illustrations/grade4-lower/002-fireman.webp
+U1,Unit 1,职业与工作,1,word,farmer,农民；农场主；养殖场主,far · mer,,illustrations/grade4-lower/003-farmer.webp
+U1,Unit 1,职业与工作,1,word,cook,厨师，炊事员,cook,,illustrations/grade4-lower/004-cook.webp
+U1,Unit 1,职业与工作,1,word,police,警察,po · lice,,illustrations/grade4-lower/005-police.webp
+U1,Unit 1,职业与工作,2,phrase,police officer,警察，警官,po · lice-of · fi · cer,,illustrations/grade4-lower/006-police-officer.webp
+U1,Unit 1,职业与工作,2,word,station,所；站；台；局,sta · tion,,illustrations/grade4-lower/007-station.webp
+U1,Unit 1,职业与工作,2,phrase,police station,警察（分）局，派出所,po · lice-sta · tion,,illustrations/grade4-lower/008-police-station.webp
+U1,Unit 1,职业与工作,2,word,often,经常，时常，多次,of · ten,,illustrations/grade4-lower/009-often.webp
+U1,Unit 1,职业与工作,2,word,field,田地，田野,field,,illustrations/grade4-lower/010-field.webp
+U1,Unit 1,职业与工作,3,word,painter,画家,pain · ter,,illustrations/grade4-lower/011-painter.webp
+U1,Unit 1,职业与工作,3,word,use,用，使用,use,,illustrations/grade4-lower/012-use.webp
+U1,Unit 1,职业与工作,3,word,brush,刷子；毛刷,brush,,illustrations/grade4-lower/013-brush.webp
+U1,Unit 1,职业与工作,3,word,scientist,科学家,sci · en · tist,,illustrations/grade4-lower/014-scientist.webp
+U1,Unit 1,职业与工作,3,word,writer,作家；作者,wri · ter,,illustrations/grade4-lower/015-writer.webp
+U1,Unit 1,职业与工作,4,word,worker,工人,wor · ker,,illustrations/grade4-lower/016-worker.webp
+U1,Unit 1,职业与工作,4,word,aunt,姑母；姨母,aunt,,illustrations/grade4-lower/017-aunt.webp
+U1,Unit 1,职业与工作,4,word,night,夜晚，夜间,night,,illustrations/grade4-lower/018-night.webp
+U1,Unit 1,职业与工作,4,word,owl,猫头鹰,owl,,illustrations/grade4-lower/019-owl.webp
+U1,Unit 1,职业与工作,4,phrase,night owl,夜猫子，喜欢熬夜的人,night-owl,,illustrations/grade4-lower/020-night-owl.webp
+U1,Unit 1,职业与工作,5,word,driver,司机，驾驶员,dri · ver,,illustrations/grade4-lower/021-driver.webp
+U1,Unit 1,职业与工作,5,word,taxi,出租车，计程车,ta · xi,,illustrations/grade4-lower/022-taxi.webp
+U1,Unit 1,职业与工作,5,word,safe,安全的，没有危险的,safe,,illustrations/grade4-lower/023-safe.webp
+U1,Unit 1,职业与工作,5,word,nurse,护士,nurse,,illustrations/grade4-lower/024-nurse.webp
+U1,Unit 1,职业与工作,5,word,light,照亮,light,,illustrations/grade4-lower/025-light.webp
+U1,Unit 1,职业与工作,6,word,uncle,叔叔，伯伯,un · cle,,illustrations/grade4-lower/026-uncle.webp
+U1,Unit 1,职业与工作,6,word,bake,烘，烤，焙,bake,,illustrations/grade4-lower/027-bake.webp
+U1,Unit 1,职业与工作,6,word,bee,蜜蜂,bee,,illustrations/grade4-lower/028-bee.webp
+U1,Unit 1,职业与工作,6,word,same,相同的，完全相同的，一模一样的,same,,illustrations/grade4-lower/029-same.webp
+U1,Unit 1,职业与工作,7,word,sound,声，声音,sound,,illustrations/grade4-lower/030-sound.webp
+U1,Unit 1,职业与工作,7,word,postman,邮递员,post · man,,illustrations/grade4-lower/031-postman.webp
+U1,Unit 1,职业与工作,7,word,life,生活,life,,illustrations/grade4-lower/032-life.webp
+U1,Unit 1,职业与工作,7,word,mountain,高山,moun · tain,,illustrations/grade4-lower/033-mountain.webp
+U2,Unit 2,情绪与感受,1,word,laugh,发出笑声，（大）笑,laugh,,illustrations/grade4-lower/034-laugh.webp
+U2,Unit 2,情绪与感受,1,word,sad,不愉快的，伤心的，难过的,sad,,illustrations/grade4-lower/035-sad.webp
+U2,Unit 2,情绪与感受,1,word,scared,害怕的，恐惧的；紧张的,scared,,illustrations/grade4-lower/036-scared.webp
+U2,Unit 2,情绪与感受,1,word,angry,发怒的，生气的，气愤的,an · gry,,illustrations/grade4-lower/037-angry.webp
+U2,Unit 2,情绪与感受,1,word,excited,兴奋的，激动的,ex · ci · ted,,illustrations/grade4-lower/038-excited.webp
+U2,Unit 2,情绪与感受,2,word,opera,歌剧,o · pe · ra,,illustrations/grade4-lower/039-opera.webp
+U2,Unit 2,情绪与感受,2,word,next,（时间）紧接着的；下次的,next,,illustrations/grade4-lower/040-next.webp
+U2,Unit 2,情绪与感受,2,word,cough,咳嗽，咳,cough,,illustrations/grade4-lower/041-cough.webp
+U2,Unit 2,情绪与感受,2,word,better,（健康状况）好转的；（疼痛、伤势等）减轻的,bet · ter,,illustrations/grade4-lower/042-better.webp
+U2,Unit 2,情绪与感受,2,word,gift,礼物,gift,,illustrations/grade4-lower/043-gift.webp
+U2,Unit 2,情绪与感受,3,word,model,（尤指可拼装的）模型,mo · del,,illustrations/grade4-lower/044-model.webp
+U2,Unit 2,情绪与感受,3,word,shout,大声说，喊叫，呼喊,shout,,illustrations/grade4-lower/045-shout.webp
+U2,Unit 2,情绪与感受,3,word,should,应当，应该,should,,illustrations/grade4-lower/046-should.webp
+U2,Unit 2,情绪与感受,3,word,feeling,感觉，感触,fee · ling,,illustrations/grade4-lower/047-feeling.webp
+U2,Unit 2,情绪与感受,4,word,huge,巨大的,huge,,illustrations/grade4-lower/048-huge.webp
+U2,Unit 2,情绪与感受,4,word,worried,担心的，焦虑的,wor · ried,,illustrations/grade4-lower/049-worried.webp
+U2,Unit 2,情绪与感受,4,word,street,大街，街道,street,,illustrations/grade4-lower/050-street.webp
+U2,Unit 2,情绪与感受,4,word,hit,撞击，碰撞,hit,,illustrations/grade4-lower/051-hit.webp
+U3,Unit 3,才艺与表演,1,word,talent,天资，天赋，才能,ta · lent,,illustrations/grade4-lower/052-talent.webp
+U3,Unit 3,才艺与表演,1,word,act,演出；扮演,act,,illustrations/grade4-lower/053-act.webp
+U3,Unit 3,才艺与表演,1,word,magic,魔术，戏法,ma · gic,,illustrations/grade4-lower/054-magic.webp
+U3,Unit 3,才艺与表演,1,word,shine,表现突出，出众,shine,,illustrations/grade4-lower/055-shine.webp
+U3,Unit 3,才艺与表演,1,word,puzzle,拼图游戏,puz · zle,,illustrations/grade4-lower/056-puzzle.webp
+U3,Unit 3,才艺与表演,2,word,dancer,舞蹈演员,dan · cer,,illustrations/grade4-lower/057-dancer.webp
+U3,Unit 3,才艺与表演,2,word,win,获胜，赢,win,,illustrations/grade4-lower/058-win.webp
+U3,Unit 3,才艺与表演,2,word,just,就，只是,just,,illustrations/grade4-lower/059-just.webp
+U3,Unit 3,才艺与表演,2,word,boy,男孩；儿子,boy,,illustrations/grade4-lower/060-boy.webp
+U3,Unit 3,才艺与表演,2,word,slowly,缓慢地，慢慢地,slow · ly,,illustrations/grade4-lower/061-slowly.webp
+U4,Unit 4,植物与生长,1,word,seed,种子，籽,seed,,illustrations/grade4-lower/062-seed.webp
+U4,Unit 4,植物与生长,1,word,earth,泥土，土壤,earth,,illustrations/grade4-lower/063-earth.webp
+U4,Unit 4,植物与生长,1,word,root,根,root,,illustrations/grade4-lower/064-root.webp
+U4,Unit 4,植物与生长,1,word,stem,（植物的）茎，梗，柄,stem,,illustrations/grade4-lower/065-stem.webp
+U4,Unit 4,植物与生长,1,word,thin,细的,thin,,illustrations/grade4-lower/066-thin.webp
+U4,Unit 4,植物与生长,2,word,leaf,叶，叶子,leaf,,illustrations/grade4-lower/067-leaf.webp
+U4,Unit 4,植物与生长,2,word,dig,挖，掘,dig,,illustrations/grade4-lower/068-dig.webp
+U4,Unit 4,植物与生长,2,word,sunflower,向日葵,sun · flo · wer,,illustrations/grade4-lower/069-sunflower.webp
+U4,Unit 4,植物与生长,2,word,plant,种植，栽种；播（种）,plant,,illustrations/grade4-lower/070-plant.webp
+U4,Unit 4,植物与生长,2,word,dream,梦想，愿望，理想,dream,,illustrations/grade4-lower/071-dream.webp
+U4,Unit 4,植物与生长,3,word,sleep,睡，睡觉,sleep,,illustrations/grade4-lower/072-sleep.webp
+U4,Unit 4,植物与生长,3,word,will,将，会，要,will,,illustrations/grade4-lower/073-will.webp
+U4,Unit 4,植物与生长,3,word,true,真的，真实的,true,,illustrations/grade4-lower/074-true.webp
+U4,Unit 4,植物与生长,3,phrase,come true,实现,come-true,,illustrations/grade4-lower/075-come-true.webp
+U4,Unit 4,植物与生长,3,word,paper,纸,pa · per,,illustrations/grade4-lower/076-paper.webp
+U5,Unit 5,戏剧与文化,1,word,drama,戏剧,dra · ma,,illustrations/grade4-lower/077-drama.webp
+U5,Unit 5,戏剧与文化,1,word,trip,旅游；旅行，出行,trip,,illustrations/grade4-lower/078-trip.webp
+U5,Unit 5,戏剧与文化,1,word,fair,集市；义卖会；户外游艺会,fair,,illustrations/grade4-lower/079-fair.webp
+U5,Unit 5,戏剧与文化,1,word,festival,节，节庆，汇演,fes · ti · val,,illustrations/grade4-lower/080-festival.webp
+U5,Unit 5,戏剧与文化,1,word,horn,角,horn,,illustrations/grade4-lower/081-horn.webp
+U5,Unit 5,戏剧与文化,2,word,dot,点，小圆点,dot,,illustrations/grade4-lower/082-dot.webp
+U5,Unit 5,戏剧与文化,2,word,raindrop,雨点，雨滴,rain · drop,,illustrations/grade4-lower/083-raindrop.webp
+U5,Unit 5,戏剧与文化,2,word,more,更多的,more,,illustrations/grade4-lower/084-more.webp
+U5,Unit 5,戏剧与文化,2,word,special,特殊的，特别的,spe · cial,,illustrations/grade4-lower/085-special.webp
+U5,Unit 5,戏剧与文化,2,word,keeper,看守人，保管人,kee · per,,illustrations/grade4-lower/086-keeper.webp
+U5,Unit 5,戏剧与文化,3,word,hey,嘿，喂,hey,,illustrations/grade4-lower/087-hey.webp
+U5,Unit 5,戏剧与文化,3,word,lovely,美好的；令人愉快的；可爱的,love · ly,,illustrations/grade4-lower/088-lovely.webp
+U5,Unit 5,戏剧与文化,3,word,student,学生,stu · dent,,illustrations/grade4-lower/089-student.webp
+U5,Unit 5,戏剧与文化,3,word,culture,文化,cul · ture,,illustrations/grade4-lower/090-culture.webp
+U5,Unit 5,戏剧与文化,3,word,hour,小时,hour,,illustrations/grade4-lower/091-hour.webp
+U5,Unit 5,戏剧与文化,4,word,note,笔记，记录,note,,illustrations/grade4-lower/092-note.webp
+U5,Unit 5,戏剧与文化,4,word,vote,选票,vote,,illustrations/grade4-lower/093-vote.webp
+U5,Unit 5,戏剧与文化,4,word,design,设计,de · sign,,illustrations/grade4-lower/094-design.webp
+U5,Unit 5,戏剧与文化,4,word,hometown,家乡，故乡,home · town,,illustrations/grade4-lower/095-hometown.webp
+U6,Unit 6,服装与穿搭,1,word,T-shirt,T恤（衫）,T-shirt,,illustrations/grade4-lower/096-t-shirt.webp
+U6,Unit 6,服装与穿搭,1,word,skirt,半身裙，裙子,skirt,,illustrations/grade4-lower/097-skirt.webp
+U6,Unit 6,服装与穿搭,1,word,shorts,短裤,shorts,,illustrations/grade4-lower/098-shorts.webp
+U6,Unit 6,服装与穿搭,1,word,shirt,衬衫,shirt,,illustrations/grade4-lower/099-shirt.webp
+U6,Unit 6,服装与穿搭,2,word,trousers,裤子,trou · sers,,illustrations/grade4-lower/100-trousers.webp
+U6,Unit 6,服装与穿搭,2,word,scarf,围巾,scarf,,illustrations/grade4-lower/101-scarf.webp
+U6,Unit 6,服装与穿搭,2,word,sweater,毛线衣，羊毛衫，针织衫,swea · ter,,illustrations/grade4-lower/102-sweater.webp
+U6,Unit 6,服装与穿搭,2,word,dress,连衣裙,dress,,illustrations/grade4-lower/103-dress.webp
+U6,Unit 6,服装与穿搭,3,word,party,聚会，宴会,par · ty,,illustrations/grade4-lower/104-party.webp
+U6,Unit 6,服装与穿搭,3,word,dressmaker,裁缝,dress · ma · ker,,illustrations/grade4-lower/105-dressmaker.webp
+U6,Unit 6,服装与穿搭,3,word,wrong,不正确的，错误的,wrong,,illustrations/grade4-lower/106-wrong.webp
+U6,Unit 6,服装与穿搭,3,word,clever,聪明的,cle · ver,,illustrations/grade4-lower/107-clever.webp
+U6,Unit 6,服装与穿搭,4,word,whale,鲸,whale,,illustrations/grade4-lower/108-whale.webp
+U6,Unit 6,服装与穿搭,4,word,Mr,先生,Mr,,illustrations/grade4-lower/109-mr.webp
+U6,Unit 6,服装与穿搭,4,word,uniform,制服,u · ni · form,,illustrations/grade4-lower/110-uniform.webp
+U6,Unit 6,服装与穿搭,4,word,robe,长袍,robe,,illustrations/grade4-lower/111-robe.webp
+U1,Unit 1,职业与工作,1,sentence,My uncle is a good doctor.,我叔叔是一名好医生。,,doctor,
+U1,Unit 1,职业与工作,1,sentence,The fireman is very brave.,消防队员非常勇敢。,,fireman,
+U1,Unit 1,职业与工作,2,sentence,The farmer works in the field.,农民在田地里干活。,,farmer,
+U1,Unit 1,职业与工作,2,sentence,My dad is a great cook.,我爸爸是一位很棒的厨师。,,cook,
+U1,Unit 1,职业与工作,3,sentence,The police officer helps people.,警察帮助人们。,,police officer,
+U1,Unit 1,职业与工作,4,sentence,That is the police station.,那是警察局。,,police station,
+U1,Unit 1,职业与工作,5,sentence,The painter uses a new brush.,画家用一支新画笔。,,brush,
+U1,Unit 1,职业与工作,6,sentence,She wants to be a scientist.,她想成为一名科学家。,,scientist,
+U1,Unit 1,职业与工作,6,sentence,He often works very hard.,他经常工作非常努力。,,often,
+U1,Unit 1,职业与工作,7,sentence,Every job is very useful.,每份工作都很有用。,,painter,
+U2,Unit 2,情绪与感受,1,sentence,Do not be sad today.,今天不要难过。,,sad,
+U2,Unit 2,情绪与感受,1,sentence,We laugh and play together.,我们一起大笑、一起玩耍。,,laugh,
+U2,Unit 2,情绪与感受,2,sentence,The boy is scared of dogs.,这个男孩害怕狗。,,scared,
+U2,Unit 2,情绪与感受,2,sentence,Do not shout when you are angry.,生气时不要大喊大叫。,,angry,
+U2,Unit 2,情绪与感受,3,sentence,I am excited about the gift.,我对这份礼物很兴奋。,,excited,
+U2,Unit 2,情绪与感受,3,sentence,He makes a nice plane model.,他做了一个漂亮的飞机模型。,,model,
+U2,Unit 2,情绪与感受,3,sentence,I feel much better today.,我今天感觉好多了。,,better,
+U2,Unit 2,情绪与感受,4,sentence,You should share your feelings.,你应该分享你的感受。,,feeling,
+U2,Unit 2,情绪与感受,4,sentence,We will watch an opera next.,我们接下来要看一场歌剧。,,opera,
+U2,Unit 2,情绪与感受,4,sentence,Drink warm water for a cough.,咳嗽时喝点温水。,,cough,
+U3,Unit 3,才艺与表演,1,sentence,Everyone has a special talent.,每个人都有特别的才艺。,,talent,
+U3,Unit 3,才艺与表演,1,sentence,She is a great young dancer.,她是一名很棒的年轻舞者。,,dancer,
+U3,Unit 3,才艺与表演,1,sentence,The boy can do magic tricks.,这个男孩会变魔术。,,magic,
+U3,Unit 3,才艺与表演,1,sentence,He can act very well.,他表演得非常好。,,act,
+U3,Unit 3,才艺与表演,1,sentence,Stars shine in the night sky.,星星在夜空中闪耀。,,shine,
+U3,Unit 3,才艺与表演,2,sentence,I like to solve this puzzle.,我喜欢解这个谜题。,,puzzle,
+U3,Unit 3,才艺与表演,2,sentence,Work hard and you will win.,努力就会获胜。,,win,
+U3,Unit 3,才艺与表演,2,sentence,Walk slowly on the wet floor.,在湿滑的地面上慢慢走。,,slowly,
+U3,Unit 3,才艺与表演,2,sentence,Just try your best on stage.,在舞台上只要尽最大努力。,,just,
+U3,Unit 3,才艺与表演,2,sentence,The boy shines in the show.,这个男孩在演出中大放异彩。,,boy,
+U4,Unit 4,植物与生长,1,sentence,Put the seed in the earth.,把种子埋进泥土里。,,seed,
+U4,Unit 4,植物与生长,1,sentence,Dig a small hole for the plant.,为植物挖一个小坑。,,dig,
+U4,Unit 4,植物与生长,2,sentence,The root grows under the earth.,根在泥土下面生长。,,root,
+U4,Unit 4,植物与生长,2,sentence,This plant has a thin stem.,这株植物有细细的茎。,,stem,
+U4,Unit 4,植物与生长,2,sentence,Look at the big green leaf.,看那片绿色的大叶子。,,leaf,
+U4,Unit 4,植物与生长,2,sentence,The yellow sunflower faces the sun.,黄色的向日葵面向太阳。,,sunflower,
+U4,Unit 4,植物与生长,3,sentence,Water the plant every day.,每天给植物浇水。,,plant,
+U4,Unit 4,植物与生长,3,sentence,I have a sweet dream tonight.,我今晚做了一个美梦。,,dream,
+U4,Unit 4,植物与生长,3,sentence,Go to sleep early at night.,晚上早点睡觉。,,sleep,
+U4,Unit 4,植物与生长,3,sentence,Your dream will come true.,你的梦想将会实现。,,come true,
+U5,Unit 5,戏剧与文化,1,sentence,We have a school drama show.,我们有一场校园戏剧演出。,,drama,
+U5,Unit 5,戏剧与文化,1,sentence,We go on a fun trip.,我们去进行一次有趣的旅行。,,trip,
+U5,Unit 5,戏剧与文化,2,sentence,There is a book fair today.,今天有一场图书集市。,,fair,
+U5,Unit 5,戏剧与文化,2,sentence,We love the spring art festival.,我们喜欢春季艺术节。,,festival,
+U5,Unit 5,戏剧与文化,2,sentence,Look at the tiny raindrop.,看那颗小小的雨滴。,,raindrop,
+U5,Unit 5,戏剧与文化,3,sentence,This is a special culture day.,这是一个特别的文化日。,,culture,
+U5,Unit 5,戏剧与文化,3,sentence,The zoo keeper is very kind.,动物园饲养员非常友善。,,keeper,
+U5,Unit 5,戏剧与文化,3,sentence,Every student makes a lovely card.,每位学生都做了一张可爱的卡片。,,student,
+U5,Unit 5,戏剧与文化,4,sentence,We want to learn more stories.,我们想了解更多故事。,,more,
+U5,Unit 5,戏剧与文化,4,sentence,"Hey, look at this lovely horn.",嘿，看这个可爱的角。,,lovely,
+U6,Unit 6,服装与穿搭,1,sentence,I wear a white T-shirt today.,我今天穿一件白色T恤衫。,,T-shirt,
+U6,Unit 6,服装与穿搭,1,sentence,She likes her pink skirt.,她喜欢她的粉色短裙。,,skirt,
+U6,Unit 6,服装与穿搭,2,sentence,He wears blue shorts in summer.,他夏天穿蓝色短裤。,,shorts,
+U6,Unit 6,服装与穿搭,2,sentence,My dad wears a clean shirt.,我爸爸穿着一件干净的衬衫。,,shirt,
+U6,Unit 6,服装与穿搭,2,sentence,These black trousers are new.,这条黑色长裤是新的。,,trousers,
+U6,Unit 6,服装与穿搭,3,sentence,Wear a warm scarf in winter.,冬天戴一条暖和的围巾。,,scarf,
+U6,Unit 6,服装与穿搭,3,sentence,This red sweater is very soft.,这件红色毛衣很柔软。,,sweater,
+U6,Unit 6,服装与穿搭,3,sentence,She wears a pretty party dress.,她穿着一条漂亮的派对连衣裙。,,dress,
+U6,Unit 6,服装与穿搭,4,sentence,The clever dressmaker makes nice clothes.,聪明的裁缝做了漂亮的衣服。,,dressmaker,
+U6,Unit 6,服装与穿搭,4,sentence,Mr Li draws a big whale.,李先生画了一头大鲸鱼。,,whale,

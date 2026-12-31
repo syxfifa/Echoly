@@ -72,7 +72,8 @@ globalThis.EcholyBooks?.register({
         "e"
       ],
       "related": [],
-      "audio": "save-157dca.mp3"
+      "audio": "save-157dca.mp3",
+      "illustration": "illustrations/grade6-upper/001-save.webp"
     },
     {
       "id": 2,
@@ -90,7 +91,8 @@ globalThis.EcholyBooks?.register({
         "d"
       ],
       "related": [],
-      "audio": "spend-f64a33.mp3"
+      "audio": "spend-f64a33.mp3",
+      "illustration": "illustrations/grade6-upper/002-spend.webp"
     },
     {
       "id": 3,
@@ -114,7 +116,8 @@ globalThis.EcholyBooks?.register({
         "ey"
       ],
       "related": [],
-      "audio": "pocket-money-9cf0a5.mp3"
+      "audio": "pocket-money-9cf0a5.mp3",
+      "illustration": "illustrations/grade6-upper/003-pocket-money.webp"
     },
     {
       "id": 4,
@@ -135,7 +138,8 @@ globalThis.EcholyBooks?.register({
         "er"
       ],
       "related": [],
-      "audio": "shopkeeper-c279eb.mp3"
+      "audio": "shopkeeper-c279eb.mp3",
+      "illustration": "illustrations/grade6-upper/004-shopkeeper.webp"
     },
     {
       "id": 5,
@@ -159,7 +163,8 @@ globalThis.EcholyBooks?.register({
         "ch"
       ],
       "related": [],
-      "audio": "golden-touch-9530c7.mp3"
+      "audio": "golden-touch-9530c7.mp3",
+      "illustration": "illustrations/grade6-upper/005-golden-touch.webp"
     },
     {
       "id": 6,
@@ -177,7 +182,8 @@ globalThis.EcholyBooks?.register({
         "d"
       ],
       "related": [],
-      "audio": "gold-24d7f0.mp3"
+      "audio": "gold-24d7f0.mp3",
+      "illustration": "illustrations/grade6-upper/006-gold.webp"
     },
     {
       "id": 7,
@@ -198,7 +204,8 @@ globalThis.EcholyBooks?.register({
         "ng"
       ],
       "related": [],
-      "audio": "everything-a0a44e.mp3"
+      "audio": "everything-a0a44e.mp3",
+      "illustration": "illustrations/grade6-upper/007-everything.webp"
     },
     {
       "id": 8,
@@ -216,7 +223,8 @@ globalThis.EcholyBooks?.register({
         "e"
       ],
       "related": [],
-      "audio": "smile-fa1ead.mp3"
+      "audio": "smile-fa1ead.mp3",
+      "illustration": "illustrations/grade6-upper/008-smile.webp"
     },
     {
       "id": 9,
@@ -233,7 +241,8 @@ globalThis.EcholyBooks?.register({
         "ng"
       ],
       "related": [],
-      "audio": "clang-ca8025.mp3"
+      "audio": "clang-ca8025.mp3",
+      "illustration": "illustrations/grade6-upper/009-clang.webp"
     },
     {
       "id": 10,
@@ -252,7 +261,8 @@ globalThis.EcholyBooks?.register({
         "ng"
       ],
       "related": [],
-      "audio": "saving-cccbe2.mp3"
+      "audio": "saving-cccbe2.mp3",
+      "illustration": "illustrations/grade6-upper/010-saving.webp"
     },
     {
       "id": 11,
@@ -270,7 +280,8 @@ globalThis.EcholyBooks?.register({
         "n"
       ],
       "related": [],
-      "audio": "crayon-d8b185.mp3"
+      "audio": "crayon-d8b185.mp3",
+      "illustration": "illustrations/grade6-upper/011-crayon.webp"
     },
     {
       "id": 12,
@@ -291,7 +302,8 @@ globalThis.EcholyBooks?.register({
         "d"
       ],
       "related": [],
-      "audio": "surprised-0f471c.mp3"
+      "audio": "surprised-0f471c.mp3",
+      "illustration": "illustrations/grade6-upper/012-surprised.webp"
     },
     {
       "id": 13,
@@ -311,7 +323,8 @@ globalThis.EcholyBooks?.register({
         "n"
       ],
       "related": [],
-      "audio": "opinion-437910.mp3"
+      "audio": "opinion-437910.mp3",
+      "illustration": "illustrations/grade6-upper/013-opinion.webp"
     },
     {
       "id": 14,
@@ -329,7 +342,8 @@ globalThis.EcholyBooks?.register({
         "t"
       ],
       "related": [],
-      "audio": "fact-1e7dc6.mp3"
+      "audio": "fact-1e7dc6.mp3",
+      "illustration": "illustrations/grade6-upper/014-fact.webp"
     },
     {
       "id": 15,
@@ -346,7 +360,8 @@ globalThis.EcholyBooks?.register({
         "l"
       ],
       "related": [],
-      "audio": "peel-099ae4.mp3"
+      "audio": "peel-099ae4.mp3",
+      "illustration": "illustrations/grade6-upper/015-peel.webp"
     },
     {
       "id": 16,
@@ -364,7 +379,8 @@ globalThis.EcholyBooks?.register({
         "th"
       ],
       "related": [],
-      "audio": "health-62484e.mp3"
+      "audio": "health-62484e.mp3",
+      "illustration": "illustrations/grade6-upper/016-health.webp"
     },
     {
       "id": 17,
@@ -381,7 +397,8 @@ globalThis.EcholyBooks?.register({
         "n"
       ],
       "related": [],
-      "audio": "than-738371.mp3"
+      "audio": "than-738371.mp3",
+      "illustration": "illustrations/grade6-upper/017-than.webp"
     },
     {
       "id": 18,
@@ -397,7 +414,8 @@ globalThis.EcholyBooks?.register({
         "ey"
       ],
       "related": [],
-      "audio": "grey-67fc36.mp3"
+      "audio": "grey-67fc36.mp3",
+      "illustration": "illustrations/grade6-upper/018-grey.webp"
     },
     {
       "id": 19,
@@ -417,7 +435,8 @@ globalThis.EcholyBooks?.register({
         "aur"
       ],
       "related": [],
-      "audio": "dinosaur-300908.mp3"
+      "audio": "dinosaur-300908.mp3",
+      "illustration": "illustrations/grade6-upper/019-dinosaur.webp"
     },
     {
       "id": 20,
@@ -435,7 +454,8 @@ globalThis.EcholyBooks?.register({
         "e"
       ],
       "related": [],
-      "audio": "line-38a9c1.mp3"
+      "audio": "line-38a9c1.mp3",
+      "illustration": "illustrations/grade6-upper/020-line.webp"
     },
     {
       "id": 21,
@@ -455,7 +475,8 @@ globalThis.EcholyBooks?.register({
         "e"
       ],
       "related": [],
-      "audio": "debate-6f7a90.mp3"
+      "audio": "debate-6f7a90.mp3",
+      "illustration": "illustrations/grade6-upper/021-debate.webp"
     },
     {
       "id": 22,
@@ -477,7 +498,8 @@ globalThis.EcholyBooks?.register({
         "e"
       ],
       "related": [],
-      "audio": "fairy-tale-8fcf7a.mp3"
+      "audio": "fairy-tale-8fcf7a.mp3",
+      "illustration": "illustrations/grade6-upper/022-fairy-tale.webp"
     },
     {
       "id": 23,
@@ -495,7 +517,8 @@ globalThis.EcholyBooks?.register({
         "ore"
       ],
       "related": [],
-      "audio": "explore-6f2811.mp3"
+      "audio": "explore-6f2811.mp3",
+      "illustration": "illustrations/grade6-upper/023-explore.webp"
     },
     {
       "id": 24,
@@ -512,7 +535,8 @@ globalThis.EcholyBooks?.register({
         "th"
       ],
       "related": [],
-      "audio": "truth-c5c4ba.mp3"
+      "audio": "truth-c5c4ba.mp3",
+      "illustration": "illustrations/grade6-upper/024-truth.webp"
     },
     {
       "id": 25,
@@ -531,7 +555,8 @@ globalThis.EcholyBooks?.register({
         "n"
       ],
       "related": [],
-      "audio": "reason-8fcfcc.mp3"
+      "audio": "reason-8fcfcc.mp3",
+      "illustration": "illustrations/grade6-upper/025-reason.webp"
     },
     {
       "id": 26,
@@ -550,7 +575,8 @@ globalThis.EcholyBooks?.register({
         "t"
       ],
       "related": [],
-      "audio": "desert-237ab3.mp3"
+      "audio": "desert-237ab3.mp3",
+      "illustration": "illustrations/grade6-upper/026-desert.webp"
     },
     {
       "id": 27,
@@ -571,7 +597,8 @@ globalThis.EcholyBooks?.register({
         "d"
       ],
       "related": [],
-      "audio": "grassland-4fb981.mp3"
+      "audio": "grassland-4fb981.mp3",
+      "illustration": "illustrations/grade6-upper/027-grassland.webp"
     },
     {
       "id": 28,
@@ -589,7 +616,8 @@ globalThis.EcholyBooks?.register({
         "e"
       ],
       "related": [],
-      "audio": "lake-6f021f.mp3"
+      "audio": "lake-6f021f.mp3",
+      "illustration": "illustrations/grade6-upper/028-lake.webp"
     },
     {
       "id": 29,
@@ -610,7 +638,8 @@ globalThis.EcholyBooks?.register({
         "l"
       ],
       "related": [],
-      "audio": "natural-127652.mp3"
+      "audio": "natural-127652.mp3",
+      "illustration": "illustrations/grade6-upper/029-natural.webp"
     },
     {
       "id": 30,
@@ -629,7 +658,8 @@ globalThis.EcholyBooks?.register({
         "er"
       ],
       "related": [],
-      "audio": "wonder-362960.mp3"
+      "audio": "wonder-362960.mp3",
+      "illustration": "illustrations/grade6-upper/030-wonder.webp"
     },
     {
       "id": 31,
@@ -654,7 +684,8 @@ globalThis.EcholyBooks?.register({
         "e"
       ],
       "related": [],
-      "audio": "square-kilometre-9b9e01.mp3"
+      "audio": "square-kilometre-9b9e01.mp3",
+      "illustration": "illustrations/grade6-upper/031-square-kilometre.webp"
     },
     {
       "id": 32,
@@ -671,7 +702,8 @@ globalThis.EcholyBooks?.register({
         "p"
       ],
       "related": [],
-      "audio": "deep-74611c.mp3"
+      "audio": "deep-74611c.mp3",
+      "illustration": "illustrations/grade6-upper/032-deep.webp"
     },
     {
       "id": 33,
@@ -689,7 +721,8 @@ globalThis.EcholyBooks?.register({
         "eau"
       ],
       "related": [],
-      "audio": "plateau-821a80.mp3"
+      "audio": "plateau-821a80.mp3",
+      "illustration": "illustrations/grade6-upper/033-plateau.webp"
     },
     {
       "id": 34,
@@ -709,7 +742,8 @@ globalThis.EcholyBooks?.register({
         "all"
       ],
       "related": [],
-      "audio": "waterfall-3cb562.mp3"
+      "audio": "waterfall-3cb562.mp3",
+      "illustration": "illustrations/grade6-upper/034-waterfall.webp"
     },
     {
       "id": 35,
@@ -727,7 +761,8 @@ globalThis.EcholyBooks?.register({
         "e"
       ],
       "related": [],
-      "audio": "wide-0abaa4.mp3"
+      "audio": "wide-0abaa4.mp3",
+      "illustration": "illustrations/grade6-upper/035-wide.webp"
     },
     {
       "id": 36,
@@ -746,7 +781,8 @@ globalThis.EcholyBooks?.register({
         "s"
       ],
       "related": [],
-      "audio": "famous-79b1bc.mp3"
+      "audio": "famous-79b1bc.mp3",
+      "illustration": "illustrations/grade6-upper/036-famous.webp"
     },
     {
       "id": 37,
@@ -766,7 +802,8 @@ globalThis.EcholyBooks?.register({
         "er"
       ],
       "related": [],
-      "audio": "traveller-2d5a3a.mp3"
+      "audio": "traveller-2d5a3a.mp3",
+      "illustration": "illustrations/grade6-upper/037-traveller.webp"
     },
     {
       "id": 38,
@@ -788,7 +825,8 @@ globalThis.EcholyBooks?.register({
         "d"
       ],
       "related": [],
-      "audio": "interested-a30d5f.mp3"
+      "audio": "interested-a30d5f.mp3",
+      "illustration": "illustrations/grade6-upper/038-interested.webp"
     },
     {
       "id": 39,
@@ -805,7 +843,8 @@ globalThis.EcholyBooks?.register({
         "ng"
       ],
       "related": [],
-      "audio": "young-dbba92.mp3"
+      "audio": "young-dbba92.mp3",
+      "illustration": "illustrations/grade6-upper/039-young.webp"
     },
     {
       "id": 40,
@@ -827,7 +866,8 @@ globalThis.EcholyBooks?.register({
         "n"
       ],
       "related": [],
-      "audio": "invention-5bebe4.mp3"
+      "audio": "invention-5bebe4.mp3",
+      "illustration": "illustrations/grade6-upper/040-invention.webp"
     },
     {
       "id": 41,
@@ -846,7 +886,8 @@ globalThis.EcholyBooks?.register({
         "air"
       ],
       "related": [],
-      "audio": "wheelchair-ce5793.mp3"
+      "audio": "wheelchair-ce5793.mp3",
+      "illustration": "illustrations/grade6-upper/041-wheelchair.webp"
     },
     {
       "id": 42,
@@ -864,7 +905,8 @@ globalThis.EcholyBooks?.register({
         "e"
       ],
       "related": [],
-      "audio": "phone-45569d.mp3"
+      "audio": "phone-45569d.mp3",
+      "illustration": "illustrations/grade6-upper/042-phone.webp"
     },
     {
       "id": 43,
@@ -881,7 +923,8 @@ globalThis.EcholyBooks?.register({
         "th"
       ],
       "related": [],
-      "audio": "tooth-9722d4.mp3"
+      "audio": "tooth-9722d4.mp3",
+      "illustration": "illustrations/grade6-upper/043-tooth.webp"
     },
     {
       "id": 44,
@@ -900,7 +943,8 @@ globalThis.EcholyBooks?.register({
         "y"
       ],
       "related": [],
-      "audio": "easily-fdf9c2.mp3"
+      "audio": "easily-fdf9c2.mp3",
+      "illustration": "illustrations/grade6-upper/044-easily.webp"
     },
     {
       "id": 45,
@@ -921,7 +965,8 @@ globalThis.EcholyBooks?.register({
         "or"
       ],
       "related": [],
-      "audio": "inventor-78921c.mp3"
+      "audio": "inventor-78921c.mp3",
+      "illustration": "illustrations/grade6-upper/045-inventor.webp"
     },
     {
       "id": 46,
@@ -939,7 +984,8 @@ globalThis.EcholyBooks?.register({
         "le"
       ],
       "related": [],
-      "audio": "middle-a4888a.mp3"
+      "audio": "middle-a4888a.mp3",
+      "illustration": "illustrations/grade6-upper/046-middle.webp"
     },
     {
       "id": 47,
@@ -958,7 +1004,8 @@ globalThis.EcholyBooks?.register({
         "m"
       ],
       "related": [],
-      "audio": "bottom-be9b76.mp3"
+      "audio": "bottom-be9b76.mp3",
+      "illustration": "illustrations/grade6-upper/047-bottom.webp"
     },
     {
       "id": 48,
@@ -976,7 +1023,8 @@ globalThis.EcholyBooks?.register({
         "e"
       ],
       "related": [],
-      "audio": "fine-d14a58.mp3"
+      "audio": "fine-d14a58.mp3",
+      "illustration": "illustrations/grade6-upper/048-fine.webp"
     },
     {
       "id": 49,
@@ -995,7 +1043,8 @@ globalThis.EcholyBooks?.register({
         "ow"
       ],
       "related": [],
-      "audio": "window-44ff7b.mp3"
+      "audio": "window-44ff7b.mp3",
+      "illustration": "illustrations/grade6-upper/049-window.webp"
     },
     {
       "id": 50,
@@ -1017,7 +1066,8 @@ globalThis.EcholyBooks?.register({
         "er"
       ],
       "related": [],
-      "audio": "bird-feeder-5c0d0c.mp3"
+      "audio": "bird-feeder-5c0d0c.mp3",
+      "illustration": "illustrations/grade6-upper/050-bird-feeder.webp"
     },
     {
       "id": 51,
@@ -1034,7 +1084,8 @@ globalThis.EcholyBooks?.register({
         "th"
       ],
       "related": [],
-      "audio": "cloth-d6e28f.mp3"
+      "audio": "cloth-d6e28f.mp3",
+      "illustration": "illustrations/grade6-upper/051-cloth.webp"
     },
     {
       "id": 52,
@@ -1051,7 +1102,8 @@ globalThis.EcholyBooks?.register({
         "ng"
       ],
       "related": [],
-      "audio": "string-473287.mp3"
+      "audio": "string-473287.mp3",
+      "illustration": "illustrations/grade6-upper/052-string.webp"
     },
     {
       "id": 53,
@@ -1067,7 +1119,8 @@ globalThis.EcholyBooks?.register({
         "ue"
       ],
       "related": [],
-      "audio": "glue-99552d.mp3"
+      "audio": "glue-99552d.mp3",
+      "illustration": "illustrations/grade6-upper/053-glue.webp"
     },
     {
       "id": 54,
@@ -1085,7 +1138,8 @@ globalThis.EcholyBooks?.register({
         "d"
       ],
       "related": [],
-      "audio": "fold-255541.mp3"
+      "audio": "fold-255541.mp3",
+      "illustration": "illustrations/grade6-upper/054-fold.webp"
     },
     {
       "id": 55,
@@ -1102,7 +1156,8 @@ globalThis.EcholyBooks?.register({
         "n"
       ],
       "related": [],
-      "audio": "fan-e29a7f.mp3"
+      "audio": "fan-e29a7f.mp3",
+      "illustration": "illustrations/grade6-upper/055-fan.webp"
     },
     {
       "id": 56,
@@ -1124,7 +1179,8 @@ globalThis.EcholyBooks?.register({
         "t"
       ],
       "related": [],
-      "audio": "instrument-d3e43f.mp3"
+      "audio": "instrument-d3e43f.mp3",
+      "illustration": "illustrations/grade6-upper/056-instrument.webp"
     },
     {
       "id": 57,
@@ -1146,7 +1202,8 @@ globalThis.EcholyBooks?.register({
         "l"
       ],
       "related": [],
-      "audio": "material-40b30b.mp3"
+      "audio": "material-40b30b.mp3",
+      "illustration": "illustrations/grade6-upper/057-material.webp"
     },
     {
       "id": 58,
@@ -1163,7 +1220,8 @@ globalThis.EcholyBooks?.register({
         "m"
       ],
       "related": [],
-      "audio": "drum-2752a2.mp3"
+      "audio": "drum-2752a2.mp3",
+      "illustration": "illustrations/grade6-upper/058-drum.webp"
     },
     {
       "id": 59,
@@ -1181,7 +1239,8 @@ globalThis.EcholyBooks?.register({
         "er"
       ],
       "related": [],
-      "audio": "matter-57523f.mp3"
+      "audio": "matter-57523f.mp3",
+      "illustration": "illustrations/grade6-upper/059-matter.webp"
     },
     {
       "id": 60,
@@ -1199,7 +1258,8 @@ globalThis.EcholyBooks?.register({
         "er"
       ],
       "related": [],
-      "audio": "fever-1e44a1.mp3"
+      "audio": "fever-1e44a1.mp3",
+      "illustration": "illustrations/grade6-upper/060-fever.webp"
     },
     {
       "id": 61,
@@ -1217,7 +1277,8 @@ globalThis.EcholyBooks?.register({
         "y"
       ],
       "related": [],
-      "audio": "runny-0ec5b0.mp3"
+      "audio": "runny-0ec5b0.mp3",
+      "illustration": "illustrations/grade6-upper/061-runny.webp"
     },
     {
       "id": 62,
@@ -1233,7 +1294,8 @@ globalThis.EcholyBooks?.register({
         "ore"
       ],
       "related": [],
-      "audio": "sore-2eab00.mp3"
+      "audio": "sore-2eab00.mp3",
+      "illustration": "illustrations/grade6-upper/062-sore.webp"
     },
     {
       "id": 63,
@@ -1250,7 +1312,8 @@ globalThis.EcholyBooks?.register({
         "t"
       ],
       "related": [],
-      "audio": "throat-48cf13.mp3"
+      "audio": "throat-48cf13.mp3",
+      "illustration": "illustrations/grade6-upper/063-throat.webp"
     },
     {
       "id": 64,
@@ -1270,7 +1333,8 @@ globalThis.EcholyBooks?.register({
         "e"
       ],
       "related": [],
-      "audio": "headache-cfa9ac.mp3"
+      "audio": "headache-cfa9ac.mp3",
+      "illustration": "illustrations/grade6-upper/064-headache.webp"
     },
     {
       "id": 65,
@@ -1290,7 +1354,8 @@ globalThis.EcholyBooks?.register({
         "e"
       ],
       "related": [],
-      "audio": "toothache-7153a8.mp3"
+      "audio": "toothache-7153a8.mp3",
+      "illustration": "illustrations/grade6-upper/065-toothache.webp"
     },
     {
       "id": 66,
@@ -1306,7 +1371,8 @@ globalThis.EcholyBooks?.register({
         "u"
       ],
       "related": [],
-      "audio": "flu-92f75a.mp3"
+      "audio": "flu-92f75a.mp3",
+      "illustration": "illustrations/grade6-upper/066-flu.webp"
     },
     {
       "id": 67,
@@ -1325,7 +1391,8 @@ globalThis.EcholyBooks?.register({
         "s"
       ],
       "related": [],
-      "audio": "virus-2898a0.mp3"
+      "audio": "virus-2898a0.mp3",
+      "illustration": "illustrations/grade6-upper/067-virus.webp"
     },
     {
       "id": 68,
@@ -1345,7 +1412,8 @@ globalThis.EcholyBooks?.register({
         "d"
       ],
       "related": [],
-      "audio": "blackboard-00c764.mp3"
+      "audio": "blackboard-00c764.mp3",
+      "illustration": "illustrations/grade6-upper/068-blackboard.webp"
     },
     {
       "id": 69,
@@ -1362,7 +1430,8 @@ globalThis.EcholyBooks?.register({
         "k"
       ],
       "related": [],
-      "audio": "dark-e6bb56.mp3"
+      "audio": "dark-e6bb56.mp3",
+      "illustration": "illustrations/grade6-upper/069-dark.webp"
     },
     {
       "id": 70,
@@ -1381,7 +1450,8 @@ globalThis.EcholyBooks?.register({
         "y"
       ],
       "related": [],
-      "audio": "gladly-17b2f0.mp3"
+      "audio": "gladly-17b2f0.mp3",
+      "illustration": "illustrations/grade6-upper/070-gladly.webp"
     },
     {
       "id": 71,
@@ -1397,7 +1467,8 @@ globalThis.EcholyBooks?.register({
         "iew"
       ],
       "related": [],
-      "audio": "view-2bcb43.mp3"
+      "audio": "view-2bcb43.mp3",
+      "illustration": "illustrations/grade6-upper/071-view.webp"
     },
     {
       "id": 72,
@@ -1414,7 +1485,8 @@ globalThis.EcholyBooks?.register({
         "dge"
       ],
       "related": [],
-      "audio": "bridge-17f29b.mp3"
+      "audio": "bridge-17f29b.mp3",
+      "illustration": "illustrations/grade6-upper/072-bridge.webp"
     },
     {
       "id": 73,
@@ -1431,7 +1503,8 @@ globalThis.EcholyBooks?.register({
         "ck"
       ],
       "related": [],
-      "audio": "neck-f14896.mp3"
+      "audio": "neck-f14896.mp3",
+      "illustration": "illustrations/grade6-upper/073-neck.webp"
     },
     {
       "id": 74,
@@ -1448,7 +1521,8 @@ globalThis.EcholyBooks?.register({
         "ck"
       ],
       "related": [],
-      "audio": "luck-a7a45e.mp3"
+      "audio": "luck-a7a45e.mp3",
+      "illustration": "illustrations/grade6-upper/074-luck.webp"
     },
     {
       "id": 75,
@@ -1465,7 +1539,8 @@ globalThis.EcholyBooks?.register({
         "k"
       ],
       "related": [],
-      "audio": "speak-21e520.mp3"
+      "audio": "speak-21e520.mp3",
+      "illustration": "illustrations/grade6-upper/075-speak.webp"
     },
     {
       "id": 76,
@@ -1483,7 +1558,8 @@ globalThis.EcholyBooks?.register({
         "l"
       ],
       "related": [],
-      "audio": "april-4afe6e.mp3"
+      "audio": "april-4afe6e.mp3",
+      "illustration": "illustrations/grade6-upper/076-april.webp"
     },
     {
       "id": 77,
@@ -1500,7 +1576,8 @@ globalThis.EcholyBooks?.register({
         "sh"
       ],
       "related": [],
-      "audio": "splash-31d580.mp3"
+      "audio": "splash-31d580.mp3",
+      "illustration": "illustrations/grade6-upper/077-splash.webp"
     },
     {
       "id": 78,
@@ -1522,7 +1599,8 @@ globalThis.EcholyBooks?.register({
         "l"
       ],
       "related": [],
-      "audio": "cultural-7e2215.mp3"
+      "audio": "cultural-7e2215.mp3",
+      "illustration": "illustrations/grade6-upper/078-cultural.webp"
     },
     {
       "id": 79,
@@ -1540,7 +1618,8 @@ globalThis.EcholyBooks?.register({
         "y"
       ],
       "related": [],
-      "audio": "pretty-77049f.mp3"
+      "audio": "pretty-77049f.mp3",
+      "illustration": "illustrations/grade6-upper/079-pretty.webp"
     }
   ],
   "sentences": [

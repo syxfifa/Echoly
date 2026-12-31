@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { Script, runInNewContext } from 'node:vm';
 import { checkClassroom } from './classroom-self-test.mjs';
 import { checkAutoHttps } from './auto-https-self-test.mjs';
@@ -332,6 +332,14 @@ for (const targetBook of [g3u, g3l, g4l, g5u, g5l, g6u]) {
         }
       }
     }
+    if (entry.illustration && entry.illustration.startsWith('illustrations/')) {
+      assert.ok(existsSync(new URL(`../data/${entry.illustration}`, import.meta.url)),
+        `Missing local illustration ${entry.illustration} for ${targetBook.id} ${entry.english}`);
+    }
+  }
+  if (targetBook.id !== 'grade4-upper') {
+    assert.ok(targetBook.entries.every((e) => Boolean(e.illustration)),
+      `${targetBook.id} must have local illustrations for all entries`);
   }
 }
 const importDir = mkdtempSync(join(tmpdir(), 'echoly-import-'));

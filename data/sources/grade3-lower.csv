@@ -1,261 +1,261 @@
-unit,unitTitle,unitTitleZh,day,kind,english,chinese,syllables,keyword
-U1,Animal friends,动物朋友,1,word,animal,动物,a · ni · mal,
-U1,Animal friends,动物朋友,1,word,panda,大熊猫,pan · da,
-U1,Animal friends,动物朋友,1,word,elephant,象,e · le · phant,
-U1,Animal friends,动物朋友,1,word,bear,熊,bear,
-U1,Animal friends,动物朋友,1,word,giraffe,长颈鹿,gi · raffe,
-U1,Animal friends,动物朋友,2,word,monkey,猴,mon · key,
-U1,Animal friends,动物朋友,2,word,them,他们；她们；它们,them,
-U1,Animal friends,动物朋友,2,word,draw,画，绘画,draw,
-U1,Animal friends,动物朋友,2,word,tiger,老虎，虎,ti · ger,
-U1,Animal friends,动物朋友,2,word,strong,强壮的，力气大的,strong,
-U1,Animal friends,动物朋友,3,word,short,个子矮的,short,
-U1,Animal friends,动物朋友,3,word,white,白的，白色的,white,
-U1,Animal friends,动物朋友,3,word,brown,棕色的；褐色的,brown,
-U1,Animal friends,动物朋友,3,word,tall,高的，高大的,tall,
-U1,Animal friends,动物朋友,3,word,him,他；它（指雄性动物）,him,
-U1,Animal friends,动物朋友,4,word,ostrich,鸵鸟,os · trich,
-U1,Animal friends,动物朋友,4,word,fast,快的，快速的,fast,
-U1,Animal friends,动物朋友,4,word,chameleon,变色龙,cha · me · le · on,
-U1,Animal friends,动物朋友,4,word,small,小的,small,
-U1,Animal friends,动物朋友,4,word,lion,狮子,li · on,
-U1,Animal friends,动物朋友,5,word,cute,可爱的，漂亮的，逗人喜爱的,cute,
-U1,Animal friends,动物朋友,5,word,out,往外，向外，出来,out,
-U1,Animal friends,动物朋友,5,word,zoo,动物园,zoo,
-U1,Animal friends,动物朋友,5,word,go,走，去,go,
-U1,Animal friends,动物朋友,5,word,zebra,斑马,ze · bra,
-U1,Animal friends,动物朋友,6,word,move,移动,move,
-U1,Animal friends,动物朋友,6,word,road,路，道路,road,
-U1,Animal friends,动物朋友,6,word,dance,跳舞,dance,
-U1,Animal friends,动物朋友,6,word,along,一起,a · long,
-U1,Animal friends,动物朋友,6,word,which,哪一个；哪些,which,
-U1,Animal friends,动物朋友,7,word,word,字，词，单词,word,
-U1,Animal friends,动物朋友,7,word,stone,石头,stone,
-U1,Animal friends,动物朋友,7,word,hat,帽子,hat,
-U1,Animal friends,动物朋友,7,word,shoe,鞋,shoe,
-U2,Know your body,认识你的身体,1,word,body,身体,bo · dy,
-U2,Know your body,认识你的身体,1,word,head,头，头部,head,
-U2,Know your body,认识你的身体,1,word,eye,眼睛,eye,
-U2,Know your body,认识你的身体,1,word,ear,耳朵,ear,
-U2,Know your body,认识你的身体,1,word,mouth,嘴，口,mouth,
-U2,Know your body,认识你的身体,2,word,nose,鼻子,nose,
-U2,Know your body,认识你的身体,2,word,touch,触摸，碰,touch,
-U2,Know your body,认识你的身体,2,word,hand,手,hand,
-U2,Know your body,认识你的身体,2,word,arm,手臂，上肢,arm,
-U2,Know your body,认识你的身体,2,word,leg,腿,leg,
-U2,Know your body,认识你的身体,3,word,foot,脚（复数 feet）,foot,
-U2,Know your body,认识你的身体,3,word,toe,脚趾,toe,
-U2,Know your body,认识你的身体,3,word,get,获得，得到,get,
-U2,Know your body,认识你的身体,3,word,snowy,多雪的，积雪的,sno · wy,
-U2,Know your body,认识你的身体,3,word,child,儿童，小孩（复数 children）,child,
-U2,Know your body,认识你的身体,4,word,work,事情，工作,work,
-U2,Know your body,认识你的身体,4,word,snowman,雪人,snow · man,
-U2,Know your body,认识你的身体,4,word,long,长的,long,
-U2,Know your body,认识你的身体,4,word,rock,石头，石子,rock,
-U2,Know your body,认识你的身体,4,word,cool,时髦的，酷的,cool,
-U2,Know your body,认识你的身体,5,word,best,最好的,best,
-U2,Know your body,认识你的身体,5,word,part,器官；部位；组成部分,part,
-U2,Know your body,认识你的身体,5,word,well,嗯，这个；健康的,well,
-U2,Know your body,认识你的身体,5,word,hear,听见,hear,
-U2,Know your body,认识你的身体,5,word,smell,闻到，嗅到,smell,
-U2,Know your body,认识你的身体,6,word,talk,说话,talk,
-U2,Know your body,认识你的身体,6,word,eat,吃,eat,
-U2,Know your body,认识你的身体,6,word,hey,嘿，喂,hey,
-U2,Know your body,认识你的身体,6,word,stop,停止，终止,stop,
-U2,Know your body,认识你的身体,6,word,important,重要的，重大的,im · por · tant,
-U2,Know your body,认识你的身体,7,word,team,队,team,
-U2,Know your body,认识你的身体,7,word,dream,梦,dream,
-U2,Know your body,认识你的身体,7,word,ask,问，提问,ask,
-U2,Know your body,认识你的身体,7,word,answer,回答，答复,an · swer,
-U2,Know your body,认识你的身体,8,word,hair,头发,hair,
-U2,Know your body,认识你的身体,8,word,different,不同的，不一样的，有差异的,dif · fe · rent,
-U2,Know your body,认识你的身体,8,word,face,脸,face,
-U3,Yummy food,美味的食物,1,word,yummy,美味的，很好吃的,yum · my,
-U3,Yummy food,美味的食物,1,word,food,食物,food,
-U3,Yummy food,美味的食物,1,word,strawberry,草莓,straw · ber · ry,
-U3,Yummy food,美味的食物,1,word,tomato,番茄，西红柿,to · ma · to,
-U3,Yummy food,美味的食物,1,word,noodles,面条（一般用复数）,noo · dles,
-U3,Yummy food,美味的食物,2,word,carrot,胡萝卜,car · rot,
-U3,Yummy food,美味的食物,2,word,chicken,鸡肉；鸡,chi · cken,
-U3,Yummy food,美味的食物,2,word,fish,鱼肉；鱼,fish,
-U3,Yummy food,美味的食物,2,word,rice,米；米饭,rice,
-U3,Yummy food,美味的食物,2,word,meat,肉,meat,
-U3,Yummy food,美味的食物,3,word,fruit,水果,fruit,
-U3,Yummy food,美味的食物,3,word,vegetable,蔬菜,ve · ge · ta · ble,
-U3,Yummy food,美味的食物,3,word,salad,沙拉,sa · lad,
-U3,Yummy food,美味的食物,3,word,banana,香蕉,ba · na · na,
-U3,Yummy food,美味的食物,3,word,bean,豆子,bean,
-U3,Yummy food,美味的食物,4,word,cucumber,黄瓜,cu · cum · ber,
-U3,Yummy food,美味的食物,4,word,then,那么；然后，接下来,then,
-U3,Yummy food,美味的食物,4,word,about,关于,a · bout,
-U3,Yummy food,美味的食物,4,phrase,what about,……怎么样,what-a · bout,
-U3,Yummy food,美味的食物,4,word,grape,葡萄,grape,
-U3,Yummy food,美味的食物,5,word,juice,汁,juice,
-U3,Yummy food,美味的食物,5,word,why,为什么,why,
-U3,Yummy food,美味的食物,5,word,early,提早，提前；早的,ear · ly,
-U3,Yummy food,美味的食物,5,word,breakfast,早餐，早饭,break · fast,
-U3,Yummy food,美味的食物,5,word,time,时间,time,
-U3,Yummy food,美味的食物,6,word,still,还，仍然,still,
-U3,Yummy food,美味的食物,6,word,ready,准备好的,rea · dy,
-U3,Yummy food,美味的食物,6,word,corn,玉米,corn,
-U3,Yummy food,美味的食物,6,word,lunch,午餐,lunch,
-U3,Yummy food,美味的食物,6,word,very,很，非常,ve · ry,
-U3,Yummy food,美味的食物,7,word,much,非常,much,
-U3,Yummy food,美味的食物,7,phrase,very much,非常,ve · ry-much,
-U3,Yummy food,美味的食物,7,word,afternoon,下午，午后,af · ter · noon,
-U3,Yummy food,美味的食物,7,word,tea,茶；茶叶,tea,
-U3,Yummy food,美味的食物,7,phrase,afternoon tea,下午茶,af · ter · noon-tea,
-U3,Yummy food,美味的食物,8,word,every,每，每逢，每隔,eve · ry,
-U3,Yummy food,美味的食物,8,word,week,星期，周,week,
-U3,Yummy food,美味的食物,8,word,tree,树,tree,
-U3,Yummy food,美味的食物,8,word,milk,奶，牛奶,milk,
-U3,Yummy food,美味的食物,8,word,cupcake,杯形蛋糕,cup · cake,
-U3,Yummy food,美味的食物,9,word,sandwich,三明治，夹心面包,sand · wich,
-U3,Yummy food,美味的食物,9,word,beef,牛肉,beef,
-U3,Yummy food,美味的食物,9,word,dumpling,水饺,dump · ling,
-U3,Yummy food,美味的食物,9,word,hot,热的,hot,
-U3,Yummy food,美味的食物,10,phrase,hot dog,热狗,hot-dog,
-U3,Yummy food,美味的食物,10,word,sushi,寿司,su · shi,
-U3,Yummy food,美味的食物,10,word,cake,蛋糕,cake,
-U4,What's your hobby?,你的爱好是什么,1,word,hobby,业余爱好，嗜好,hob · by,
-U4,What's your hobby?,你的爱好是什么,1,word,free,空闲的，有空的,free,
-U4,What's your hobby?,你的爱好是什么,1,word,after,在……后,af · ter,
-U4,What's your hobby?,你的爱好是什么,1,word,swim,游泳,swim,
-U4,What's your hobby?,你的爱好是什么,1,word,lot,许多,lot,
-U4,What's your hobby?,你的爱好是什么,2,phrase,a lot,大量，许多,a-lot,
-U4,What's your hobby?,你的爱好是什么,2,word,these,这些（this 的复数形式）,these,
-U4,What's your hobby?,你的爱好是什么,2,phrase,tai chi,太极,tai-chi,
-U4,What's your hobby?,你的爱好是什么,2,word,his,他的,his,
-U4,What's your hobby?,你的爱好是什么,2,word,insect,昆虫,in · sect,
-U4,What's your hobby?,你的爱好是什么,3,word,man,成年男子，男人,man,
-U4,What's your hobby?,你的爱好是什么,3,word,learn,学习,learn,
-U4,What's your hobby?,你的爱好是什么,3,word,plant,植物,plant,
-U4,What's your hobby?,你的爱好是什么,3,word,when,什么时候,when,
-U4,What's your hobby?,你的爱好是什么,3,word,question,问题，疑问,ques · tion,
-U4,What's your hobby?,你的爱好是什么,4,word,watch,观察,watch,
-U4,What's your hobby?,你的爱好是什么,4,word,study,研究；仔细察看,stu · dy,
-U4,What's your hobby?,你的爱好是什么,4,word,mantis,螳螂,man · tis,
-U4,What's your hobby?,你的爱好是什么,4,word,stay,停留，逗留，留下,stay,
-U4,What's your hobby?,你的爱好是什么,4,word,interesting,有趣的，吸引人的,in · te · res · ting,
-U4,What's your hobby?,你的爱好是什么,5,word,grow,成长，长大,grow,
-U4,What's your hobby?,你的爱好是什么,5,phrase,grow up,长大,grow-up,
-U4,What's your hobby?,你的爱好是什么,5,word,country,国家,coun · try,
-U4,What's your hobby?,你的爱好是什么,5,word,robot,机器人,ro · bot,
-U4,What's your hobby?,你的爱好是什么,5,word,kite,风筝,kite,
-U4,What's your hobby?,你的爱好是什么,6,word,skate,滑冰，溜冰,skate,
-U4,What's your hobby?,你的爱好是什么,6,word,ice,冰,ice,
-U4,What's your hobby?,你的爱好是什么,6,word,ski,滑雪,ski,
-U4,What's your hobby?,你的爱好是什么,6,word,garden,做园艺工作；花园,gar · den,
-U5,What time is it?,现在几点了,1,word,tick-tock,嘀嗒声,tick-tock,
-U5,What time is it?,现在几点了,1,word,tell,告诉，告知,tell,
-U5,What time is it?,现在几点了,1,word,clock,时钟,clock,
-U5,What time is it?,现在几点了,1,word,o'clock,点钟,o' · clock,
-U5,What time is it?,现在几点了,1,word,fifteen,十五,fif · teen,
-U5,What time is it?,现在几点了,2,word,thirty,三十,thir · ty,
-U5,What time is it?,现在几点了,2,word,forty-five,四十五,for · ty-five,
-U5,What time is it?,现在几点了,2,word,dinner,正餐，主餐,din · ner,
-U5,What time is it?,现在几点了,2,word,half,一半，半,half,
-U5,What time is it?,现在几点了,2,word,past,晚于；在……之后,past,
-U5,What time is it?,现在几点了,3,phrase,half past,……点半（如 half past one 1点半）,half-past,
-U5,What time is it?,现在几点了,3,word,urgh,呃，呸,urgh,
-U5,What time is it?,现在几点了,3,word,homework,家庭作业，功课,home · work,
-U5,What time is it?,现在几点了,3,word,need,需要,need,
-U5,What time is it?,现在几点了,3,word,activity,活动,ac · ti · vi · ty,
-U5,What time is it?,现在几点了,4,word,her,她的,her,
-U5,What time is it?,现在几点了,4,word,class,课；班级,class,
-U5,What time is it?,现在几点了,4,word,evening,傍晚；晚上,eve · ning,
-U5,What time is it?,现在几点了,4,word,call,（给……）打电话,call,
-U6,A great week,精彩的一周,1,word,Monday,星期一,Mon · day,
-U6,A great week,精彩的一周,1,word,Tuesday,星期二,Tues · day,
-U6,A great week,精彩的一周,1,word,Wednesday,星期三,Wednes · day,
-U6,A great week,精彩的一周,1,word,Thursday,星期四,Thurs · day,
-U6,A great week,精彩的一周,1,word,Friday,星期五,Fri · day,
-U6,A great week,精彩的一周,2,word,Saturday,星期六,Sa · tur · day,
-U6,A great week,精彩的一周,2,word,Sunday,星期日,Sun · day,
-U6,A great week,精彩的一周,2,word,park,公园,park,
-U6,A great week,精彩的一周,2,word,visit,看望，拜访,vi · sit,
-U6,A great week,精彩的一周,2,word,lesson,课，课程,les · son,
-U6,A great week,精彩的一周,3,word,football,足球,foot · ball,
-U6,A great week,精彩的一周,3,word,art,美术，艺术,art,
-U6,A great week,精彩的一周,3,word,subject,学科,sub · ject,
-U6,A great week,精彩的一周,3,word,maths,数学,maths,
-U6,A great week,精彩的一周,3,word,science,科学,sci · ence,
-U6,A great week,精彩的一周,4,word,something,某物；某事,some · thing,
-U6,A great week,精彩的一周,4,word,idea,想法，主意,i · de · a,
-U6,A great week,精彩的一周,4,word,soon,不久，即刻，很快,soon,
-U6,A great week,精彩的一周,4,word,teach,教，教授,teach,
-U6,A great week,精彩的一周,4,word,English,英语,Eng · lish,
-U6,A great week,精彩的一周,5,word,card,卡片,card,
-U6,A great week,精彩的一周,5,word,busy,忙的，忙碌的,bu · sy,
-U6,A great week,精彩的一周,5,word,old,年老的；相识很久的,old,
-U6,A great week,精彩的一周,5,word,some,一些，若干,some,
-U6,A great week,精彩的一周,5,word,bookmark,书签,book · mark,
-U6,A great week,精彩的一周,6,word,stick,木棍，拐杖,stick,
-U6,A great week,精彩的一周,6,word,sure,当然，好的,sure,
-U6,A great week,精彩的一周,6,word,flower,花，花朵,flo · wer,
-U6,A great week,精彩的一周,6,word,afterschool,课外的,af · ter · school,
-U6,A great week,精彩的一周,6,word,club,俱乐部,club,
-U6,A great week,精彩的一周,7,word,piano,钢琴,pi · a · no,
-U6,A great week,精彩的一周,7,word,basketball,篮球,bas · ket · ball,
-U6,A great week,精彩的一周,7,word,computer,计算机；电脑,com · pu · ter,
-U6,A great week,精彩的一周,7,word,music,音乐,mu · sic,
-U1,Animal friends,动物朋友,1,sentence,The panda is black and white.,大熊猫是黑白相间的。,,panda
-U1,Animal friends,动物朋友,1,sentence,The elephant is very strong.,大象非常强壮。,,elephant
-U1,Animal friends,动物朋友,2,sentence,The giraffe is so tall.,长颈鹿真高啊。,,giraffe
-U1,Animal friends,动物朋友,2,sentence,Look at the funny monkey.,看那只有趣的猴子。,,monkey
-U1,Animal friends,动物朋友,3,sentence,I like to draw animals.,我喜欢画动物。,,animal
-U1,Animal friends,动物朋友,4,sentence,The brown bear is big.,这只棕熊很大。,,bear
-U1,Animal friends,动物朋友,5,sentence,The tiger runs very fast.,老虎跑得非常快。,,tiger
-U1,Animal friends,动物朋友,6,sentence,The rabbit has short legs.,兔子有短短的腿。,,short
-U1,Animal friends,动物朋友,6,sentence,I love all of them.,我喜欢它们全部。,,them
-U1,Animal friends,动物朋友,7,sentence,Animals are our good friends.,动物是我们的好朋友。,,animal
-U2,Know your body,认识你的身体,1,sentence,Touch your head and nose.,摸摸你的头和鼻子。,,head
-U2,Know your body,认识你的身体,2,sentence,I have two big eyes.,我有两只大眼睛。,,eye
-U2,Know your body,认识你的身体,2,sentence,Point to your mouth and ear.,指指你的嘴和耳朵。,,mouth
-U2,Know your body,认识你的身体,3,sentence,Clap your hands with me.,和我一起拍拍手。,,hand
-U2,Know your body,认识你的身体,4,sentence,I have two long arms.,我有两条长手臂。,,arm
-U2,Know your body,认识你的身体,5,sentence,Shake your legs and feet.,抖抖你的腿和脚。,,leg
-U2,Know your body,认识你的身体,6,sentence,Touch your toes right now.,现在摸摸你的脚趾。,,toe
-U2,Know your body,认识你的身体,7,sentence,We know our body well.,我们很了解自己的身体。,,body
-U2,Know your body,认识你的身体,7,sentence,Let us make a snowy snowman.,让我们堆一个雪人吧。,,snowy
-U2,Know your body,认识你的身体,8,sentence,Look at my cute toy robot.,看我可爱的玩具机器人。,,body
-U3,Yummy food,美味的食物,1,sentence,The yummy food is ready.,美味的食物准备好了。,,yummy
-U3,Yummy food,美味的食物,2,sentence,I like sweet strawberries.,我喜欢甜甜的草莓。,,strawberry
-U3,Yummy food,美味的食物,3,sentence,I want noodles and soup.,我想要面条和汤。,,noodles
-U3,Yummy food,美味的食物,4,sentence,Rabbits love orange carrots.,兔子喜欢橙色的胡萝卜。,,carrot
-U3,Yummy food,美味的食物,5,sentence,We have chicken and rice.,我们吃鸡肉和米饭。,,rice
-U3,Yummy food,美味的食物,6,sentence,Fish and meat are tasty.,鱼和肉很好吃。,,fish
-U3,Yummy food,美味的食物,7,sentence,Eat more fruit and vegetables.,多吃水果和蔬菜。,,fruit
-U3,Yummy food,美味的食物,8,sentence,Let us make a fruit salad.,让我们做一份水果沙拉吧。,,salad
-U3,Yummy food,美味的食物,9,sentence,This yellow banana is sweet.,这根黄香蕉很甜。,,banana
-U3,Yummy food,美味的食物,10,sentence,I like tomato and egg soup.,我喜欢西红柿鸡蛋汤。,,tomato
-U4,What's your hobby?,你的爱好是什么,1,sentence,What is your favourite hobby?,你最喜欢的爱好是什么？,,hobby
-U4,What's your hobby?,你的爱好是什么,1,sentence,I swim in my free time.,我在空闲时间游泳。,,swim
-U4,What's your hobby?,你的爱好是什么,2,sentence,My grandpa does tai chi.,我爷爷打太极拳。,,tai chi
-U4,What's your hobby?,你的爱好是什么,3,sentence,He likes insects a lot.,他非常喜欢昆虫。,,a lot
-U4,What's your hobby?,你的爱好是什么,4,sentence,These plants are very green.,这些植物非常绿。,,plant
-U4,What's your hobby?,你的爱好是什么,5,sentence,I learn to draw after school.,我放学后学画画。,,learn
-U4,What's your hobby?,你的爱好是什么,5,sentence,That man is his teacher.,那位男士是他的老师。,,man
-U4,What's your hobby?,你的爱好是什么,6,sentence,When do you play football?,你什么时候踢足球？,,when
-U4,What's your hobby?,你的爱好是什么,6,sentence,We have a lot of fun.,我们玩得很开心。,,hobby
-U4,What's your hobby?,你的爱好是什么,6,sentence,Reading is a great hobby.,阅读是一个很棒的爱好。,,hobby
-U5,What time is it?,现在几点了,1,sentence,What time is it now?,现在几点了？,,clock
-U5,What time is it?,现在几点了,1,sentence,Look at the big clock.,看那个大时钟。,,clock
-U5,What time is it?,现在几点了,2,sentence,It is eight o'clock now.,现在八点钟了。,,o'clock
-U5,What time is it?,现在几点了,2,sentence,It is half past seven.,现在七点半了。,,half past
-U5,What time is it?,现在几点了,3,sentence,It is time for dinner.,到吃晚饭的时间了。,,dinner
-U5,What time is it?,现在几点了,3,sentence,It is six fifteen now.,现在六点十五分。,,fifteen
-U5,What time is it?,现在几点了,3,sentence,It is seven thirty now.,现在七点三十分。,,thirty
-U5,What time is it?,现在几点了,4,sentence,I need to do my homework.,我需要做家庭作业。,,homework
-U5,What time is it?,现在几点了,4,sentence,It is nine forty-five now.,现在九点四十五分。,,forty-five
-U5,What time is it?,现在几点了,4,sentence,Can you tell me the time?,你能告诉我时间吗？,,tell
-U6,A great week,精彩的一周,1,sentence,We have maths on Monday.,我们星期一有数学课。,,Monday
-U6,A great week,精彩的一周,2,sentence,I like art on Tuesday.,我喜欢星期二的美术课。,,Tuesday
-U6,A great week,精彩的一周,3,sentence,We play football on Wednesday.,我们星期三踢足球。,,Wednesday
-U6,A great week,精彩的一周,4,sentence,Thursday is a busy day.,星期四是忙碌的一天。,,Thursday
-U6,A great week,精彩的一周,5,sentence,I love Friday after school.,我喜欢星期五放学后。,,Friday
-U6,A great week,精彩的一周,6,sentence,We visit the park on Saturday.,我们星期六去公园。,,Saturday
-U6,A great week,精彩的一周,6,sentence,We have fun on Sunday.,我们星期天玩得很开心。,,Sunday
-U6,A great week,精彩的一周,7,sentence,English is my favourite subject.,英语是我最喜欢的学科。,,subject
-U6,A great week,精彩的一周,7,sentence,We have six lessons today.,我们今天有六节课。,,lesson
-U6,A great week,精彩的一周,7,sentence,We have a great week!,我们度过了精彩的一周！,,park
+unit,unitTitle,unitTitleZh,day,kind,english,chinese,syllables,keyword,illustration
+U1,Animal friends,动物朋友,1,word,animal,动物,a · ni · mal,,illustrations/grade3-lower/001-animal.webp
+U1,Animal friends,动物朋友,1,word,panda,大熊猫,pan · da,,illustrations/grade3-lower/002-panda.webp
+U1,Animal friends,动物朋友,1,word,elephant,象,e · le · phant,,illustrations/grade3-lower/003-elephant.webp
+U1,Animal friends,动物朋友,1,word,bear,熊,bear,,illustrations/grade3-lower/004-bear.webp
+U1,Animal friends,动物朋友,1,word,giraffe,长颈鹿,gi · raffe,,illustrations/grade3-lower/005-giraffe.webp
+U1,Animal friends,动物朋友,2,word,monkey,猴,mon · key,,illustrations/grade3-lower/006-monkey.webp
+U1,Animal friends,动物朋友,2,word,them,他们；她们；它们,them,,illustrations/grade3-lower/007-them.webp
+U1,Animal friends,动物朋友,2,word,draw,画，绘画,draw,,illustrations/grade3-lower/008-draw.webp
+U1,Animal friends,动物朋友,2,word,tiger,老虎，虎,ti · ger,,illustrations/grade3-lower/009-tiger.webp
+U1,Animal friends,动物朋友,2,word,strong,强壮的，力气大的,strong,,illustrations/grade3-lower/010-strong.webp
+U1,Animal friends,动物朋友,3,word,short,个子矮的,short,,illustrations/grade3-lower/011-short.webp
+U1,Animal friends,动物朋友,3,word,white,白的，白色的,white,,illustrations/grade3-lower/012-white.webp
+U1,Animal friends,动物朋友,3,word,brown,棕色的；褐色的,brown,,illustrations/grade3-lower/013-brown.webp
+U1,Animal friends,动物朋友,3,word,tall,高的，高大的,tall,,illustrations/grade3-lower/014-tall.webp
+U1,Animal friends,动物朋友,3,word,him,他；它（指雄性动物）,him,,illustrations/grade3-lower/015-him.webp
+U1,Animal friends,动物朋友,4,word,ostrich,鸵鸟,os · trich,,illustrations/grade3-lower/016-ostrich.webp
+U1,Animal friends,动物朋友,4,word,fast,快的，快速的,fast,,illustrations/grade3-lower/017-fast.webp
+U1,Animal friends,动物朋友,4,word,chameleon,变色龙,cha · me · le · on,,illustrations/grade3-lower/018-chameleon.webp
+U1,Animal friends,动物朋友,4,word,small,小的,small,,illustrations/grade3-lower/019-small.webp
+U1,Animal friends,动物朋友,4,word,lion,狮子,li · on,,illustrations/grade3-lower/020-lion.webp
+U1,Animal friends,动物朋友,5,word,cute,可爱的，漂亮的，逗人喜爱的,cute,,illustrations/grade3-lower/021-cute.webp
+U1,Animal friends,动物朋友,5,word,out,往外，向外，出来,out,,illustrations/grade3-lower/022-out.webp
+U1,Animal friends,动物朋友,5,word,zoo,动物园,zoo,,illustrations/grade3-lower/023-zoo.webp
+U1,Animal friends,动物朋友,5,word,go,走，去,go,,illustrations/grade3-lower/024-go.webp
+U1,Animal friends,动物朋友,5,word,zebra,斑马,ze · bra,,illustrations/grade3-lower/025-zebra.webp
+U1,Animal friends,动物朋友,6,word,move,移动,move,,illustrations/grade3-lower/026-move.webp
+U1,Animal friends,动物朋友,6,word,road,路，道路,road,,illustrations/grade3-lower/027-road.webp
+U1,Animal friends,动物朋友,6,word,dance,跳舞,dance,,illustrations/grade3-lower/028-dance.webp
+U1,Animal friends,动物朋友,6,word,along,一起,a · long,,illustrations/grade3-lower/029-along.webp
+U1,Animal friends,动物朋友,6,word,which,哪一个；哪些,which,,illustrations/grade3-lower/030-which.webp
+U1,Animal friends,动物朋友,7,word,word,字，词，单词,word,,illustrations/grade3-lower/031-word.webp
+U1,Animal friends,动物朋友,7,word,stone,石头,stone,,illustrations/grade3-lower/032-stone.webp
+U1,Animal friends,动物朋友,7,word,hat,帽子,hat,,illustrations/grade3-lower/033-hat.webp
+U1,Animal friends,动物朋友,7,word,shoe,鞋,shoe,,illustrations/grade3-lower/034-shoe.webp
+U2,Know your body,认识你的身体,1,word,body,身体,bo · dy,,illustrations/grade3-lower/035-body.webp
+U2,Know your body,认识你的身体,1,word,head,头，头部,head,,illustrations/grade3-lower/036-head.webp
+U2,Know your body,认识你的身体,1,word,eye,眼睛,eye,,illustrations/grade3-lower/037-eye.webp
+U2,Know your body,认识你的身体,1,word,ear,耳朵,ear,,illustrations/grade3-lower/038-ear.webp
+U2,Know your body,认识你的身体,1,word,mouth,嘴，口,mouth,,illustrations/grade3-lower/039-mouth.webp
+U2,Know your body,认识你的身体,2,word,nose,鼻子,nose,,illustrations/grade3-lower/040-nose.webp
+U2,Know your body,认识你的身体,2,word,touch,触摸，碰,touch,,illustrations/grade3-lower/041-touch.webp
+U2,Know your body,认识你的身体,2,word,hand,手,hand,,illustrations/grade3-lower/042-hand.webp
+U2,Know your body,认识你的身体,2,word,arm,手臂，上肢,arm,,illustrations/grade3-lower/043-arm.webp
+U2,Know your body,认识你的身体,2,word,leg,腿,leg,,illustrations/grade3-lower/044-leg.webp
+U2,Know your body,认识你的身体,3,word,foot,脚（复数 feet）,foot,,illustrations/grade3-lower/045-foot.webp
+U2,Know your body,认识你的身体,3,word,toe,脚趾,toe,,illustrations/grade3-lower/046-toe.webp
+U2,Know your body,认识你的身体,3,word,get,获得，得到,get,,illustrations/grade3-lower/047-get.webp
+U2,Know your body,认识你的身体,3,word,snowy,多雪的，积雪的,sno · wy,,illustrations/grade3-lower/048-snowy.webp
+U2,Know your body,认识你的身体,3,word,child,儿童，小孩（复数 children）,child,,illustrations/grade3-lower/049-child.webp
+U2,Know your body,认识你的身体,4,word,work,事情，工作,work,,illustrations/grade3-lower/050-work.webp
+U2,Know your body,认识你的身体,4,word,snowman,雪人,snow · man,,illustrations/grade3-lower/051-snowman.webp
+U2,Know your body,认识你的身体,4,word,long,长的,long,,illustrations/grade3-lower/052-long.webp
+U2,Know your body,认识你的身体,4,word,rock,石头，石子,rock,,illustrations/grade3-lower/053-rock.webp
+U2,Know your body,认识你的身体,4,word,cool,时髦的，酷的,cool,,illustrations/grade3-lower/054-cool.webp
+U2,Know your body,认识你的身体,5,word,best,最好的,best,,illustrations/grade3-lower/055-best.webp
+U2,Know your body,认识你的身体,5,word,part,器官；部位；组成部分,part,,illustrations/grade3-lower/056-part.webp
+U2,Know your body,认识你的身体,5,word,well,嗯，这个；健康的,well,,illustrations/grade3-lower/057-well.webp
+U2,Know your body,认识你的身体,5,word,hear,听见,hear,,illustrations/grade3-lower/058-hear.webp
+U2,Know your body,认识你的身体,5,word,smell,闻到，嗅到,smell,,illustrations/grade3-lower/059-smell.webp
+U2,Know your body,认识你的身体,6,word,talk,说话,talk,,illustrations/grade3-lower/060-talk.webp
+U2,Know your body,认识你的身体,6,word,eat,吃,eat,,illustrations/grade3-lower/061-eat.webp
+U2,Know your body,认识你的身体,6,word,hey,嘿，喂,hey,,illustrations/grade3-lower/062-hey.webp
+U2,Know your body,认识你的身体,6,word,stop,停止，终止,stop,,illustrations/grade3-lower/063-stop.webp
+U2,Know your body,认识你的身体,6,word,important,重要的，重大的,im · por · tant,,illustrations/grade3-lower/064-important.webp
+U2,Know your body,认识你的身体,7,word,team,队,team,,illustrations/grade3-lower/065-team.webp
+U2,Know your body,认识你的身体,7,word,dream,梦,dream,,illustrations/grade3-lower/066-dream.webp
+U2,Know your body,认识你的身体,7,word,ask,问，提问,ask,,illustrations/grade3-lower/067-ask.webp
+U2,Know your body,认识你的身体,7,word,answer,回答，答复,an · swer,,illustrations/grade3-lower/068-answer.webp
+U2,Know your body,认识你的身体,8,word,hair,头发,hair,,illustrations/grade3-lower/069-hair.webp
+U2,Know your body,认识你的身体,8,word,different,不同的，不一样的，有差异的,dif · fe · rent,,illustrations/grade3-lower/070-different.webp
+U2,Know your body,认识你的身体,8,word,face,脸,face,,illustrations/grade3-lower/071-face.webp
+U3,Yummy food,美味的食物,1,word,yummy,美味的，很好吃的,yum · my,,illustrations/grade3-lower/072-yummy.webp
+U3,Yummy food,美味的食物,1,word,food,食物,food,,illustrations/grade3-lower/073-food.webp
+U3,Yummy food,美味的食物,1,word,strawberry,草莓,straw · ber · ry,,illustrations/grade3-lower/074-strawberry.webp
+U3,Yummy food,美味的食物,1,word,tomato,番茄，西红柿,to · ma · to,,illustrations/grade3-lower/075-tomato.webp
+U3,Yummy food,美味的食物,1,word,noodles,面条（一般用复数）,noo · dles,,illustrations/grade3-lower/076-noodles.webp
+U3,Yummy food,美味的食物,2,word,carrot,胡萝卜,car · rot,,illustrations/grade3-lower/077-carrot.webp
+U3,Yummy food,美味的食物,2,word,chicken,鸡肉；鸡,chi · cken,,illustrations/grade3-lower/078-chicken.webp
+U3,Yummy food,美味的食物,2,word,fish,鱼肉；鱼,fish,,illustrations/grade3-lower/079-fish.webp
+U3,Yummy food,美味的食物,2,word,rice,米；米饭,rice,,illustrations/grade3-lower/080-rice.webp
+U3,Yummy food,美味的食物,2,word,meat,肉,meat,,illustrations/grade3-lower/081-meat.webp
+U3,Yummy food,美味的食物,3,word,fruit,水果,fruit,,illustrations/grade3-lower/082-fruit.webp
+U3,Yummy food,美味的食物,3,word,vegetable,蔬菜,ve · ge · ta · ble,,illustrations/grade3-lower/083-vegetable.webp
+U3,Yummy food,美味的食物,3,word,salad,沙拉,sa · lad,,illustrations/grade3-lower/084-salad.webp
+U3,Yummy food,美味的食物,3,word,banana,香蕉,ba · na · na,,illustrations/grade3-lower/085-banana.webp
+U3,Yummy food,美味的食物,3,word,bean,豆子,bean,,illustrations/grade3-lower/086-bean.webp
+U3,Yummy food,美味的食物,4,word,cucumber,黄瓜,cu · cum · ber,,illustrations/grade3-lower/087-cucumber.webp
+U3,Yummy food,美味的食物,4,word,then,那么；然后，接下来,then,,illustrations/grade3-lower/088-then.webp
+U3,Yummy food,美味的食物,4,word,about,关于,a · bout,,illustrations/grade3-lower/089-about.webp
+U3,Yummy food,美味的食物,4,phrase,what about,……怎么样,what-a · bout,,illustrations/grade3-lower/090-what-about.webp
+U3,Yummy food,美味的食物,4,word,grape,葡萄,grape,,illustrations/grade3-lower/091-grape.webp
+U3,Yummy food,美味的食物,5,word,juice,汁,juice,,illustrations/grade3-lower/092-juice.webp
+U3,Yummy food,美味的食物,5,word,why,为什么,why,,illustrations/grade3-lower/093-why.webp
+U3,Yummy food,美味的食物,5,word,early,提早，提前；早的,ear · ly,,illustrations/grade3-lower/094-early.webp
+U3,Yummy food,美味的食物,5,word,breakfast,早餐，早饭,break · fast,,illustrations/grade3-lower/095-breakfast.webp
+U3,Yummy food,美味的食物,5,word,time,时间,time,,illustrations/grade3-lower/096-time.webp
+U3,Yummy food,美味的食物,6,word,still,还，仍然,still,,illustrations/grade3-lower/097-still.webp
+U3,Yummy food,美味的食物,6,word,ready,准备好的,rea · dy,,illustrations/grade3-lower/098-ready.webp
+U3,Yummy food,美味的食物,6,word,corn,玉米,corn,,illustrations/grade3-lower/099-corn.webp
+U3,Yummy food,美味的食物,6,word,lunch,午餐,lunch,,illustrations/grade3-lower/100-lunch.webp
+U3,Yummy food,美味的食物,6,word,very,很，非常,ve · ry,,illustrations/grade3-lower/101-very.webp
+U3,Yummy food,美味的食物,7,word,much,非常,much,,illustrations/grade3-lower/102-much.webp
+U3,Yummy food,美味的食物,7,phrase,very much,非常,ve · ry-much,,illustrations/grade3-lower/103-very-much.webp
+U3,Yummy food,美味的食物,7,word,afternoon,下午，午后,af · ter · noon,,illustrations/grade3-lower/104-afternoon.webp
+U3,Yummy food,美味的食物,7,word,tea,茶；茶叶,tea,,illustrations/grade3-lower/105-tea.webp
+U3,Yummy food,美味的食物,7,phrase,afternoon tea,下午茶,af · ter · noon-tea,,illustrations/grade3-lower/106-afternoon-tea.webp
+U3,Yummy food,美味的食物,8,word,every,每，每逢，每隔,eve · ry,,illustrations/grade3-lower/107-every.webp
+U3,Yummy food,美味的食物,8,word,week,星期，周,week,,illustrations/grade3-lower/108-week.webp
+U3,Yummy food,美味的食物,8,word,tree,树,tree,,illustrations/grade3-lower/109-tree.webp
+U3,Yummy food,美味的食物,8,word,milk,奶，牛奶,milk,,illustrations/grade3-lower/110-milk.webp
+U3,Yummy food,美味的食物,8,word,cupcake,杯形蛋糕,cup · cake,,illustrations/grade3-lower/111-cupcake.webp
+U3,Yummy food,美味的食物,9,word,sandwich,三明治，夹心面包,sand · wich,,illustrations/grade3-lower/112-sandwich.webp
+U3,Yummy food,美味的食物,9,word,beef,牛肉,beef,,illustrations/grade3-lower/113-beef.webp
+U3,Yummy food,美味的食物,9,word,dumpling,水饺,dump · ling,,illustrations/grade3-lower/114-dumpling.webp
+U3,Yummy food,美味的食物,9,word,hot,热的,hot,,illustrations/grade3-lower/115-hot.webp
+U3,Yummy food,美味的食物,10,phrase,hot dog,热狗,hot-dog,,illustrations/grade3-lower/116-hot-dog.webp
+U3,Yummy food,美味的食物,10,word,sushi,寿司,su · shi,,illustrations/grade3-lower/117-sushi.webp
+U3,Yummy food,美味的食物,10,word,cake,蛋糕,cake,,illustrations/grade3-lower/118-cake.webp
+U4,What's your hobby?,你的爱好是什么,1,word,hobby,业余爱好，嗜好,hob · by,,illustrations/grade3-lower/119-hobby.webp
+U4,What's your hobby?,你的爱好是什么,1,word,free,空闲的，有空的,free,,illustrations/grade3-lower/120-free.webp
+U4,What's your hobby?,你的爱好是什么,1,word,after,在……后,af · ter,,illustrations/grade3-lower/121-after.webp
+U4,What's your hobby?,你的爱好是什么,1,word,swim,游泳,swim,,illustrations/grade3-lower/122-swim.webp
+U4,What's your hobby?,你的爱好是什么,1,word,lot,许多,lot,,illustrations/grade3-lower/123-lot.webp
+U4,What's your hobby?,你的爱好是什么,2,phrase,a lot,大量，许多,a-lot,,illustrations/grade3-lower/124-a-lot.webp
+U4,What's your hobby?,你的爱好是什么,2,word,these,这些（this 的复数形式）,these,,illustrations/grade3-lower/125-these.webp
+U4,What's your hobby?,你的爱好是什么,2,phrase,tai chi,太极,tai-chi,,illustrations/grade3-lower/126-tai-chi.webp
+U4,What's your hobby?,你的爱好是什么,2,word,his,他的,his,,illustrations/grade3-lower/127-his.webp
+U4,What's your hobby?,你的爱好是什么,2,word,insect,昆虫,in · sect,,illustrations/grade3-lower/128-insect.webp
+U4,What's your hobby?,你的爱好是什么,3,word,man,成年男子，男人,man,,illustrations/grade3-lower/129-man.webp
+U4,What's your hobby?,你的爱好是什么,3,word,learn,学习,learn,,illustrations/grade3-lower/130-learn.webp
+U4,What's your hobby?,你的爱好是什么,3,word,plant,植物,plant,,illustrations/grade3-lower/131-plant.webp
+U4,What's your hobby?,你的爱好是什么,3,word,when,什么时候,when,,illustrations/grade3-lower/132-when.webp
+U4,What's your hobby?,你的爱好是什么,3,word,question,问题，疑问,ques · tion,,illustrations/grade3-lower/133-question.webp
+U4,What's your hobby?,你的爱好是什么,4,word,watch,观察,watch,,illustrations/grade3-lower/134-watch.webp
+U4,What's your hobby?,你的爱好是什么,4,word,study,研究；仔细察看,stu · dy,,illustrations/grade3-lower/135-study.webp
+U4,What's your hobby?,你的爱好是什么,4,word,mantis,螳螂,man · tis,,illustrations/grade3-lower/136-mantis.webp
+U4,What's your hobby?,你的爱好是什么,4,word,stay,停留，逗留，留下,stay,,illustrations/grade3-lower/137-stay.webp
+U4,What's your hobby?,你的爱好是什么,4,word,interesting,有趣的，吸引人的,in · te · res · ting,,illustrations/grade3-lower/138-interesting.webp
+U4,What's your hobby?,你的爱好是什么,5,word,grow,成长，长大,grow,,illustrations/grade3-lower/139-grow.webp
+U4,What's your hobby?,你的爱好是什么,5,phrase,grow up,长大,grow-up,,illustrations/grade3-lower/140-grow-up.webp
+U4,What's your hobby?,你的爱好是什么,5,word,country,国家,coun · try,,illustrations/grade3-lower/141-country.webp
+U4,What's your hobby?,你的爱好是什么,5,word,robot,机器人,ro · bot,,illustrations/grade3-lower/142-robot.webp
+U4,What's your hobby?,你的爱好是什么,5,word,kite,风筝,kite,,illustrations/grade3-lower/143-kite.webp
+U4,What's your hobby?,你的爱好是什么,6,word,skate,滑冰，溜冰,skate,,illustrations/grade3-lower/144-skate.webp
+U4,What's your hobby?,你的爱好是什么,6,word,ice,冰,ice,,illustrations/grade3-lower/145-ice.webp
+U4,What's your hobby?,你的爱好是什么,6,word,ski,滑雪,ski,,illustrations/grade3-lower/146-ski.webp
+U4,What's your hobby?,你的爱好是什么,6,word,garden,做园艺工作；花园,gar · den,,illustrations/grade3-lower/147-garden.webp
+U5,What time is it?,现在几点了,1,word,tick-tock,嘀嗒声,tick-tock,,illustrations/grade3-lower/148-tick-tock.webp
+U5,What time is it?,现在几点了,1,word,tell,告诉，告知,tell,,illustrations/grade3-lower/149-tell.webp
+U5,What time is it?,现在几点了,1,word,clock,时钟,clock,,illustrations/grade3-lower/150-clock.webp
+U5,What time is it?,现在几点了,1,word,o'clock,点钟,o' · clock,,illustrations/grade3-lower/151-o-clock.webp
+U5,What time is it?,现在几点了,1,word,fifteen,十五,fif · teen,,illustrations/grade3-lower/152-fifteen.webp
+U5,What time is it?,现在几点了,2,word,thirty,三十,thir · ty,,illustrations/grade3-lower/153-thirty.webp
+U5,What time is it?,现在几点了,2,word,forty-five,四十五,for · ty-five,,illustrations/grade3-lower/154-forty-five.webp
+U5,What time is it?,现在几点了,2,word,dinner,正餐，主餐,din · ner,,illustrations/grade3-lower/155-dinner.webp
+U5,What time is it?,现在几点了,2,word,half,一半，半,half,,illustrations/grade3-lower/156-half.webp
+U5,What time is it?,现在几点了,2,word,past,晚于；在……之后,past,,illustrations/grade3-lower/157-past.webp
+U5,What time is it?,现在几点了,3,phrase,half past,……点半（如 half past one 1点半）,half-past,,illustrations/grade3-lower/158-half-past.webp
+U5,What time is it?,现在几点了,3,word,urgh,呃，呸,urgh,,illustrations/grade3-lower/159-urgh.webp
+U5,What time is it?,现在几点了,3,word,homework,家庭作业，功课,home · work,,illustrations/grade3-lower/160-homework.webp
+U5,What time is it?,现在几点了,3,word,need,需要,need,,illustrations/grade3-lower/161-need.webp
+U5,What time is it?,现在几点了,3,word,activity,活动,ac · ti · vi · ty,,illustrations/grade3-lower/162-activity.webp
+U5,What time is it?,现在几点了,4,word,her,她的,her,,illustrations/grade3-lower/163-her.webp
+U5,What time is it?,现在几点了,4,word,class,课；班级,class,,illustrations/grade3-lower/164-class.webp
+U5,What time is it?,现在几点了,4,word,evening,傍晚；晚上,eve · ning,,illustrations/grade3-lower/165-evening.webp
+U5,What time is it?,现在几点了,4,word,call,（给……）打电话,call,,illustrations/grade3-lower/166-call.webp
+U6,A great week,精彩的一周,1,word,Monday,星期一,Mon · day,,illustrations/grade3-lower/167-monday.webp
+U6,A great week,精彩的一周,1,word,Tuesday,星期二,Tues · day,,illustrations/grade3-lower/168-tuesday.webp
+U6,A great week,精彩的一周,1,word,Wednesday,星期三,Wednes · day,,illustrations/grade3-lower/169-wednesday.webp
+U6,A great week,精彩的一周,1,word,Thursday,星期四,Thurs · day,,illustrations/grade3-lower/170-thursday.webp
+U6,A great week,精彩的一周,1,word,Friday,星期五,Fri · day,,illustrations/grade3-lower/171-friday.webp
+U6,A great week,精彩的一周,2,word,Saturday,星期六,Sa · tur · day,,illustrations/grade3-lower/172-saturday.webp
+U6,A great week,精彩的一周,2,word,Sunday,星期日,Sun · day,,illustrations/grade3-lower/173-sunday.webp
+U6,A great week,精彩的一周,2,word,park,公园,park,,illustrations/grade3-lower/174-park.webp
+U6,A great week,精彩的一周,2,word,visit,看望，拜访,vi · sit,,illustrations/grade3-lower/175-visit.webp
+U6,A great week,精彩的一周,2,word,lesson,课，课程,les · son,,illustrations/grade3-lower/176-lesson.webp
+U6,A great week,精彩的一周,3,word,football,足球,foot · ball,,illustrations/grade3-lower/177-football.webp
+U6,A great week,精彩的一周,3,word,art,美术，艺术,art,,illustrations/grade3-lower/178-art.webp
+U6,A great week,精彩的一周,3,word,subject,学科,sub · ject,,illustrations/grade3-lower/179-subject.webp
+U6,A great week,精彩的一周,3,word,maths,数学,maths,,illustrations/grade3-lower/180-maths.webp
+U6,A great week,精彩的一周,3,word,science,科学,sci · ence,,illustrations/grade3-lower/181-science.webp
+U6,A great week,精彩的一周,4,word,something,某物；某事,some · thing,,illustrations/grade3-lower/182-something.webp
+U6,A great week,精彩的一周,4,word,idea,想法，主意,i · de · a,,illustrations/grade3-lower/183-idea.webp
+U6,A great week,精彩的一周,4,word,soon,不久，即刻，很快,soon,,illustrations/grade3-lower/184-soon.webp
+U6,A great week,精彩的一周,4,word,teach,教，教授,teach,,illustrations/grade3-lower/185-teach.webp
+U6,A great week,精彩的一周,4,word,English,英语,Eng · lish,,illustrations/grade3-lower/186-english.webp
+U6,A great week,精彩的一周,5,word,card,卡片,card,,illustrations/grade3-lower/187-card.webp
+U6,A great week,精彩的一周,5,word,busy,忙的，忙碌的,bu · sy,,illustrations/grade3-lower/188-busy.webp
+U6,A great week,精彩的一周,5,word,old,年老的；相识很久的,old,,illustrations/grade3-lower/189-old.webp
+U6,A great week,精彩的一周,5,word,some,一些，若干,some,,illustrations/grade3-lower/190-some.webp
+U6,A great week,精彩的一周,5,word,bookmark,书签,book · mark,,illustrations/grade3-lower/191-bookmark.webp
+U6,A great week,精彩的一周,6,word,stick,木棍，拐杖,stick,,illustrations/grade3-lower/192-stick.webp
+U6,A great week,精彩的一周,6,word,sure,当然，好的,sure,,illustrations/grade3-lower/193-sure.webp
+U6,A great week,精彩的一周,6,word,flower,花，花朵,flo · wer,,illustrations/grade3-lower/194-flower.webp
+U6,A great week,精彩的一周,6,word,afterschool,课外的,af · ter · school,,illustrations/grade3-lower/195-afterschool.webp
+U6,A great week,精彩的一周,6,word,club,俱乐部,club,,illustrations/grade3-lower/196-club.webp
+U6,A great week,精彩的一周,7,word,piano,钢琴,pi · a · no,,illustrations/grade3-lower/197-piano.webp
+U6,A great week,精彩的一周,7,word,basketball,篮球,bas · ket · ball,,illustrations/grade3-lower/198-basketball.webp
+U6,A great week,精彩的一周,7,word,computer,计算机；电脑,com · pu · ter,,illustrations/grade3-lower/199-computer.webp
+U6,A great week,精彩的一周,7,word,music,音乐,mu · sic,,illustrations/grade3-lower/200-music.webp
+U1,Animal friends,动物朋友,1,sentence,The panda is black and white.,大熊猫是黑白相间的。,,panda,
+U1,Animal friends,动物朋友,1,sentence,The elephant is very strong.,大象非常强壮。,,elephant,
+U1,Animal friends,动物朋友,2,sentence,The giraffe is so tall.,长颈鹿真高啊。,,giraffe,
+U1,Animal friends,动物朋友,2,sentence,Look at the funny monkey.,看那只有趣的猴子。,,monkey,
+U1,Animal friends,动物朋友,3,sentence,I like to draw animals.,我喜欢画动物。,,animal,
+U1,Animal friends,动物朋友,4,sentence,The brown bear is big.,这只棕熊很大。,,bear,
+U1,Animal friends,动物朋友,5,sentence,The tiger runs very fast.,老虎跑得非常快。,,tiger,
+U1,Animal friends,动物朋友,6,sentence,The rabbit has short legs.,兔子有短短的腿。,,short,
+U1,Animal friends,动物朋友,6,sentence,I love all of them.,我喜欢它们全部。,,them,
+U1,Animal friends,动物朋友,7,sentence,Animals are our good friends.,动物是我们的好朋友。,,animal,
+U2,Know your body,认识你的身体,1,sentence,Touch your head and nose.,摸摸你的头和鼻子。,,head,
+U2,Know your body,认识你的身体,2,sentence,I have two big eyes.,我有两只大眼睛。,,eye,
+U2,Know your body,认识你的身体,2,sentence,Point to your mouth and ear.,指指你的嘴和耳朵。,,mouth,
+U2,Know your body,认识你的身体,3,sentence,Clap your hands with me.,和我一起拍拍手。,,hand,
+U2,Know your body,认识你的身体,4,sentence,I have two long arms.,我有两条长手臂。,,arm,
+U2,Know your body,认识你的身体,5,sentence,Shake your legs and feet.,抖抖你的腿和脚。,,leg,
+U2,Know your body,认识你的身体,6,sentence,Touch your toes right now.,现在摸摸你的脚趾。,,toe,
+U2,Know your body,认识你的身体,7,sentence,We know our body well.,我们很了解自己的身体。,,body,
+U2,Know your body,认识你的身体,7,sentence,Let us make a snowy snowman.,让我们堆一个雪人吧。,,snowy,
+U2,Know your body,认识你的身体,8,sentence,Look at my cute toy robot.,看我可爱的玩具机器人。,,body,
+U3,Yummy food,美味的食物,1,sentence,The yummy food is ready.,美味的食物准备好了。,,yummy,
+U3,Yummy food,美味的食物,2,sentence,I like sweet strawberries.,我喜欢甜甜的草莓。,,strawberry,
+U3,Yummy food,美味的食物,3,sentence,I want noodles and soup.,我想要面条和汤。,,noodles,
+U3,Yummy food,美味的食物,4,sentence,Rabbits love orange carrots.,兔子喜欢橙色的胡萝卜。,,carrot,
+U3,Yummy food,美味的食物,5,sentence,We have chicken and rice.,我们吃鸡肉和米饭。,,rice,
+U3,Yummy food,美味的食物,6,sentence,Fish and meat are tasty.,鱼和肉很好吃。,,fish,
+U3,Yummy food,美味的食物,7,sentence,Eat more fruit and vegetables.,多吃水果和蔬菜。,,fruit,
+U3,Yummy food,美味的食物,8,sentence,Let us make a fruit salad.,让我们做一份水果沙拉吧。,,salad,
+U3,Yummy food,美味的食物,9,sentence,This yellow banana is sweet.,这根黄香蕉很甜。,,banana,
+U3,Yummy food,美味的食物,10,sentence,I like tomato and egg soup.,我喜欢西红柿鸡蛋汤。,,tomato,
+U4,What's your hobby?,你的爱好是什么,1,sentence,What is your favourite hobby?,你最喜欢的爱好是什么？,,hobby,
+U4,What's your hobby?,你的爱好是什么,1,sentence,I swim in my free time.,我在空闲时间游泳。,,swim,
+U4,What's your hobby?,你的爱好是什么,2,sentence,My grandpa does tai chi.,我爷爷打太极拳。,,tai chi,
+U4,What's your hobby?,你的爱好是什么,3,sentence,He likes insects a lot.,他非常喜欢昆虫。,,a lot,
+U4,What's your hobby?,你的爱好是什么,4,sentence,These plants are very green.,这些植物非常绿。,,plant,
+U4,What's your hobby?,你的爱好是什么,5,sentence,I learn to draw after school.,我放学后学画画。,,learn,
+U4,What's your hobby?,你的爱好是什么,5,sentence,That man is his teacher.,那位男士是他的老师。,,man,
+U4,What's your hobby?,你的爱好是什么,6,sentence,When do you play football?,你什么时候踢足球？,,when,
+U4,What's your hobby?,你的爱好是什么,6,sentence,We have a lot of fun.,我们玩得很开心。,,hobby,
+U4,What's your hobby?,你的爱好是什么,6,sentence,Reading is a great hobby.,阅读是一个很棒的爱好。,,hobby,
+U5,What time is it?,现在几点了,1,sentence,What time is it now?,现在几点了？,,clock,
+U5,What time is it?,现在几点了,1,sentence,Look at the big clock.,看那个大时钟。,,clock,
+U5,What time is it?,现在几点了,2,sentence,It is eight o'clock now.,现在八点钟了。,,o'clock,
+U5,What time is it?,现在几点了,2,sentence,It is half past seven.,现在七点半了。,,half past,
+U5,What time is it?,现在几点了,3,sentence,It is time for dinner.,到吃晚饭的时间了。,,dinner,
+U5,What time is it?,现在几点了,3,sentence,It is six fifteen now.,现在六点十五分。,,fifteen,
+U5,What time is it?,现在几点了,3,sentence,It is seven thirty now.,现在七点三十分。,,thirty,
+U5,What time is it?,现在几点了,4,sentence,I need to do my homework.,我需要做家庭作业。,,homework,
+U5,What time is it?,现在几点了,4,sentence,It is nine forty-five now.,现在九点四十五分。,,forty-five,
+U5,What time is it?,现在几点了,4,sentence,Can you tell me the time?,你能告诉我时间吗？,,tell,
+U6,A great week,精彩的一周,1,sentence,We have maths on Monday.,我们星期一有数学课。,,Monday,
+U6,A great week,精彩的一周,2,sentence,I like art on Tuesday.,我喜欢星期二的美术课。,,Tuesday,
+U6,A great week,精彩的一周,3,sentence,We play football on Wednesday.,我们星期三踢足球。,,Wednesday,
+U6,A great week,精彩的一周,4,sentence,Thursday is a busy day.,星期四是忙碌的一天。,,Thursday,
+U6,A great week,精彩的一周,5,sentence,I love Friday after school.,我喜欢星期五放学后。,,Friday,
+U6,A great week,精彩的一周,6,sentence,We visit the park on Saturday.,我们星期六去公园。,,Saturday,
+U6,A great week,精彩的一周,6,sentence,We have fun on Sunday.,我们星期天玩得很开心。,,Sunday,
+U6,A great week,精彩的一周,7,sentence,English is my favourite subject.,英语是我最喜欢的学科。,,subject,
+U6,A great week,精彩的一周,7,sentence,We have six lessons today.,我们今天有六节课。,,lesson,
+U6,A great week,精彩的一周,7,sentence,We have a great week!,我们度过了精彩的一周！,,park,
